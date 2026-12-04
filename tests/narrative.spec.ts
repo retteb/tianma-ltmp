@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-const paths = ["/", "/about/", "/methods/", "/results/"];
+const paths = ["./", "./about/", "./methods/", "./results/"];
 for (const path of paths) test(`narrative page ${path} has traceable content`, async ({ page }) => {
   await page.goto(path);
   await expect(page).toHaveTitle(/天马/);
@@ -9,7 +9,7 @@ for (const path of paths) test(`narrative page ${path} has traceable content`, a
   await expect(page.locator("main")).toContainText(/数据|监测|调查|研究/);
 });
 test("home uses the formal platform name and dated metrics", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("h1")).toHaveText("天马国家级自然保护区海拔梯度长期观测平台");
   await expect(page.locator("main")).not.toContainText("沿海拔，读懂一座山的变化");
   await expect(page.locator(".metric-card")).toHaveCount(4);
@@ -21,7 +21,7 @@ test("home uses the formal platform name and dated metrics", async ({ page }) =>
   await expect(page.locator("main")).toContainText("2025");
 });
 test("about introduces the platform and owns the fixed plot network without repetition", async ({ page }) => {
-  await page.goto("/about/");
+  await page.goto("./about/");
   await expect(page.locator("main h1")).toHaveText("平台概况");
   for (const text of ["地理位置", "自然条件", "金寨县", "天堂寨", "大别山", "固定样地网络"]) {
     await expect(page.locator("main")).toContainText(text);
@@ -34,26 +34,26 @@ test("about introduces the platform and owns the fixed plot network without repe
   await expect(page.locator("#plot-network .section-heading h2")).toHaveText("固定样地网络");
 });
 test("plots page does not duplicate the fixed plot explorer", async ({ page }) => {
-  await page.goto("/plots/");
+  await page.goto("./plots/");
   await expect(page.locator(".plot-explorer")).toHaveCount(0);
   await expect(page.locator(".gradient-explorer")).toHaveCount(1);
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".plot-explorer")).toHaveCount(0);
   await expect(page.locator(".gradient-explorer")).toHaveCount(0);
 });
 test("public methods page is named monitoring content and omits internal rules", async ({ page }) => {
-  await page.goto("/methods/");
+  await page.goto("./methods/");
   await expect(page.locator("main h1")).toHaveText("监测内容");
   await expect(page.locator("main")).not.toContainText("发布数据的质量控制");
   await expect(page.locator("main")).not.toContainText("75%");
 });
 test("species page is named species snapshot", async ({ page }) => {
-  await page.goto("/species/");
+  await page.goto("./species/");
   await expect(page.locator("main h1")).toHaveText("物种快照");
 });
 
 test("about and footer show public contact information without a faculty profile link", async ({ page }) => {
-  await page.goto("/about/");
+  await page.goto("./about/");
   await expect(page.locator("#contact")).toContainText("宋坤");
   await expect(page.locator("#contact")).toContainText("副教授");
   await expect(page.locator("#contact")).toContainText("ksong@des.ecnu.edu.cn");
