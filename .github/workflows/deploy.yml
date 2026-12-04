@@ -34,14 +34,14 @@ jobs:
       - run: npm run build
       - run: mkdir -p public-server/tianma-ltmp && cp -r dist/* public-server/tianma-ltmp/
       - run: npm run test:all
-      - if: github.event.repository.private == false
+      - if: ${{ github.event.repository.private == false }}
       - uses: actions/configure-pages@v5
-      - if: github.event.repository.private == false
+      - if: ${{ github.event.repository.private == false }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
-    if: github.event.repository.private == false
+    if: ${{ github.event.repository.private == false }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
