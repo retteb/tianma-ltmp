@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "identified_count",
+    "total_count",
+    "source_version",
+    "taxa"
+  ],
+  "properties": {
+    "identified_count": {
+      "const": 36
+    },
+    "total_count": {
+      "const": 37
+    },
+    "source_version": {
+      "const": "2021"
+    },
+    "taxa": {
+      "type": "array",
+      "minItems": 37,
+      "maxItems": 37,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "latin_name",
+          "group",
+          "national_grade",
+          "identified",
+          "recorded_elevations_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latin_name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "national_grade": {
+            "type": "string"
+          },
+          "identified": {
+            "type": "boolean"
+          },
+          "recorded_elevations_m": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "plot_id",
+      "date",
+      "species",
+      "tree_id",
+      "dbh_cm",
+      "standard_elevation_m",
+      "recorded_elevation_m"
+    ],
+    "properties": {
+      "plot_id": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "species": {
+        "type": "string"
+      },
+      "tree_id": {
+        "type": "string"
+      },
+      "dbh_cm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "standard_elevation_m": {
+        "type": "number"
+      },
+      "recorded_elevation_m": {
+        "type": "number"
+      }
+    }
+  }
+}

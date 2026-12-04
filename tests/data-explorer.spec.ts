@@ -23,3 +23,9 @@ test("failed data fetch preserves explanatory content and retry", async ({ page 
   await expect(page.getByRole("button", { name: "重试" })).toBeVisible();
   await expect(page.locator("main")).toContainText("指标说明");
 });
+
+test("recorded elevation mismatch is disclosed", async ({ page }) => {
+  await page.goto("/data/?plot=TTZ-9&year=2025&topic=environment&metric=air_temperature");
+  await expect(page.locator(".chart-canvas")).toBeVisible();
+  await expect(page.locator(".quality-notice").filter({ hasText: "692" })).toContainText("原始记录海拔");
+});

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "plot_id",
+      "metric",
+      "mean",
+      "min",
+      "max",
+      "valid_count",
+      "expected_count",
+      "coverage",
+      "standard_elevation_m",
+      "recorded_elevations_m",
+      "quality_flags"
+    ],
+    "properties": {
+      "plot_id": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string"
+      },
+      "month": {
+        "type": "string"
+      },
+      "metric": {
+        "type": "string"
+      },
+      "mean": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "valid_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "expected_count": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "coverage": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "standard_elevation_m": {
+        "type": "number"
+      },
+      "recorded_elevations_m": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "quality_flags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

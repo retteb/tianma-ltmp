@@ -43,3 +43,15 @@ def test_public_release_excludes_unapproved_media(tmp_path):
     public = publish_media(manifest, source_root=tmp_path, output=tmp_path / "public", public_release=True)
     assert len(local) == 2
     assert len(public) == 1
+
+
+def test_public_release_removes_stale_local_only_outputs(tmp_path):
+    source=tmp_path/"animal.jpg"
+    Image.new("RGB",(100,80),"green").save(source)
+    manifest=tmp_path/"rights.csv"
+    manifest.write_text("source_key,species_name,creator,rights_holder,scope,evidence,attribution,watermark,alt_text,review_state\nanimal.jpg,安徽麝,项目资料,项目方,网站展示,待审,项目资料,否,安徽麝,local_preview\n",encoding="utf-8")
+    output=tmp_path/"media"
+    publish_media(manifest,tmp_path,output,public_release=False)
+    assert list(output.glob("*.webp"))
+    publish_media(manifest,tmp_path,output,public_release=True)
+    assert list(output.glob("*.webp")) == []

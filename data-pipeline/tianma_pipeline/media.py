@@ -1,6 +1,7 @@
 from __future__ import annotations
 import csv
 import hashlib
+import re
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -37,6 +38,10 @@ def sanitize_image(source: Path, destination: Path, max_width: int = 1600) -> Me
     return MediaRecord("", destination.as_posix(), "", width, height, "", "", "")
 
 def publish_media(manifest: Path, source_root: Path, output: Path, public_release: bool = True) -> list[MediaRecord]:
+    if output.exists():
+        for old in output.iterdir():
+            if old.is_file() and re.fullmatch(r"[0-9a-f]{16}(?:-640)?\.webp", old.name):
+                old.unlink()
     with manifest.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
     required = {"source_key", "species_name", "creator", "rights_holder", "scope", "evidence", "attribution", "watermark", "alt_text", "review_state"}

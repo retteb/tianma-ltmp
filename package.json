@@ -9,7 +9,10 @@
     "preview": "astro preview --host 0.0.0.0",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "test:all": "npm run test:unit && npm run test:e2e"
+    "test:all": "npm run test:unit && npm run test:e2e && npm run verify:public",
+    "data:preview": "python -m data-pipeline.tianma_pipeline.publish --local-preview",
+    "verify:public": "node scripts/verify-public.mjs && python -m data-pipeline.tianma_pipeline.verify_public",
+    "build:preview": "powershell -ExecutionPolicy Bypass -File scripts/build-preview.ps1"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -20,9 +23,11 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.56.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "lighthouse": "^13.7.0",
     "vitest": "^5.1.2"
   }
 }

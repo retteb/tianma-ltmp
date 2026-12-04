@@ -3,7 +3,7 @@ import { NAV_ITEMS, SITE, pageUrl } from "../../config/site";
 ---
 <a class="skip-link" href="#main-content">跳至正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href={pageUrl("/", import.meta.env.BASE_URL)} aria-label="平台首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 31 19 8l6 12 4-7 7 18Z"/><path d="M13 31l7-13 5 13"/></svg></span><span><b>天马</b><small>海拔梯度长期观测平台</small></span></a>
+<a class="brand" href={pageUrl("/", import.meta.env.BASE_URL)}><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 31 19 8l6 12 4-7 7 18Z"/><path d="M13 31l7-13 5 13"/></svg></span><span><b>天马</b><small>海拔梯度长期观测平台</small></span></a>
 <nav class="desktop-nav" aria-label="主导航">{NAV_ITEMS.map(item=><a href={pageUrl(item.href,import.meta.env.BASE_URL)}>{item.label}</a>)}</nav>
 <details class="mobile-nav"><summary>菜单</summary><nav aria-label="移动端导航">{NAV_ITEMS.map(item=><a href={pageUrl(item.href,import.meta.env.BASE_URL)}>{item.label}</a>)}</nav></details>
 </div></header>
