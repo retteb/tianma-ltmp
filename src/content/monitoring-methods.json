@@ -1,0 +1,8 @@
+[
+ {"number":"01","title":"植物群落调查","subtitle":"Forest community","description":"在10个20米×20米固定样地开展每木调查，对高度超过1.3米且胸径不小于1厘米的木本个体挂牌、识别并测量胸径，记录群落组成与结构。","frequency":"固定样地长期复查；2019年建立调查档案","unit":"物种、个体、胸径、群落"},
+ {"number":"02","title":"苔藓植物调查","subtitle":"Bryophyte diversity","description":"沿同一海拔梯度采集标本，记录样地、生境、树干高度和采集编号，由分类专家鉴定并保存凭证标本。","frequency":"2021年集中调查，与历史名录对照","unit":"标本、物种、新记录"},
+ {"number":"03","title":"树木生长环监测","subtitle":"Tree growth","description":"通过固定树木的胸径重复观测，记录不同样地、树种与个体的生长变化。胸径变化不等同于树高或生物量增长。","frequency":"2023—2025年双周尺度记录，以实际日期为准","unit":"胸径（cm）、观测日期"},
+ {"number":"04","title":"空气与土壤环境","subtitle":"Microclimate","description":"连续记录空气温湿度、土壤温度、地表温度、近地表温度和土壤湿度，经有效率检查后形成日、月发布汇总。","frequency":"小时级采集，2023—2025年资料","unit":"℃、相对湿度%、土壤湿度"},
+ {"number":"05","title":"红外相机监测","subtitle":"Camera monitoring","description":"按海拔层级整理红外相机记录，形成兽类和鸟类名录，并关联保护等级、红色名录状态及代表照片。","frequency":"资料目录标注2024年6月—2026年6月","unit":"物种记录、海拔、照片"},
+ {"number":"06","title":"无人机激光雷达","subtitle":"LiDAR survey","description":"现有10个海拔样地的无人机点云资料，为认识林分垂直结构提供基础。首版仅介绍资料体系，不加载原始点云。","frequency":"10个样地点云文件","unit":"三维点云、林分结构"}
+]

@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceNote from "../../components/ui/SourceNote.astro";
+import ElevationExplorer from "../../components/plots/ElevationExplorer";
+import type { Plot } from "../../types";
+import data from "../../../public/data/plots.json";
+const plots=data as Plot[];
+---
+<BaseLayout title="海拔样地" description="沿630至1587米海拔梯度，探索十个长期固定样地及其群落与监测资料。"><header class="page-intro"><div class="container"><div class="kicker">TEN PLOTS · ONE MOUNTAIN</div><h1>十个样地，读懂垂直森林</h1><p>选择海拔，查看样地群落和原始数据质量说明，再进入相应的监测数据或物种记录。这里不使用真实地理坐标。</p></div></header><section class="section"><div class="container"><ElevationExplorer plots={plots} client:visible /><SourceNote text="样地编号与标准海拔来自Stand_info.xlsx；优势种与植被类型来自2023年研究报告。剖面与地形均为非地理位置图。" /><div class="plot-static-list" aria-label="全部样地静态列表">{plots.map(plot=><a href={`/plots/${plot.id.toLowerCase()}/`}><b>{Math.round(plot.standard_elevation_m)} m</b><span>{plot.id} · {plot.vegetation}</span></a>)}</div></div></section></BaseLayout>

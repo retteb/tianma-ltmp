@@ -1,0 +1,5 @@
+export interface Plot { id: string; standard_elevation_m: number; area_m2: number; census_year: number; recorded_elevations_m: number[]; dominant_species_zh: string; vegetation: string; }
+export interface Taxon { id: string; name: string; latin_name: string; order: string; family: string; group: string; fauna: string; red_list_status: string; national_grade: string; endemic: boolean; identified: boolean; recorded_elevations_m: number[]; }
+export interface MediaRecord { species_name: string; src: string; thumbnail_src: string; width: number; height: number; alt_text: string; attribution: string; review_state: string; }
+export interface EnvironmentRecord { plot_id: string; date: string; month?: string; metric: string; mean: number | null; min: number | null; max: number | null; valid_count: number; expected_count: number; coverage: number; standard_elevation_m: number; recorded_elevations_m: number[]; quality_flags: string[]; }
+export interface GrowthRecord { plot_id: string; date: string; species: string; tree_id: string; dbh_cm: number; standard_elevation_m: number; recorded_elevation_m: number; }

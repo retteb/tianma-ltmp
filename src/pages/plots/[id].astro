@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceNote from "../../components/ui/SourceNote.astro";
+import { dataHref, speciesHref } from "../../lib/queryState";
+import type { Plot } from "../../types";
+import plots from "../../../public/data/plots.json";
+import community from "../../../public/data/community.json";
+export function getStaticPaths(){return plots.map(plot=>({params:{id:plot.id.toLowerCase()},props:{plot:plot as Plot,community:community.find(item=>item.plot_id===plot.id)}}));}
+const {plot,community:stand}=Astro.props;
+---
+<BaseLayout title={`${plot.id}样地`} description={`${plot.id}固定样地，标准海拔${plot.standard_elevation_m}米，${plot.vegetation}。`}><header class="page-intro"><div class="container"><div class="kicker">FIXED PLOT · {plot.id}</div><h1>{Math.round(plot.standard_elevation_m)}米 · {plot.vegetation}</h1><p>{plot.dominant_species_zh}构成该样地的主要优势种。样地面积{plot.area_m2}平方米，基础调查档案年份为{plot.census_year}年。</p></div></header><section class="section"><div class="container prose"><h2>群落档案</h2><p>群落组成表记录{stand.richness}个物种名称，木本层记录{stand.woody_individuals}株个体。该数量反映对应调查与表内记录，不代表持续不变的现存量。</p><p>群落优势种拉丁名：{stand.dominant_species.map(name=><i>{name}</i>).reduce((previous,current)=><>{previous}、{current}</>)}</p><div class="actions"><a class="button" href={dataHref(plot.id)}>查看监测数据</a><a class="button secondary" href={speciesHref(plot.id)}>查看关联物种</a></div><SourceNote text="plantComm_composition.xlsx与2023年研究报告。关联物种按近似海拔层级整理，不表示同一地点。" /></div></section></BaseLayout>
