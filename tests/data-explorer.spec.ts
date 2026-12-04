@@ -15,7 +15,7 @@ test("growth defaults to species summaries and TTZ-4 soil is withheld", async ({
   await expect(page.locator(".chart-canvas")).toBeVisible();
   await expect(page.locator("main")).toContainText("个体查询");
   await page.goto("/data/?plot=TTZ-4&year=2024&topic=environment&metric=soil_temperature");
-  await expect(page.locator(".quality-notice")).toContainText("不生成默认合并结果");
+  await expect(page.locator(".quality-notice").filter({ hasText: "TTZ-4" })).toContainText("不生成默认合并结果");
 });
 test("failed data fetch preserves explanatory content and retry", async ({ page }) => {
   await page.route("**/data/env-daily/**", route => route.abort());

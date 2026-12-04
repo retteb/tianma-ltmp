@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SourceNote from "../components/ui/SourceNote.astro";
+import DataExplorer from "../components/data/DataExplorer";
+import plots from "../../public/data/plots.json";
+import community from "../../public/data/community.json";
+---
+<BaseLayout title="数据探索" description="按样地、年份与指标探索2023—2025年环境、树木胸径和植物群落监测资料。"><header class="page-intro"><div class="container"><div class="kicker">MONITORING DATA · 2023—2025</div><h1>从一条记录，看见时间的变化</h1><p>选择样地和主题，按需加载年度数据。所有图表为历史实测资料的汇总，不提供未经验证的预测或实时状态。</p></div></header><section class="section"><div class="container"><DataExplorer plots={plots} community={community} client:idle /><SourceNote text="Air_climate_hourly_data_2023-2025.csv、soil_climate_hourly_data_ 2023-2025.csv、biweek-tree-dbh-2023-2025.csv与plantComm_composition.xlsx。数据版本1.0。" /></div></section></BaseLayout>

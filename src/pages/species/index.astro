@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceNote from "../../components/ui/SourceNote.astro";
+import SpeciesFilter from "../../components/species/SpeciesFilter";
+import { pageUrl } from "../../config/site";
+import catalog from "../../../public/data/species.json";
+import media from "../../../public/data/media.json";
+import plots from "../../../public/data/plots.json";
+---
+<BaseLayout title="物种图鉴" description="检索红外相机记录的兽类、鸟类、保护等级和海拔分布。"><header class="page-intro"><div class="container"><div class="kicker">BIODIVERSITY CATALOG</div><h1>山林之间，各自栖居</h1><p>完整名录包含36个已鉴定种，另有“小型啮齿类”作为未鉴定到种的分类单元单列。34种具有已整理的代表照片，照片数量不等于名录数量。</p></div></header><section class="section"><div class="container"><SpeciesFilter taxa={catalog.taxa} media={media} plots={plots} client:load /><SourceNote text="完整物种名录与十个海拔层级名录。国家保护等级依据《国家重点保护野生动物名录（2021年版）》；红色名录依据《中国生物多样性红色名录》（2021），沿用原资料字段。" /><div class="actions"><a class="button" href={pageUrl('/results/',import.meta.env.BASE_URL)}>继续阅读科研成果</a></div></div></section></BaseLayout>
