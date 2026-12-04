@@ -10,9 +10,9 @@ export const NAV_ITEMS = [
   { label: "首页", href: "/" },
   { label: "平台概况", href: "/about/" },
   { label: "海拔样地", href: "/plots/" },
-  { label: "监测与方法", href: "/methods/" },
+  { label: "监测内容", href: "/methods/" },
   { label: "数据探索", href: "/data/" },
-  { label: "物种与成果", href: "/species/" },
+  { label: "物种快照", href: "/species/" },
 ] as const;
 
 function normalizedBase(base: string): string {

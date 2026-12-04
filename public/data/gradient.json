@@ -1,0 +1,691 @@
+{
+  "vegetation": [
+    {
+      "plot_id": "TTZ-1",
+      "elevation": 1586.55,
+      "vegetation": "常绿针叶林",
+      "dominant_species": "台湾松"
+    },
+    {
+      "plot_id": "TTZ-2",
+      "elevation": 1513.84,
+      "vegetation": "常绿针叶林",
+      "dominant_species": "台湾松"
+    },
+    {
+      "plot_id": "TTZ-3",
+      "elevation": 1422.56,
+      "vegetation": "落叶阔叶与常绿针叶混交林",
+      "dominant_species": "台湾松、锐齿槲栎、茅栗"
+    },
+    {
+      "plot_id": "TTZ-4",
+      "elevation": 1293.34,
+      "vegetation": "落叶阔叶林",
+      "dominant_species": "枹栎、锐齿槲栎"
+    },
+    {
+      "plot_id": "TTZ-5",
+      "elevation": 1165.9,
+      "vegetation": "落叶阔叶与常绿针叶混交林",
+      "dominant_species": "台湾松、枹栎"
+    },
+    {
+      "plot_id": "TTZ-6",
+      "elevation": 1084.2,
+      "vegetation": "常绿落叶阔叶混交林",
+      "dominant_species": "小叶青冈、茅栗、香槐"
+    },
+    {
+      "plot_id": "TTZ-7",
+      "elevation": 990.52,
+      "vegetation": "常绿落叶阔叶混交林",
+      "dominant_species": "茅栗、化香树、小叶青冈"
+    },
+    {
+      "plot_id": "TTZ-8",
+      "elevation": 917.89,
+      "vegetation": "常绿落叶阔叶混交林",
+      "dominant_species": "小叶青冈、化香树、台湾松、茅栗"
+    },
+    {
+      "plot_id": "TTZ-9",
+      "elevation": 676.74,
+      "vegetation": "次生性落叶阔叶林",
+      "dominant_species": "枫杨、枫香树"
+    },
+    {
+      "plot_id": "TTZ-10",
+      "elevation": 630.22,
+      "vegetation": "次生性落叶阔叶林",
+      "dominant_species": "枫香树、黄檀"
+    }
+  ],
+  "map_points": [
+    {
+      "plot_id": "TTZ-10",
+      "elevation": 630.22,
+      "coordinates": [
+        115.765,
+        31.166
+      ]
+    },
+    {
+      "plot_id": "TTZ-9",
+      "elevation": 676.74,
+      "coordinates": [
+        115.769,
+        31.161
+      ]
+    },
+    {
+      "plot_id": "TTZ-8",
+      "elevation": 917.89,
+      "coordinates": [
+        115.776,
+        31.134
+      ]
+    },
+    {
+      "plot_id": "TTZ-7",
+      "elevation": 990.52,
+      "coordinates": [
+        115.778,
+        31.131
+      ]
+    },
+    {
+      "plot_id": "TTZ-6",
+      "elevation": 1084.2,
+      "coordinates": [
+        115.777,
+        31.128
+      ]
+    },
+    {
+      "plot_id": "TTZ-5",
+      "elevation": 1165.9,
+      "coordinates": [
+        115.776,
+        31.126
+      ]
+    },
+    {
+      "plot_id": "TTZ-4",
+      "elevation": 1293.34,
+      "coordinates": [
+        115.774,
+        31.122
+      ]
+    },
+    {
+      "plot_id": "TTZ-3",
+      "elevation": 1422.56,
+      "coordinates": [
+        115.769,
+        31.116
+      ]
+    },
+    {
+      "plot_id": "TTZ-2",
+      "elevation": 1513.84,
+      "coordinates": [
+        115.766,
+        31.114
+      ]
+    },
+    {
+      "plot_id": "TTZ-1",
+      "elevation": 1586.55,
+      "coordinates": [
+        115.764,
+        31.114
+      ]
+    }
+  ],
+  "woody_diversity": [
+    {
+      "elevation": 630.0,
+      "richness": 23,
+      "shannon": 2.01,
+      "simpson": 0.77,
+      "evenness": 0.64
+    },
+    {
+      "elevation": 677.0,
+      "richness": 26,
+      "shannon": 0.98,
+      "simpson": 0.54,
+      "evenness": 0.3
+    },
+    {
+      "elevation": 918.0,
+      "richness": 32,
+      "shannon": 2.0,
+      "simpson": 0.8,
+      "evenness": 0.58
+    },
+    {
+      "elevation": 991.0,
+      "richness": 32,
+      "shannon": 1.74,
+      "simpson": 0.74,
+      "evenness": 0.5
+    },
+    {
+      "elevation": 1084.0,
+      "richness": 31,
+      "shannon": 1.63,
+      "simpson": 0.68,
+      "evenness": 0.48
+    },
+    {
+      "elevation": 1166.0,
+      "richness": 37,
+      "shannon": 1.88,
+      "simpson": 0.75,
+      "evenness": 0.52
+    },
+    {
+      "elevation": 1293.0,
+      "richness": 34,
+      "shannon": 1.72,
+      "simpson": 0.66,
+      "evenness": 0.49
+    },
+    {
+      "elevation": 1423.0,
+      "richness": 33,
+      "shannon": 1.99,
+      "simpson": 0.79,
+      "evenness": 0.57
+    },
+    {
+      "elevation": 1514.0,
+      "richness": 16,
+      "shannon": 0.93,
+      "simpson": 0.37,
+      "evenness": 0.33
+    },
+    {
+      "elevation": 1587.0,
+      "richness": 16,
+      "shannon": 0.34,
+      "simpson": 0.11,
+      "evenness": 0.12
+    }
+  ],
+  "animals": [
+    {
+      "elevation": 600,
+      "mammals": 10,
+      "terrestrial_birds": 5
+    },
+    {
+      "elevation": 700,
+      "mammals": 9,
+      "terrestrial_birds": 2
+    },
+    {
+      "elevation": 900,
+      "mammals": 10,
+      "terrestrial_birds": 8
+    },
+    {
+      "elevation": 1000,
+      "mammals": 10,
+      "terrestrial_birds": 4
+    },
+    {
+      "elevation": 1100,
+      "mammals": 10,
+      "terrestrial_birds": 5
+    },
+    {
+      "elevation": 1200,
+      "mammals": 10,
+      "terrestrial_birds": 1
+    },
+    {
+      "elevation": 1300,
+      "mammals": 7,
+      "terrestrial_birds": 4
+    },
+    {
+      "elevation": 1400,
+      "mammals": 8,
+      "terrestrial_birds": 5
+    },
+    {
+      "elevation": 1500,
+      "mammals": 7,
+      "terrestrial_birds": 7
+    },
+    {
+      "elevation": 1600,
+      "mammals": 8,
+      "terrestrial_birds": 16
+    }
+  ],
+  "environment": [
+    {
+      "elevation": 630.0,
+      "air_temperature": 13.94,
+      "relative_humidity": 81.61
+    },
+    {
+      "elevation": 677.0,
+      "air_temperature": 13.63,
+      "relative_humidity": 81.38
+    },
+    {
+      "elevation": 918.0,
+      "air_temperature": 12.24,
+      "relative_humidity": 84.05
+    },
+    {
+      "elevation": 991.0,
+      "air_temperature": 11.93,
+      "relative_humidity": 84.93
+    },
+    {
+      "elevation": 1084.0,
+      "air_temperature": 11.18,
+      "relative_humidity": 88.86
+    },
+    {
+      "elevation": 1166.0,
+      "air_temperature": 11.26,
+      "relative_humidity": 83.19
+    },
+    {
+      "elevation": 1293.0,
+      "air_temperature": 10.4,
+      "relative_humidity": 83.75
+    },
+    {
+      "elevation": 1423.0,
+      "air_temperature": 10.62,
+      "relative_humidity": 82.27
+    },
+    {
+      "elevation": 1514.0,
+      "air_temperature": 10.13,
+      "relative_humidity": 78.68
+    },
+    {
+      "elevation": 1587.0,
+      "air_temperature": 9.33,
+      "relative_humidity": 84.0
+    }
+  ],
+  "growth": [
+    {
+      "plot_id": "TTZ-10",
+      "elevation": 630.22,
+      "year": 2023,
+      "tree_count": 60,
+      "phenology_tree_count": 35,
+      "agr_cm_year": 0.12,
+      "start_day": 115,
+      "end_day": 242,
+      "start_date": "2023-04-25",
+      "end_date": "2023-08-30"
+    },
+    {
+      "plot_id": "TTZ-10",
+      "elevation": 630.22,
+      "year": 2024,
+      "tree_count": 57,
+      "phenology_tree_count": 34,
+      "agr_cm_year": 0.13,
+      "start_day": 130,
+      "end_day": 258,
+      "start_date": "2024-05-09",
+      "end_date": "2024-09-14"
+    },
+    {
+      "plot_id": "TTZ-10",
+      "elevation": 630.22,
+      "year": 2025,
+      "tree_count": 57,
+      "phenology_tree_count": 32,
+      "agr_cm_year": 0.07,
+      "start_day": 106,
+      "end_day": 259,
+      "start_date": "2025-04-16",
+      "end_date": "2025-09-16"
+    },
+    {
+      "plot_id": "TTZ-9",
+      "elevation": 676.74,
+      "year": 2023,
+      "tree_count": 24,
+      "phenology_tree_count": 14,
+      "agr_cm_year": 0.12,
+      "start_day": 118,
+      "end_day": 255,
+      "start_date": "2023-04-28",
+      "end_date": "2023-09-12"
+    },
+    {
+      "plot_id": "TTZ-9",
+      "elevation": 676.74,
+      "year": 2024,
+      "tree_count": 23,
+      "phenology_tree_count": 12,
+      "agr_cm_year": 0.08,
+      "start_day": 138,
+      "end_day": 270,
+      "start_date": "2024-05-17",
+      "end_date": "2024-09-26"
+    },
+    {
+      "plot_id": "TTZ-9",
+      "elevation": 676.74,
+      "year": 2025,
+      "tree_count": 23,
+      "phenology_tree_count": 16,
+      "agr_cm_year": 0.12,
+      "start_day": 122,
+      "end_day": 253,
+      "start_date": "2025-05-02",
+      "end_date": "2025-09-10"
+    },
+    {
+      "plot_id": "TTZ-8",
+      "elevation": 917.89,
+      "year": 2023,
+      "tree_count": 61,
+      "phenology_tree_count": 35,
+      "agr_cm_year": 0.14,
+      "start_day": 117,
+      "end_day": 245,
+      "start_date": "2023-04-27",
+      "end_date": "2023-09-02"
+    },
+    {
+      "plot_id": "TTZ-8",
+      "elevation": 917.89,
+      "year": 2024,
+      "tree_count": 59,
+      "phenology_tree_count": 29,
+      "agr_cm_year": 0.07,
+      "start_day": 130,
+      "end_day": 233,
+      "start_date": "2024-05-09",
+      "end_date": "2024-08-20"
+    },
+    {
+      "plot_id": "TTZ-8",
+      "elevation": 917.89,
+      "year": 2025,
+      "tree_count": 59,
+      "phenology_tree_count": 36,
+      "agr_cm_year": 0.13,
+      "start_day": 106,
+      "end_day": 249,
+      "start_date": "2025-04-16",
+      "end_date": "2025-09-06"
+    },
+    {
+      "plot_id": "TTZ-7",
+      "elevation": 990.52,
+      "year": 2023,
+      "tree_count": 45,
+      "phenology_tree_count": 28,
+      "agr_cm_year": 0.12,
+      "start_day": 118,
+      "end_day": 237,
+      "start_date": "2023-04-28",
+      "end_date": "2023-08-25"
+    },
+    {
+      "plot_id": "TTZ-7",
+      "elevation": 990.52,
+      "year": 2024,
+      "tree_count": 43,
+      "phenology_tree_count": 26,
+      "agr_cm_year": 0.1,
+      "start_day": 137,
+      "end_day": 244,
+      "start_date": "2024-05-16",
+      "end_date": "2024-08-31"
+    },
+    {
+      "plot_id": "TTZ-7",
+      "elevation": 990.52,
+      "year": 2025,
+      "tree_count": 43,
+      "phenology_tree_count": 28,
+      "agr_cm_year": 0.09,
+      "start_day": 112,
+      "end_day": 254,
+      "start_date": "2025-04-22",
+      "end_date": "2025-09-11"
+    },
+    {
+      "plot_id": "TTZ-6",
+      "elevation": 1084.2,
+      "year": 2023,
+      "tree_count": 49,
+      "phenology_tree_count": 21,
+      "agr_cm_year": 0.04,
+      "start_day": 132,
+      "end_day": 244,
+      "start_date": "2023-05-12",
+      "end_date": "2023-09-01"
+    },
+    {
+      "plot_id": "TTZ-6",
+      "elevation": 1084.2,
+      "year": 2024,
+      "tree_count": 44,
+      "phenology_tree_count": 16,
+      "agr_cm_year": 0.02,
+      "start_day": 148,
+      "end_day": 260,
+      "start_date": "2024-05-27",
+      "end_date": "2024-09-16"
+    },
+    {
+      "plot_id": "TTZ-6",
+      "elevation": 1084.2,
+      "year": 2025,
+      "tree_count": 43,
+      "phenology_tree_count": 25,
+      "agr_cm_year": 0.08,
+      "start_day": 113,
+      "end_day": 257,
+      "start_date": "2025-04-23",
+      "end_date": "2025-09-14"
+    },
+    {
+      "plot_id": "TTZ-5",
+      "elevation": 1165.9,
+      "year": 2023,
+      "tree_count": 43,
+      "phenology_tree_count": 24,
+      "agr_cm_year": 0.1,
+      "start_day": 114,
+      "end_day": 242,
+      "start_date": "2023-04-24",
+      "end_date": "2023-08-30"
+    },
+    {
+      "plot_id": "TTZ-5",
+      "elevation": 1165.9,
+      "year": 2024,
+      "tree_count": 42,
+      "phenology_tree_count": 26,
+      "agr_cm_year": 0.1,
+      "start_day": 147,
+      "end_day": 250,
+      "start_date": "2024-05-26",
+      "end_date": "2024-09-06"
+    },
+    {
+      "plot_id": "TTZ-5",
+      "elevation": 1165.9,
+      "year": 2025,
+      "tree_count": 41,
+      "phenology_tree_count": 28,
+      "agr_cm_year": 0.09,
+      "start_day": 106,
+      "end_day": 232,
+      "start_date": "2025-04-16",
+      "end_date": "2025-08-20"
+    },
+    {
+      "plot_id": "TTZ-4",
+      "elevation": 1293.34,
+      "year": 2023,
+      "tree_count": 59,
+      "phenology_tree_count": 18,
+      "agr_cm_year": 0.04,
+      "start_day": 115,
+      "end_day": 227,
+      "start_date": "2023-04-25",
+      "end_date": "2023-08-15"
+    },
+    {
+      "plot_id": "TTZ-4",
+      "elevation": 1293.34,
+      "year": 2024,
+      "tree_count": 59,
+      "phenology_tree_count": 23,
+      "agr_cm_year": 0.04,
+      "start_day": 147,
+      "end_day": 228,
+      "start_date": "2024-05-26",
+      "end_date": "2024-08-15"
+    },
+    {
+      "plot_id": "TTZ-4",
+      "elevation": 1293.34,
+      "year": 2025,
+      "tree_count": 59,
+      "phenology_tree_count": 24,
+      "agr_cm_year": 0.03,
+      "start_day": 126,
+      "end_day": 241,
+      "start_date": "2025-05-06",
+      "end_date": "2025-08-29"
+    },
+    {
+      "plot_id": "TTZ-3",
+      "elevation": 1422.56,
+      "year": 2023,
+      "tree_count": 54,
+      "phenology_tree_count": 34,
+      "agr_cm_year": 0.12,
+      "start_day": 106,
+      "end_day": 234,
+      "start_date": "2023-04-16",
+      "end_date": "2023-08-22"
+    },
+    {
+      "plot_id": "TTZ-3",
+      "elevation": 1422.56,
+      "year": 2024,
+      "tree_count": 52,
+      "phenology_tree_count": 35,
+      "agr_cm_year": 0.14,
+      "start_day": 142,
+      "end_day": 259,
+      "start_date": "2024-05-21",
+      "end_date": "2024-09-15"
+    },
+    {
+      "plot_id": "TTZ-3",
+      "elevation": 1422.56,
+      "year": 2025,
+      "tree_count": 49,
+      "phenology_tree_count": 39,
+      "agr_cm_year": 0.13,
+      "start_day": 116,
+      "end_day": 253,
+      "start_date": "2025-04-26",
+      "end_date": "2025-09-10"
+    },
+    {
+      "plot_id": "TTZ-2",
+      "elevation": 1513.84,
+      "year": 2023,
+      "tree_count": 60,
+      "phenology_tree_count": 29,
+      "agr_cm_year": 0.08,
+      "start_day": 98,
+      "end_day": 225,
+      "start_date": "2023-04-08",
+      "end_date": "2023-08-13"
+    },
+    {
+      "plot_id": "TTZ-2",
+      "elevation": 1513.84,
+      "year": 2024,
+      "tree_count": 53,
+      "phenology_tree_count": 26,
+      "agr_cm_year": 0.06,
+      "start_day": 134,
+      "end_day": 235,
+      "start_date": "2024-05-13",
+      "end_date": "2024-08-22"
+    },
+    {
+      "plot_id": "TTZ-2",
+      "elevation": 1513.84,
+      "year": 2025,
+      "tree_count": 52,
+      "phenology_tree_count": 34,
+      "agr_cm_year": 0.12,
+      "start_day": 116,
+      "end_day": 242,
+      "start_date": "2025-04-26",
+      "end_date": "2025-08-30"
+    },
+    {
+      "plot_id": "TTZ-1",
+      "elevation": 1586.55,
+      "year": 2023,
+      "tree_count": 69,
+      "phenology_tree_count": 16,
+      "agr_cm_year": 0.01,
+      "start_day": 98,
+      "end_day": 238,
+      "start_date": "2023-04-08",
+      "end_date": "2023-08-26"
+    },
+    {
+      "plot_id": "TTZ-1",
+      "elevation": 1586.55,
+      "year": 2024,
+      "tree_count": 67,
+      "phenology_tree_count": 10,
+      "agr_cm_year": 0.0,
+      "start_day": 150,
+      "end_day": 236,
+      "start_date": "2024-05-29",
+      "end_date": "2024-08-23"
+    },
+    {
+      "plot_id": "TTZ-1",
+      "elevation": 1586.55,
+      "year": 2025,
+      "tree_count": 66,
+      "phenology_tree_count": 31,
+      "agr_cm_year": 0.04,
+      "start_day": 103,
+      "end_day": 243,
+      "start_date": "2025-04-13",
+      "end_date": "2025-08-31"
+    }
+  ],
+  "sources": {
+    "vegetation": "2019年固定样地档案及2023年研究报告",
+    "woody": "2023年研究报告表2",
+    "animals": "按资料目录标注：2024年6月—2026年6月；地面活动鸟类按地面红外相机拍摄记录统计",
+    "environment": "ENV_info.xlsx与2023年研究报告附录5（报告汇总期）",
+    "growth": "2023—2025年双周胸径实测记录；速率纳入所有至少两次测量个体；物候仅对年增量>0.05cm的个体采用Richards Logistic拟合并提取5%和95%日期"
+  }
+}

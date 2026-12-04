@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vegetation",
+    "map_points",
+    "woody_diversity",
+    "animals",
+    "environment",
+    "growth",
+    "sources"
+  ],
+  "properties": {
+    "vegetation": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plot_id",
+          "elevation",
+          "vegetation",
+          "dominant_species"
+        ],
+        "properties": {
+          "plot_id": {
+            "type": "string",
+            "pattern": "^TTZ-(10|[1-9])$"
+          },
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "vegetation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dominant_species": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "map_points": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plot_id",
+          "elevation",
+          "coordinates"
+        ],
+        "properties": {
+          "plot_id": {
+            "type": "string",
+            "pattern": "^TTZ-(10|[1-9])$"
+          },
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "coordinates": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 115,
+                "maximum": 116
+              },
+              {
+                "type": "number",
+                "minimum": 31,
+                "maximum": 32
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "woody_diversity": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elevation",
+          "richness",
+          "shannon",
+          "simpson",
+          "evenness"
+        ],
+        "properties": {
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "richness": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shannon": {
+            "type": "number",
+            "minimum": 0
+          },
+          "simpson": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evenness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "animals": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elevation",
+          "mammals",
+          "terrestrial_birds"
+        ],
+        "properties": {
+          "elevation": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "mammals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "terrestrial_birds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elevation",
+          "air_temperature",
+          "relative_humidity"
+        ],
+        "properties": {
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "air_temperature": {
+            "type": "number"
+          },
+          "relative_humidity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "growth": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plot_id",
+          "elevation",
+          "year",
+          "tree_count",
+          "phenology_tree_count",
+          "agr_cm_year",
+          "start_day",
+          "end_day",
+          "start_date",
+          "end_date"
+        ],
+        "properties": {
+          "plot_id": {
+            "type": "string",
+            "pattern": "^TTZ-(10|[1-9])$"
+          },
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2023
+          },
+          "tree_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "phenology_tree_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "agr_cm_year": {
+            "type": "number"
+          },
+          "start_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 366
+          },
+          "end_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 366
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vegetation",
+        "woody",
+        "animals",
+        "environment",
+        "growth"
+      ],
+      "properties": {
+        "vegetation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "woody": {
+          "type": "string",
+          "minLength": 1
+        },
+        "animals": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "growth": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

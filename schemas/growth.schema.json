@@ -7,7 +7,7 @@
       "plot_id",
       "date",
       "species",
-      "tree_id",
+      "tree_key",
       "dbh_cm",
       "standard_elevation_m",
       "recorded_elevation_m"
@@ -23,8 +23,9 @@
       "species": {
         "type": "string"
       },
-      "tree_id": {
-        "type": "string"
+      "tree_key": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{16}$"
       },
       "dbh_cm": {
         "type": "number",
@@ -36,6 +37,7 @@
       "recorded_elevation_m": {
         "type": "number"
       }
-    }
+    },
+    "additionalProperties": false
   }
 }

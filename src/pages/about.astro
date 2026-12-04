@@ -1,4 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ElevationExplorer from "../components/plots/ElevationExplorer";
+import SourceNote from "../components/ui/SourceNote.astro";
+import type { GradientData, Plot } from "../types";
+import plots from "../../public/data/plots.json";
+import gradient from "../../public/data/gradient.json";
+const plotData=plots as Plot[];
+const gradientData=gradient as GradientData;
 ---
-<BaseLayout title="平台概况" description="了解天马海拔梯度长期观测平台的科学背景、固定样地网络和建设单位。"><header class="page-intro"><div class="container"><div class="kicker">ABOUT THE PLATFORM</div><h1>把一座山，变成长期的科学档案</h1><p>天马国家级自然保护区位于我国亚热带北缘，处于亚热带向暖温带过渡地带。南北植物区系在这里交汇，森林植被沿海拔呈现明显变化，为生物多样性形成、维持及气候变化响应研究提供了天然实验场。</p></div></header><section class="section"><div class="container prose"><h2>平台定位</h2><p>平台围绕海拔梯度建立长期固定样地，连接植物群落、苔藓植物、树木生长、环境因子和野生动物监测。目标不是一次性的资源展示，而是通过持续、可比较的观测，认识生物多样性的分布格局及其环境背景。</p><blockquote>海拔梯度在较短距离内产生显著环境变化，是研究生物多样性分布规律及成因的“天然实验室”。<br />——2023年研究报告</blockquote><h2>固定样地网络</h2><p>平台在天堂寨核心区域沿海拔设置10个20米×20米长期固定样地，海拔跨度630—1587米，相邻样地约间隔100米。2019年样地档案记录每块样地为400平方米。样地编号、标准海拔与监测数据别名已建立统一映射。</p><h2>建设历程</h2><div class="timeline"><article><h3>2019 · 固定样地档案</h3><p>形成十个固定样地的基础信息与群落调查资料。</p></article><article><h3>2021 · 苔藓专项调查</h3><p>采集苔藓标本，开展分类鉴定，并与历史名录对照。</p></article><article><h3>2023 · 综合研究报告与环境、生长序列</h3><p>形成生物多样性与树木生长监测研究报告；开始现有环境与胸径时序资料记录。</p></article><article><h3>2024—2026 · 红外相机资料整理</h3><p>按资料目录标注的时段，形成十个海拔层级的物种名录和代表照片。</p></article></div><h2>建设单位</h2><p>华东师范大学、安徽天马国家级自然保护区管理局。报告署名人员属于研究文件信息，本网站不公开个人联系方式。</p><h2>数据使用与引用</h2><p>网站呈现的是历史监测资料的发布汇总。转载图片、使用原始数据或引用研究结论前，应确认相应授权与版本；科研合作和数据申请通过建设单位正式渠道开展。</p></div></section></BaseLayout>
+<BaseLayout title="平台概况" description="天马国家级自然保护区的地理位置、自然条件、长期固定样地网络、监测内容和建设单位。">
+  <header class="page-intro"><div class="container"><div class="kicker">ABOUT THE PLATFORM</div><h1>平台概况</h1><p>天马国家级自然保护区海拔梯度长期观测平台以固定样地为基础，开展生物多样性、树木径向生长和环境因子的长期监测。</p></div></header>
+  <section class="section about-facts"><div class="container about-overview">
+    <article class="about-card"><h2>地理位置</h2><p>观测平台位于安徽省六安市金寨县天堂寨，地处大别山北坡、天马国家级自然保护区核心区域。十个长期固定样地沿山体海拔梯度布设，海拔范围为630—1587米。</p></article>
+    <article class="about-card"><h2>自然条件</h2><p>保护区位于我国亚热带北缘，处于亚热带向暖温带过渡地带，南北植物区系在此交汇。现有样地汇总资料显示，不同海拔样地的年均气温约为9.3—13.9℃，年均相对湿度约为78.7%—88.9%。</p><p>植被由低海拔的次生性落叶阔叶林，逐步过渡为常绿落叶阔叶混交林、落叶阔叶林和高海拔常绿针叶林。平台同步记录空气、土壤温湿度及土壤理化指标。</p></article>
+  </div></section>
+  <section class="section plot-network-section" id="plot-network"><div class="container"><div class="section-heading"><div><div class="kicker">FIXED PLOT NETWORK</div><h2>固定样地网络</h2></div><p>10个20米×20米长期固定样地，相邻海拔间隔约100米。</p></div><ElevationExplorer plots={plotData} points={gradientData.map_points} client:visible /><SourceNote text="样地编号、地理位置与标准海拔来自Stand_info.xlsx；优势种与植被类型来自2023年研究报告。公开地图使用OpenStreetMap底图，点位概化至约百米，备用图来自研究报告图1。" /></div></section>
+  <section class="section about-supplement-section"><div class="container about-supplement">
+    <article><h2>监测内容</h2><p>监测包括木本和草本植物群落、树木胸径径向生长、空气与土壤环境、红外相机动物记录及激光雷达林分结构。不同资料按各自调查时间和方法整理。</p><h2>建设单位</h2><p>华东师范大学、安徽天马国家级自然保护区管理局。</p><div class="contact-info" id="contact"><h2>联系方式</h2><dl><div><dt>联系人</dt><dd>宋坤，副教授</dd></div><div><dt>部门</dt><dd>华东师范大学生态与环境科学学院</dd></div><div><dt>电子邮箱</dt><dd><a href="mailto:ksong@des.ecnu.edu.cn">ksong@des.ecnu.edu.cn</a></dd></div><div><dt>办公地址</dt><dd>资环楼310</dd></div><div><dt>通讯地址</dt><dd>上海市闵行区东川路500号 资环楼470</dd></div></dl></div></article>
+
+  </div></section>
+</BaseLayout>

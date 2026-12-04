@@ -2,7 +2,7 @@
 name = "tianma-ltmp-pipeline"
 version = "1.0.0"
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.2", "python-docx>=1.1", "Pillow>=11", "openpyxl>=3.1", "xlrd>=2.0", "jsonschema>=4.23"]
+dependencies = ["pandas>=2.2", "python-docx>=1.1", "Pillow>=11", "openpyxl>=3.1", "xlrd>=2.0", "jsonschema>=4.23", "scipy>=1.11"]
 [project.optional-dependencies]
 test = ["pytest>=8", "piexif>=1.1"]
 [tool.pytest.ini_options]

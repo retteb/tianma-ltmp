@@ -13,7 +13,90 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 62,
+        "basal_area_m2": 1.361438
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 24,
+        "basal_area_m2": 0.02314
+      },
+      {
+        "name": "Lindera obtusiloba",
+        "individuals": 11,
+        "basal_area_m2": 0.010194
+      },
+      {
+        "name": "Cornus controversa",
+        "individuals": 8,
+        "basal_area_m2": 0.016723
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 5,
+        "basal_area_m2": 0.003831
+      },
+      {
+        "name": "Quercus aliena var. acutiserrata",
+        "individuals": 3,
+        "basal_area_m2": 0.007984
+      },
+      {
+        "name": "Weigela japonica var. sinica",
+        "individuals": 3,
+        "basal_area_m2": 0.001885
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 3,
+        "basal_area_m2": 0.000745
+      },
+      {
+        "name": "Sorbus alnifolia",
+        "individuals": 2,
+        "basal_area_m2": 0.0041
+      },
+      {
+        "name": "Philadelphus sericanthus",
+        "individuals": 1,
+        "basal_area_m2": 0.001257
+      },
+      {
+        "name": "Fraxinus insularis",
+        "individuals": 1,
+        "basal_area_m2": 0.001134
+      },
+      {
+        "name": "Zabelia dielsii",
+        "individuals": 1,
+        "basal_area_m2": 0.000531
+      },
+      {
+        "name": "Deutzia ningpoensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000415
+      },
+      {
+        "name": "Philadelphus incanus",
+        "individuals": 1,
+        "basal_area_m2": 0.000314
+      },
+      {
+        "name": "Stephanandra chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 1,
+        "basal_area_m2": 9.5e-05
+      }
+    ]
   },
   {
     "plot_id": "TTZ-10",
@@ -29,7 +112,125 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Liquidambar formosana",
+        "individuals": 10,
+        "basal_area_m2": 0.535318
+      },
+      {
+        "name": "Camellia oleifera",
+        "individuals": 80,
+        "basal_area_m2": 0.089506
+      },
+      {
+        "name": "Dalbergia hupeana",
+        "individuals": 30,
+        "basal_area_m2": 0.130754
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 19,
+        "basal_area_m2": 0.028611
+      },
+      {
+        "name": "Quercus glauca",
+        "individuals": 6,
+        "basal_area_m2": 0.085316
+      },
+      {
+        "name": "Premna microphylla",
+        "individuals": 16,
+        "basal_area_m2": 0.003812
+      },
+      {
+        "name": "Lindera erythrocarpa",
+        "individuals": 3,
+        "basal_area_m2": 0.043129
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 4,
+        "basal_area_m2": 0.030967
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 5,
+        "basal_area_m2": 0.005446
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 1,
+        "basal_area_m2": 0.024053
+      },
+      {
+        "name": "Corylus heterophylla var. sutchuanensis",
+        "individuals": 5,
+        "basal_area_m2": 0.001421
+      },
+      {
+        "name": "Albizia kalkora",
+        "individuals": 2,
+        "basal_area_m2": 0.017255
+      },
+      {
+        "name": "Rhododendron simsii",
+        "individuals": 4,
+        "basal_area_m2": 0.002455
+      },
+      {
+        "name": "Cornus controversa",
+        "individuals": 1,
+        "basal_area_m2": 0.016926
+      },
+      {
+        "name": "Prunus obtusata",
+        "individuals": 1,
+        "basal_area_m2": 0.015548
+      },
+      {
+        "name": "Fortunearia sinensis",
+        "individuals": 3,
+        "basal_area_m2": 0.002
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 2,
+        "basal_area_m2": 0.005081
+      },
+      {
+        "name": "Ilex chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.004657
+      },
+      {
+        "name": "Toxicodendron succedaneum",
+        "individuals": 1,
+        "basal_area_m2": 0.001886
+      },
+      {
+        "name": "Pittosporum illicioides",
+        "individuals": 1,
+        "basal_area_m2": 0.000707
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000661
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 1,
+        "basal_area_m2": 0.000415
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      }
+    ]
   },
   {
     "plot_id": "TTZ-2",
@@ -45,7 +246,90 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 32,
+        "basal_area_m2": 0.960059
+      },
+      {
+        "name": "Lindera obtusiloba",
+        "individuals": 63,
+        "basal_area_m2": 0.044986
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 38,
+        "basal_area_m2": 0.017374
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 7,
+        "basal_area_m2": 0.084909
+      },
+      {
+        "name": "Lindera erythrocarpa",
+        "individuals": 13,
+        "basal_area_m2": 0.02626
+      },
+      {
+        "name": "Prunus dielsiana",
+        "individuals": 11,
+        "basal_area_m2": 0.032912
+      },
+      {
+        "name": "Hydrangea chinensis",
+        "individuals": 9,
+        "basal_area_m2": 0.003362
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 5,
+        "basal_area_m2": 0.010846
+      },
+      {
+        "name": "Quercus aliena var. acutiserrata",
+        "individuals": 3,
+        "basal_area_m2": 0.00461
+      },
+      {
+        "name": "Acer davidii",
+        "individuals": 2,
+        "basal_area_m2": 0.005731
+      },
+      {
+        "name": "Quercus serrata",
+        "individuals": 2,
+        "basal_area_m2": 0.004909
+      },
+      {
+        "name": "Meliosma veitchiorum",
+        "individuals": 1,
+        "basal_area_m2": 0.001963
+      },
+      {
+        "name": "Sorbus alnifolia",
+        "individuals": 1,
+        "basal_area_m2": 0.001963
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 1,
+        "basal_area_m2": 0.001662
+      },
+      {
+        "name": "Fraxinus chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.001662
+      },
+      {
+        "name": "Deutzia ningpoensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000346
+      }
+    ]
   },
   {
     "plot_id": "TTZ-3",
@@ -61,7 +345,175 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 5,
+        "basal_area_m2": 0.388174
+      },
+      {
+        "name": "Quercus aliena var. acutiserrata",
+        "individuals": 10,
+        "basal_area_m2": 0.313376
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 5,
+        "basal_area_m2": 0.198878
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 34,
+        "basal_area_m2": 0.022192
+      },
+      {
+        "name": "Styrax japonicus",
+        "individuals": 20,
+        "basal_area_m2": 0.040746
+      },
+      {
+        "name": "Rhododendron simsii",
+        "individuals": 25,
+        "basal_area_m2": 0.005528
+      },
+      {
+        "name": "Meliosma oldhamii",
+        "individuals": 10,
+        "basal_area_m2": 0.053625
+      },
+      {
+        "name": "Lindera obtusiloba",
+        "individuals": 15,
+        "basal_area_m2": 0.0215
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 15,
+        "basal_area_m2": 0.017198
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 15,
+        "basal_area_m2": 0.011143
+      },
+      {
+        "name": "Sorbus alnifolia",
+        "individuals": 11,
+        "basal_area_m2": 0.005235
+      },
+      {
+        "name": "Pterostyrax corymbosus",
+        "individuals": 3,
+        "basal_area_m2": 0.043971
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 2,
+        "basal_area_m2": 0.032391
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 6,
+        "basal_area_m2": 0.002963
+      },
+      {
+        "name": "Malus hupehensis",
+        "individuals": 3,
+        "basal_area_m2": 0.003006
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 2,
+        "basal_area_m2": 0.008269
+      },
+      {
+        "name": "Viburnum sympodiale",
+        "individuals": 3,
+        "basal_area_m2": 0.001944
+      },
+      {
+        "name": "Acer davidii",
+        "individuals": 2,
+        "basal_area_m2": 0.006651
+      },
+      {
+        "name": "Deutzia glauca",
+        "individuals": 2,
+        "basal_area_m2": 0.001207
+      },
+      {
+        "name": "Deutzia ningpoensis",
+        "individuals": 2,
+        "basal_area_m2": 0.000404
+      },
+      {
+        "name": "Lindera erythrocarpa",
+        "individuals": 1,
+        "basal_area_m2": 0.003526
+      },
+      {
+        "name": "Acer nikoense",
+        "individuals": 1,
+        "basal_area_m2": 0.002376
+      },
+      {
+        "name": "Acer palmatum",
+        "individuals": 1,
+        "basal_area_m2": 0.000855
+      },
+      {
+        "name": "Fraxinus chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000415
+      },
+      {
+        "name": "Callicarpa giraldii",
+        "individuals": 1,
+        "basal_area_m2": 0.00038
+      },
+      {
+        "name": "Corylus heterophylla var. sutchuanensis",
+        "individuals": 1,
+        "basal_area_m2": 0.00038
+      },
+      {
+        "name": "Phyllanthus glaucus",
+        "individuals": 1,
+        "basal_area_m2": 0.000284
+      },
+      {
+        "name": "Prunus dielsiana",
+        "individuals": 1,
+        "basal_area_m2": 0.000284
+      },
+      {
+        "name": "Fraxinus insularis",
+        "individuals": 1,
+        "basal_area_m2": 0.000254
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 1,
+        "basal_area_m2": 0.000254
+      },
+      {
+        "name": "Lonicera maackii",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Stephanandra chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Rosa multiflora",
+        "individuals": 1,
+        "basal_area_m2": 0.000113
+      }
+    ]
   },
   {
     "plot_id": "TTZ-4",
@@ -77,7 +529,180 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Quercus serrata",
+        "individuals": 9,
+        "basal_area_m2": 0.629504
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 16,
+        "basal_area_m2": 0.101049
+      },
+      {
+        "name": "Quercus aliena var. acutiserrata",
+        "individuals": 3,
+        "basal_area_m2": 0.178016
+      },
+      {
+        "name": "Rhododendron simsii",
+        "individuals": 20,
+        "basal_area_m2": 0.008577
+      },
+      {
+        "name": "Stewartia sinensis",
+        "individuals": 10,
+        "basal_area_m2": 0.057905
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 16,
+        "basal_area_m2": 0.009818
+      },
+      {
+        "name": "Lindera obtusiloba",
+        "individuals": 3,
+        "basal_area_m2": 0.073945
+      },
+      {
+        "name": "Corylopsis sinensis",
+        "individuals": 11,
+        "basal_area_m2": 0.009384
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 4,
+        "basal_area_m2": 0.055178
+      },
+      {
+        "name": "Lindera reflexa",
+        "individuals": 11,
+        "basal_area_m2": 0.001839
+      },
+      {
+        "name": "Hamamelis mollis",
+        "individuals": 6,
+        "basal_area_m2": 0.009264
+      },
+      {
+        "name": "Daphniphyllum macropodum",
+        "individuals": 5,
+        "basal_area_m2": 0.001162
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 5,
+        "basal_area_m2": 0.00106
+      },
+      {
+        "name": "Rhododendron maculiferum subsp. anwheiense",
+        "individuals": 4,
+        "basal_area_m2": 0.003848
+      },
+      {
+        "name": "Photinia beauverdiana",
+        "individuals": 4,
+        "basal_area_m2": 0.003124
+      },
+      {
+        "name": "Corylus heterophylla var. sutchuanensis",
+        "individuals": 4,
+        "basal_area_m2": 0.002553
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 4,
+        "basal_area_m2": 0.001748
+      },
+      {
+        "name": "Acer pauciflorum",
+        "individuals": 1,
+        "basal_area_m2": 0.023779
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 2,
+        "basal_area_m2": 0.008842
+      },
+      {
+        "name": "Euscaphis japonica",
+        "individuals": 3,
+        "basal_area_m2": 0.000712
+      },
+      {
+        "name": "Styrax obassia",
+        "individuals": 3,
+        "basal_area_m2": 0.000645
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 2,
+        "basal_area_m2": 0.003177
+      },
+      {
+        "name": "Sorbus alnifolia",
+        "individuals": 1,
+        "basal_area_m2": 0.010207
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 1,
+        "basal_area_m2": 0.009852
+      },
+      {
+        "name": "Photinia hirsuta",
+        "individuals": 1,
+        "basal_area_m2": 0.009677
+      },
+      {
+        "name": "Viburnum dilatatum",
+        "individuals": 2,
+        "basal_area_m2": 0.000404
+      },
+      {
+        "name": "Styrax japonicus",
+        "individuals": 2,
+        "basal_area_m2": 0.000255
+      },
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 1,
+        "basal_area_m2": 0.007854
+      },
+      {
+        "name": "Stephanandra chinensis",
+        "individuals": 2,
+        "basal_area_m2": 0.000174
+      },
+      {
+        "name": "Meliosma oldhamii",
+        "individuals": 1,
+        "basal_area_m2": 0.001385
+      },
+      {
+        "name": "Viburnum melanocarpum",
+        "individuals": 1,
+        "basal_area_m2": 0.000314
+      },
+      {
+        "name": "Viburnum sympodiale",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Euonymus hamiltonianus",
+        "individuals": 1,
+        "basal_area_m2": 7.9e-05
+      },
+      {
+        "name": "Lonicera elisae",
+        "individuals": 1,
+        "basal_area_m2": 7.9e-05
+      }
+    ]
   },
   {
     "plot_id": "TTZ-5",
@@ -93,7 +718,195 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 2,
+        "basal_area_m2": 0.54875
+      },
+      {
+        "name": "Quercus serrata",
+        "individuals": 5,
+        "basal_area_m2": 0.298087
+      },
+      {
+        "name": "Stewartia sinensis",
+        "individuals": 15,
+        "basal_area_m2": 0.081271
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 11,
+        "basal_area_m2": 0.082683
+      },
+      {
+        "name": "Cornus controversa",
+        "individuals": 5,
+        "basal_area_m2": 0.075423
+      },
+      {
+        "name": "Quercus shennongii",
+        "individuals": 4,
+        "basal_area_m2": 0.049536
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 5,
+        "basal_area_m2": 0.025834
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 7,
+        "basal_area_m2": 0.000987
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 5,
+        "basal_area_m2": 0.020325
+      },
+      {
+        "name": "Meliosma veitchiorum",
+        "individuals": 5,
+        "basal_area_m2": 0.013514
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 5,
+        "basal_area_m2": 0.009411
+      },
+      {
+        "name": "Euscaphis japonica",
+        "individuals": 5,
+        "basal_area_m2": 0.004668
+      },
+      {
+        "name": "Sorbus folgneri",
+        "individuals": 4,
+        "basal_area_m2": 0.001658
+      },
+      {
+        "name": "Acer palmatum",
+        "individuals": 3,
+        "basal_area_m2": 0.003576
+      },
+      {
+        "name": "Pterostyrax corymbosus",
+        "individuals": 3,
+        "basal_area_m2": 0.002234
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 3,
+        "basal_area_m2": 0.001821
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 3,
+        "basal_area_m2": 0.00058
+      },
+      {
+        "name": "Photinia beauverdiana",
+        "individuals": 2,
+        "basal_area_m2": 0.010532
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 2,
+        "basal_area_m2": 0.008185
+      },
+      {
+        "name": "Ailanthus altissima",
+        "individuals": 1,
+        "basal_area_m2": 0.008992
+      },
+      {
+        "name": "Styrax obassia",
+        "individuals": 1,
+        "basal_area_m2": 0.007698
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 1,
+        "basal_area_m2": 0.003318
+      },
+      {
+        "name": "Tilia japonica",
+        "individuals": 1,
+        "basal_area_m2": 0.003318
+      },
+      {
+        "name": "Hamamelis mollis",
+        "individuals": 1,
+        "basal_area_m2": 0.00132
+      },
+      {
+        "name": "Kalopanax septemlobus",
+        "individuals": 1,
+        "basal_area_m2": 0.000962
+      },
+      {
+        "name": "Acer amplum",
+        "individuals": 1,
+        "basal_area_m2": 0.000707
+      },
+      {
+        "name": "Meliosma oldhamii",
+        "individuals": 1,
+        "basal_area_m2": 0.000452
+      },
+      {
+        "name": "Elaeagnus pungens",
+        "individuals": 1,
+        "basal_area_m2": 0.000346
+      },
+      {
+        "name": "Diospyros lotus",
+        "individuals": 1,
+        "basal_area_m2": 0.000314
+      },
+      {
+        "name": "Rhododendron simsii",
+        "individuals": 1,
+        "basal_area_m2": 0.000284
+      },
+      {
+        "name": "Viburnum betulifolium",
+        "individuals": 1,
+        "basal_area_m2": 0.000254
+      },
+      {
+        "name": "Deutzia glauca",
+        "individuals": 1,
+        "basal_area_m2": 0.000227
+      },
+      {
+        "name": "Mallotus tenuifolius",
+        "individuals": 1,
+        "basal_area_m2": 0.000227
+      },
+      {
+        "name": "Fraxinus chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000154
+      },
+      {
+        "name": "Pittosporum illicioides",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Viburnum sympodiale",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Daphniphyllum macropodum",
+        "individuals": 1,
+        "basal_area_m2": 7.9e-05
+      }
+    ]
   },
   {
     "plot_id": "TTZ-6",
@@ -109,7 +922,165 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Quercus shennongii",
+        "individuals": 20,
+        "basal_area_m2": 0.873965
+      },
+      {
+        "name": "Litsea elongata",
+        "individuals": 24,
+        "basal_area_m2": 0.031455
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 1,
+        "basal_area_m2": 0.333159
+      },
+      {
+        "name": "Cladrastis wilsonii",
+        "individuals": 2,
+        "basal_area_m2": 0.16682
+      },
+      {
+        "name": "Daphniphyllum macropodum",
+        "individuals": 8,
+        "basal_area_m2": 0.007425
+      },
+      {
+        "name": "Emmenopterys henryi",
+        "individuals": 2,
+        "basal_area_m2": 0.080255
+      },
+      {
+        "name": "Idesia polycarpa",
+        "individuals": 3,
+        "basal_area_m2": 0.040064
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 4,
+        "basal_area_m2": 0.015499
+      },
+      {
+        "name": "Staphylea bumalda",
+        "individuals": 3,
+        "basal_area_m2": 0.022037
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 3,
+        "basal_area_m2": 0.020146
+      },
+      {
+        "name": "Callicarpa giraldii",
+        "individuals": 4,
+        "basal_area_m2": 0.002384
+      },
+      {
+        "name": "Stewartia sinensis",
+        "individuals": 3,
+        "basal_area_m2": 0.008038
+      },
+      {
+        "name": "Corylopsis sinensis",
+        "individuals": 3,
+        "basal_area_m2": 0.005989
+      },
+      {
+        "name": "Meliosma veitchiorum",
+        "individuals": 1,
+        "basal_area_m2": 0.034967
+      },
+      {
+        "name": "Edgeworthia chrysantha",
+        "individuals": 3,
+        "basal_area_m2": 0.000865
+      },
+      {
+        "name": "Gamblea ciliata var. evodiifolia",
+        "individuals": 3,
+        "basal_area_m2": 0.000341
+      },
+      {
+        "name": "Viburnum sympodiale",
+        "individuals": 2,
+        "basal_area_m2": 0.005081
+      },
+      {
+        "name": "Cornus controversa",
+        "individuals": 2,
+        "basal_area_m2": 0.00445
+      },
+      {
+        "name": "Pittosporum illicioides",
+        "individuals": 2,
+        "basal_area_m2": 0.000208
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 1,
+        "basal_area_m2": 0.010936
+      },
+      {
+        "name": "Sorbus alnifolia",
+        "individuals": 1,
+        "basal_area_m2": 0.005153
+      },
+      {
+        "name": "Yulania denudata",
+        "individuals": 1,
+        "basal_area_m2": 0.002922
+      },
+      {
+        "name": "Zelkova serrata",
+        "individuals": 1,
+        "basal_area_m2": 0.000755
+      },
+      {
+        "name": "Styrax obassia",
+        "individuals": 1,
+        "basal_area_m2": 0.000452
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 1,
+        "basal_area_m2": 0.000346
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 1,
+        "basal_area_m2": 0.000284
+      },
+      {
+        "name": "Euonymus hamiltonianus",
+        "individuals": 1,
+        "basal_area_m2": 0.000227
+      },
+      {
+        "name": "Deutzia schneideriana",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Viburnum plicatum f. tomentosum",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Photinia beauverdiana",
+        "individuals": 1,
+        "basal_area_m2": 0.000113
+      }
+    ]
   },
   {
     "plot_id": "TTZ-7",
@@ -125,7 +1096,170 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Castanea seguinii",
+        "individuals": 2,
+        "basal_area_m2": 0.780869
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 7,
+        "basal_area_m2": 0.561557
+      },
+      {
+        "name": "Quercus shennongii",
+        "individuals": 18,
+        "basal_area_m2": 0.26931
+      },
+      {
+        "name": "Litsea elongata",
+        "individuals": 12,
+        "basal_area_m2": 0.011529
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 9,
+        "basal_area_m2": 0.023535
+      },
+      {
+        "name": "Meliosma oldhamii",
+        "individuals": 5,
+        "basal_area_m2": 0.026889
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 6,
+        "basal_area_m2": 0.001397
+      },
+      {
+        "name": "Carpinus viminea",
+        "individuals": 3,
+        "basal_area_m2": 0.044744
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 5,
+        "basal_area_m2": 0.00275
+      },
+      {
+        "name": "Viburnum plicatum f. tomentosum",
+        "individuals": 4,
+        "basal_area_m2": 0.001373
+      },
+      {
+        "name": "Sorbus folgneri",
+        "individuals": 3,
+        "basal_area_m2": 0.018444
+      },
+      {
+        "name": "Prunus dielsiana",
+        "individuals": 1,
+        "basal_area_m2": 0.055613
+      },
+      {
+        "name": "Quercus serrata",
+        "individuals": 1,
+        "basal_area_m2": 0.051271
+      },
+      {
+        "name": "Pterostyrax corymbosus",
+        "individuals": 2,
+        "basal_area_m2": 0.028431
+      },
+      {
+        "name": "Symplocos tanakana",
+        "individuals": 3,
+        "basal_area_m2": 0.007066
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 3,
+        "basal_area_m2": 0.000622
+      },
+      {
+        "name": "Toxicodendron succedaneum",
+        "individuals": 1,
+        "basal_area_m2": 0.022167
+      },
+      {
+        "name": "Meliosma veitchiorum",
+        "individuals": 2,
+        "basal_area_m2": 0.001986
+      },
+      {
+        "name": "Rhododendron simsii",
+        "individuals": 2,
+        "basal_area_m2": 0.001346
+      },
+      {
+        "name": "Viburnum sympodiale",
+        "individuals": 2,
+        "basal_area_m2": 0.000606
+      },
+      {
+        "name": "Cornus controversa",
+        "individuals": 1,
+        "basal_area_m2": 0.01169
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 1,
+        "basal_area_m2": 0.001195
+      },
+      {
+        "name": "Diospyros lotus",
+        "individuals": 1,
+        "basal_area_m2": 0.001018
+      },
+      {
+        "name": "Euscaphis japonica",
+        "individuals": 1,
+        "basal_area_m2": 0.000531
+      },
+      {
+        "name": "Daphniphyllum macropodum",
+        "individuals": 1,
+        "basal_area_m2": 0.000415
+      },
+      {
+        "name": "Acer henryi",
+        "individuals": 1,
+        "basal_area_m2": 0.000346
+      },
+      {
+        "name": "Acer amplum",
+        "individuals": 1,
+        "basal_area_m2": 0.000284
+      },
+      {
+        "name": "Viburnum dilatatum",
+        "individuals": 1,
+        "basal_area_m2": 0.000227
+      },
+      {
+        "name": "Hamamelis mollis",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Stewartia sinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000177
+      },
+      {
+        "name": "Lonicera fragrantissima var. lancifolia",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 1,
+        "basal_area_m2": 9.5e-05
+      }
+    ]
   },
   {
     "plot_id": "TTZ-8",
@@ -141,7 +1275,170 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Quercus shennongii",
+        "individuals": 24,
+        "basal_area_m2": 0.645264
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 7,
+        "basal_area_m2": 0.311343
+      },
+      {
+        "name": "Pinus taiwanensis",
+        "individuals": 1,
+        "basal_area_m2": 0.211719
+      },
+      {
+        "name": "Corylopsis sinensis",
+        "individuals": 10,
+        "basal_area_m2": 0.012698
+      },
+      {
+        "name": "Photinia parvifolia",
+        "individuals": 6,
+        "basal_area_m2": 0.005913
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 3,
+        "basal_area_m2": 0.048718
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 1,
+        "basal_area_m2": 0.048344
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 3,
+        "basal_area_m2": 0.01291
+      },
+      {
+        "name": "Quercus serrata",
+        "individuals": 2,
+        "basal_area_m2": 0.024331
+      },
+      {
+        "name": "Acer palmatum",
+        "individuals": 3,
+        "basal_area_m2": 0.006931
+      },
+      {
+        "name": "Cornus kousa subsp. chinensis",
+        "individuals": 3,
+        "basal_area_m2": 0.002928
+      },
+      {
+        "name": "Hamamelis mollis",
+        "individuals": 3,
+        "basal_area_m2": 0.001144
+      },
+      {
+        "name": "Ilex macropoda",
+        "individuals": 1,
+        "basal_area_m2": 0.022352
+      },
+      {
+        "name": "Ailanthus altissima",
+        "individuals": 1,
+        "basal_area_m2": 0.021642
+      },
+      {
+        "name": "Acer davidii subsp. grosseri",
+        "individuals": 2,
+        "basal_area_m2": 0.005612
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 2,
+        "basal_area_m2": 0.002796
+      },
+      {
+        "name": "Acer amplum",
+        "individuals": 2,
+        "basal_area_m2": 0.000908
+      },
+      {
+        "name": "Maackia hupehensis",
+        "individuals": 1,
+        "basal_area_m2": 0.010532
+      },
+      {
+        "name": "Carpinus cordata",
+        "individuals": 1,
+        "basal_area_m2": 0.010387
+      },
+      {
+        "name": "Acer linganense",
+        "individuals": 1,
+        "basal_area_m2": 0.004185
+      },
+      {
+        "name": "Photinia megaphylla",
+        "individuals": 1,
+        "basal_area_m2": 0.003019
+      },
+      {
+        "name": "Carpinus viminea",
+        "individuals": 1,
+        "basal_area_m2": 0.002642
+      },
+      {
+        "name": "Toxicodendron succedaneum",
+        "individuals": 1,
+        "basal_area_m2": 0.002642
+      },
+      {
+        "name": "Tetradium glabrifolium",
+        "individuals": 1,
+        "basal_area_m2": 0.001963
+      },
+      {
+        "name": "Alangium chinense",
+        "individuals": 1,
+        "basal_area_m2": 0.001257
+      },
+      {
+        "name": "Schoepfia jasminodora",
+        "individuals": 1,
+        "basal_area_m2": 0.000661
+      },
+      {
+        "name": "Yulania amoena",
+        "individuals": 1,
+        "basal_area_m2": 0.000346
+      },
+      {
+        "name": "Photinia beauverdiana",
+        "individuals": 1,
+        "basal_area_m2": 0.000314
+      },
+      {
+        "name": "Tilia japonica",
+        "individuals": 1,
+        "basal_area_m2": 0.000254
+      },
+      {
+        "name": "Deutzia ningpoensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000227
+      },
+      {
+        "name": "Viburnum setigerum",
+        "individuals": 1,
+        "basal_area_m2": 0.000201
+      },
+      {
+        "name": "Callicarpa bodinieri",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      }
+    ]
   },
   {
     "plot_id": "TTZ-9",
@@ -157,6 +1454,139 @@
       "Tree",
       "Woody"
     ],
-    "source": "plantComm_composition.xlsx"
+    "source": "plantComm_composition.xlsx",
+    "census_year": 2019,
+    "species": [
+      {
+        "name": "Liquidambar formosana",
+        "individuals": 21,
+        "basal_area_m2": 0.556056
+      },
+      {
+        "name": "Pterocarya stenoptera",
+        "individuals": 2,
+        "basal_area_m2": 0.672422
+      },
+      {
+        "name": "Lindera praecox",
+        "individuals": 11,
+        "basal_area_m2": 0.018285
+      },
+      {
+        "name": "Quercus glauca",
+        "individuals": 8,
+        "basal_area_m2": 0.018762
+      },
+      {
+        "name": "Lindera glauca",
+        "individuals": 7,
+        "basal_area_m2": 0.019995
+      },
+      {
+        "name": "Deutzia ningpoensis",
+        "individuals": 4,
+        "basal_area_m2": 0.000869
+      },
+      {
+        "name": "Celtis biondii",
+        "individuals": 3,
+        "basal_area_m2": 0.002797
+      },
+      {
+        "name": "Quercus shennongii",
+        "individuals": 2,
+        "basal_area_m2": 0.010541
+      },
+      {
+        "name": "Acer davidii",
+        "individuals": 2,
+        "basal_area_m2": 0.006937
+      },
+      {
+        "name": "Carpinus turczaninowii",
+        "individuals": 2,
+        "basal_area_m2": 0.005821
+      },
+      {
+        "name": "Cornus macrophylla",
+        "individuals": 2,
+        "basal_area_m2": 0.004647
+      },
+      {
+        "name": "Cunninghamia lanceolata",
+        "individuals": 2,
+        "basal_area_m2": 0.002906
+      },
+      {
+        "name": "Toxicodendron succedaneum",
+        "individuals": 2,
+        "basal_area_m2": 0.001888
+      },
+      {
+        "name": "Castanea seguinii",
+        "individuals": 2,
+        "basal_area_m2": 0.000402
+      },
+      {
+        "name": "Lonicera modesta",
+        "individuals": 2,
+        "basal_area_m2": 0.000265
+      },
+      {
+        "name": "Platycarya strobilacea",
+        "individuals": 2,
+        "basal_area_m2": 0.00019
+      },
+      {
+        "name": "Zelkova serrata",
+        "individuals": 1,
+        "basal_area_m2": 0.016061
+      },
+      {
+        "name": "Fortunearia sinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.013478
+      },
+      {
+        "name": "Prunus pseudocerasus",
+        "individuals": 1,
+        "basal_area_m2": 0.010387
+      },
+      {
+        "name": "Acer palmatum",
+        "individuals": 1,
+        "basal_area_m2": 0.000962
+      },
+      {
+        "name": "Corylopsis sinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000616
+      },
+      {
+        "name": "Fraxinus insularis",
+        "individuals": 1,
+        "basal_area_m2": 0.000491
+      },
+      {
+        "name": "Fraxinus chinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Viburnum plicatum f. tomentosum",
+        "individuals": 1,
+        "basal_area_m2": 0.000133
+      },
+      {
+        "name": "Litsea coreana var. sinensis",
+        "individuals": 1,
+        "basal_area_m2": 0.000113
+      },
+      {
+        "name": "Deutzia glauca",
+        "individuals": 1,
+        "basal_area_m2": 9.5e-05
+      }
+    ]
   }
 ]

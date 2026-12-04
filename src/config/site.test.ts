@@ -11,7 +11,7 @@ describe("site paths", () => {
     expect(assetUrl("data/index.json", "/tianma-ltmp/")).toBe("/tianma-ltmp/data/index.json");
   });
   it("has six concise navigation groups", () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "平台概况", "海拔样地", "监测与方法", "数据探索", "物种与成果"]);
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "平台概况", "海拔样地", "监测内容", "数据探索", "物种快照"]);
   });
   it("rejects external page targets", () => {
     expect(() => pageUrl("https://example.com", "/")).toThrow("Internal path required");

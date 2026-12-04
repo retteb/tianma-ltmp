@@ -1,6 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SourceNote from "../components/ui/SourceNote.astro";
 import methods from "../content/monitoring-methods.json";
+import { assetUrl } from "../config/site";
+const gallery = [
+  { file: "method-growth-band.webp", title: "树木生长环" },
+  { file: "method-air-monitor.webp", title: "空气温湿度监测设备" },
+  { file: "method-soil-monitor.webp", title: "土壤温湿度监测设备" },
+  { file: "method-soil-survey.webp", title: "土壤调查" },
+  { file: "method-lidar-flight.webp", title: "无人机激光雷达航测" },
+];
 ---
-<BaseLayout title="监测与方法" description="了解固定样地、树木生长环、环境传感器、红外相机和无人机激光雷达的监测方法。"><header class="page-intro"><div class="container"><div class="kicker">FIELD PROTOCOLS</div><h1>让每一次观测，都可以比较</h1><p>固定样地提供共同空间框架，规范方法提供共同时间尺度。不同监测手段彼此补充，构成从个体到群落、从环境到野生动物的记录体系。</p></div></header><section class="section"><div class="container">{methods.map(method=><article class="method-detail"><div><span class="kicker">{method.number} · {method.subtitle}</span><h2>{method.title}</h2><p class="meta">{method.frequency}<br />{method.unit}</p></div><p>{method.description}</p></article>)}<div class="prose"><h2>发布数据的质量控制</h2><p>小时数据先生成日汇总：至少18条有效记录且覆盖率不低于75%，才计算日均值、最小值和最大值。月汇总仅使用有效日，有效天数不足当月75%时记为缺测。缺测不以零填充。</p><p>空气记录中647米和692米等原始海拔通过独立字段保留，筛选时仍归入对应标准样地。TTZ-4土壤相关序列在设备与合并规则明确前，不生成默认合并结果。</p><SourceNote text="监测方法依据2023年研究报告；汇总阈值属于网站发布规则，须经科研审核后用于正式公开。" /></div></div></section></BaseLayout>
+<BaseLayout title="监测内容" description="了解固定样地、树木生长环、环境传感器、红外相机和无人机激光雷达的监测方法。"><header class="page-intro"><div class="container"><div class="kicker">FIELD PROTOCOLS</div><h1>监测内容</h1><p>固定样地、植物群落调查、树木生长环、环境传感器、红外相机和激光雷达共同构成平台的监测体系。</p></div></header><section class="section"><div class="container">{methods.map(method=><article class="method-detail"><div><span class="kicker">{method.number} · {method.subtitle}</span><h2>{method.title}</h2><p class="meta">{method.frequency}<br />{method.unit}</p></div><p>{method.description}</p></article>)}<div class="method-gallery"><h2>监测现场与设备</h2><div class="method-photo-grid">{gallery.map(item=><figure class="method-photo"><img src={assetUrl(`media/${item.file}`,import.meta.env.BASE_URL)} alt={item.title} loading="lazy" /><figcaption>{item.title}</figcaption></figure>)}</div></div></div></section></BaseLayout>
