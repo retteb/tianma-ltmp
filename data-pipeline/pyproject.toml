@@ -10,3 +10,6 @@ pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "--basetemp=artifacts/pytest"
 
+
+[tool.setuptools]
+packages = ["tianma_pipeline"]
