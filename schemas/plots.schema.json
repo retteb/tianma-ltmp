@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "standard_elevation_m", "area_m2", "census_year", "recorded_elevations_m"],
+    "properties": {
+      "id": {"type": "string", "pattern": "^TTZ-(10|[1-9])$"},
+      "standard_elevation_m": {"type": "number"},
+      "area_m2": {"const": 400},
+      "census_year": {"const": 2019},
+      "recorded_elevations_m": {"type": "array", "items": {"type": "number"}}
+    }
+  }
+}

@@ -11,3 +11,4 @@ artifacts/
 public/data/generated/
 public/media/generated/
 data-pipeline/.venv/
+*.egg-info/
