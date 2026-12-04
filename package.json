@@ -12,9 +12,9 @@
     "test:all": "npm run test:unit && npm run test:e2e"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.16.0",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
     "echarts": "^6.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -23,6 +23,6 @@
     "@playwright/test": "^1.56.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,718 @@
+{
+  "identified_count": 36,
+  "total_count": 37,
+  "source_version": "2021",
+  "taxa": [
+    {
+      "id": "sp-001",
+      "name": "东北刺猬",
+      "latin_name": "Erinaceus amurensis",
+      "order": "劳亚食虫目",
+      "family": "猬科",
+      "group": "兽类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        900,
+        1400,
+        1600
+      ]
+    },
+    {
+      "id": "sp-002",
+      "name": "赤腹松鼠",
+      "latin_name": "Callosciurus erythraeus",
+      "order": "啮齿目",
+      "family": "松鼠科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1400
+      ]
+    },
+    {
+      "id": "sp-003",
+      "name": "岩松鼠",
+      "latin_name": "Sciurotamias davidianus",
+      "order": "啮齿目",
+      "family": "松鼠科",
+      "group": "兽类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": true,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1100,
+        1200,
+        1500
+      ]
+    },
+    {
+      "id": "sp-004",
+      "name": "蒙古兔",
+      "latin_name": "Lepus tolai",
+      "order": "兔形目",
+      "family": "兔科",
+      "group": "兽类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        1000,
+        1600
+      ]
+    },
+    {
+      "id": "sp-005",
+      "name": "猪獾",
+      "latin_name": "Arctonyx collaris",
+      "order": "食肉目",
+      "family": "鼬科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "NT",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-006",
+      "name": "亚洲狗獾",
+      "latin_name": "Meles leucurus",
+      "order": "食肉目",
+      "family": "鼬科",
+      "group": "兽类",
+      "fauna": "P",
+      "red_list_status": "NT",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1600
+      ]
+    },
+    {
+      "id": "sp-007",
+      "name": "鼬獾",
+      "latin_name": "Melogale moschata",
+      "order": "食肉目",
+      "family": "鼬科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "NT",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        700,
+        900,
+        1000,
+        1100,
+        1200
+      ]
+    },
+    {
+      "id": "sp-008",
+      "name": "黄鼬",
+      "latin_name": "Mustela sibirica",
+      "order": "食肉目",
+      "family": "鼬科",
+      "group": "兽类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-009",
+      "name": "花面狸",
+      "latin_name": "Paguma larvata",
+      "order": "食肉目",
+      "family": "灵猫科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "NT",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-010",
+      "name": "貉",
+      "latin_name": "Nyctereutes procyonoides",
+      "order": "食肉目",
+      "family": "犬科",
+      "group": "兽类",
+      "fauna": "W",
+      "red_list_status": "NT",
+      "national_grade": "二级",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700
+      ]
+    },
+    {
+      "id": "sp-011",
+      "name": "小麂",
+      "latin_name": "Muntiacus reevesi",
+      "order": "鲸偶蹄目",
+      "family": "鹿科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "VU",
+      "national_grade": "",
+      "endemic": true,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-012",
+      "name": "安徽麝",
+      "latin_name": "Moschus anhuiensis",
+      "order": "鲸偶蹄目",
+      "family": "麝科",
+      "group": "兽类",
+      "fauna": "O",
+      "red_list_status": "EN",
+      "national_grade": "一级",
+      "endemic": true,
+      "identified": true,
+      "recorded_elevations_m": [
+        1000,
+        1100,
+        1200,
+        1300,
+        1500
+      ]
+    },
+    {
+      "id": "sp-013",
+      "name": "野猪",
+      "latin_name": "Sus scrofa",
+      "order": "鲸偶蹄目",
+      "family": "猪科",
+      "group": "兽类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-014",
+      "name": "勺鸡",
+      "latin_name": "Pucrasia macrolopha",
+      "order": "鸡形目",
+      "family": "雉科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "二级",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1200,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-015",
+      "name": "白冠长尾雉",
+      "latin_name": "Syrmaticus reevesii",
+      "order": "鸡形目",
+      "family": "雉科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "EN",
+      "national_grade": "一级",
+      "endemic": true,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        700,
+        1000,
+        1400
+      ]
+    },
+    {
+      "id": "sp-016",
+      "name": "山斑鸠",
+      "latin_name": "Streptopelia orientalis",
+      "order": "鸽形目",
+      "family": "鸠鸽科",
+      "group": "鸟类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        900,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-017",
+      "name": "灰头绿啄木鸟",
+      "latin_name": "Picus canus",
+      "order": "䴕形目",
+      "family": "啄木鸟科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1100
+      ]
+    },
+    {
+      "id": "sp-018",
+      "name": "大斑啄木鸟",
+      "latin_name": "Dendrocopos major",
+      "order": "䴕形目",
+      "family": "啄木鸟科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1300
+      ]
+    },
+    {
+      "id": "sp-019",
+      "name": "紫啸鸫",
+      "latin_name": "Myophonus caeruleus",
+      "order": "雀形目",
+      "family": "鹟科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1000,
+        1100,
+        1600
+      ]
+    },
+    {
+      "id": "sp-020",
+      "name": "红胁蓝尾鸲",
+      "latin_name": "Tarsiger cyanurus",
+      "order": "雀形目",
+      "family": "鹟科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-021",
+      "name": "虎斑地鸫",
+      "latin_name": "Zoothera aurea",
+      "order": "雀形目",
+      "family": "鸫科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        1000,
+        1400,
+        1600
+      ]
+    },
+    {
+      "id": "sp-022",
+      "name": "灰背鸫",
+      "latin_name": "Turdus hortulorum",
+      "order": "雀形目",
+      "family": "鸫科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        1100
+      ]
+    },
+    {
+      "id": "sp-023",
+      "name": "白腹鸫",
+      "latin_name": "Turdus pallidus",
+      "order": "雀形目",
+      "family": "鸫科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-024",
+      "name": "乌鸫",
+      "latin_name": "Turdus mandarinus",
+      "order": "雀形目",
+      "family": "鸫科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": true,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-025",
+      "name": "斑鸫",
+      "latin_name": "Turdus eunomus",
+      "order": "雀形目",
+      "family": "鸫科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-026",
+      "name": "大嘴乌鸦",
+      "latin_name": "Corvus macrorhynchos",
+      "order": "雀形目",
+      "family": "鸦科",
+      "group": "鸟类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1000,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-027",
+      "name": "小嘴乌鸦",
+      "latin_name": "Corvus corone",
+      "order": "雀形目",
+      "family": "鸦科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1100
+      ]
+    },
+    {
+      "id": "sp-028",
+      "name": "红嘴蓝鹊",
+      "latin_name": "Urocissa erythroryncha",
+      "order": "雀形目",
+      "family": "鸦科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900
+      ]
+    },
+    {
+      "id": "sp-029",
+      "name": "松鸦",
+      "latin_name": "Garrulus glandarius",
+      "order": "雀形目",
+      "family": "鸦科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1300,
+        1400,
+        1500
+      ]
+    },
+    {
+      "id": "sp-030",
+      "name": "画眉",
+      "latin_name": "Garrulax canorus",
+      "order": "雀形目",
+      "family": "噪鹛科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "NT",
+      "national_grade": "二级",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        900,
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-031",
+      "name": "黑领噪鹛",
+      "latin_name": "Pterorhinus pectoralis",
+      "order": "雀形目",
+      "family": "噪鹛科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        600,
+        1600
+      ]
+    },
+    {
+      "id": "sp-032",
+      "name": "红嘴相思鸟",
+      "latin_name": "Leiothrix lutea",
+      "order": "雀形目",
+      "family": "噪鹛科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "二级",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-033",
+      "name": "棕颈钩嘴鹛",
+      "latin_name": "Pomatorhinus ruficollis",
+      "order": "雀形目",
+      "family": "林鹛科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-034",
+      "name": "大山雀",
+      "latin_name": "Parus minor",
+      "order": "雀形目",
+      "family": "山雀科",
+      "group": "鸟类",
+      "fauna": "O",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        700,
+        900,
+        1100,
+        1300,
+        1600
+      ]
+    },
+    {
+      "id": "sp-035",
+      "name": "燕雀",
+      "latin_name": "Fringilla montifringilla",
+      "order": "雀形目",
+      "family": "燕雀科",
+      "group": "鸟类",
+      "fauna": "P",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "sp-036",
+      "name": "树鹨",
+      "latin_name": "Anthus hodgsoni",
+      "order": "雀形目",
+      "family": "鹡鸰科",
+      "group": "鸟类",
+      "fauna": "W",
+      "red_list_status": "LC",
+      "national_grade": "",
+      "endemic": false,
+      "identified": true,
+      "recorded_elevations_m": [
+        1600
+      ]
+    },
+    {
+      "id": "sp-037",
+      "name": "小型啮齿类",
+      "latin_name": "",
+      "order": "啮齿目",
+      "family": "",
+      "group": "兽类",
+      "fauna": "",
+      "red_list_status": "",
+      "national_grade": "",
+      "endemic": false,
+      "identified": false,
+      "recorded_elevations_m": [
+        600,
+        700,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ]
+    }
+  ]
+}

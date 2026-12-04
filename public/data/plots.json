@@ -1,0 +1,114 @@
+[
+  {
+    "id": "TTZ-1",
+    "standard_elevation_m": 1586.55,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1587.0
+    ],
+    "dominant_species_zh": "台湾松",
+    "vegetation": "常绿针叶林"
+  },
+  {
+    "id": "TTZ-2",
+    "standard_elevation_m": 1513.84,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1514.0
+    ],
+    "dominant_species_zh": "台湾松",
+    "vegetation": "常绿针叶林"
+  },
+  {
+    "id": "TTZ-3",
+    "standard_elevation_m": 1422.56,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1423.0
+    ],
+    "dominant_species_zh": "台湾松、锐齿槲栎、茅栗",
+    "vegetation": "落叶阔叶与常绿针叶混交林"
+  },
+  {
+    "id": "TTZ-4",
+    "standard_elevation_m": 1293.34,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1293.0
+    ],
+    "dominant_species_zh": "枹栎、锐齿槲栎",
+    "vegetation": "落叶阔叶林"
+  },
+  {
+    "id": "TTZ-5",
+    "standard_elevation_m": 1165.9,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1166.0
+    ],
+    "dominant_species_zh": "台湾松、枹栎",
+    "vegetation": "落叶阔叶与常绿针叶混交林"
+  },
+  {
+    "id": "TTZ-6",
+    "standard_elevation_m": 1084.2,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      1084.0
+    ],
+    "dominant_species_zh": "小叶青冈、茅栗、香槐",
+    "vegetation": "常绿落叶阔叶混交林"
+  },
+  {
+    "id": "TTZ-7",
+    "standard_elevation_m": 990.52,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      991.0
+    ],
+    "dominant_species_zh": "茅栗、化香树、小叶青冈",
+    "vegetation": "常绿落叶阔叶混交林"
+  },
+  {
+    "id": "TTZ-8",
+    "standard_elevation_m": 917.89,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      918.0
+    ],
+    "dominant_species_zh": "小叶青冈、化香树、台湾松、茅栗",
+    "vegetation": "常绿落叶阔叶混交林"
+  },
+  {
+    "id": "TTZ-9",
+    "standard_elevation_m": 676.74,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      677.0,
+      692.0
+    ],
+    "dominant_species_zh": "枫杨、枫香树",
+    "vegetation": "次生性落叶阔叶林"
+  },
+  {
+    "id": "TTZ-10",
+    "standard_elevation_m": 630.22,
+    "area_m2": 400,
+    "census_year": 2019,
+    "recorded_elevations_m": [
+      630.0,
+      647.0
+    ],
+    "dominant_species_zh": "枫香树、黄檀",
+    "vegetation": "次生性落叶阔叶林"
+  }
+]

@@ -1,0 +1,45 @@
+import csv
+import hashlib
+from pathlib import Path
+from PIL import Image
+import piexif
+import pytest
+from tianma_pipeline.media import sanitize_image, assert_no_location_metadata, publish_media
+
+def gps_jpeg(path):
+    image = Image.new("RGB", (1800, 1200), (30, 90, 50))
+    exif = {"GPS": {piexif.GPSIFD.GPSLatitude: ((31, 1), (6, 1), (0, 1)), piexif.GPSIFD.GPSLatitudeRef: b"N"}}
+    image.save(path, exif=piexif.dump(exif))
+
+def test_sanitize_removes_gps_without_changing_original(tmp_path):
+    source = tmp_path / "source.jpg"
+    target = tmp_path / "public.webp"
+    gps_jpeg(source)
+    before = hashlib.sha256(source.read_bytes()).hexdigest()
+    record = sanitize_image(source, target, max_width=900)
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == before
+    assert record.width == 900
+    assert_no_location_metadata(target)
+    with Image.open(target) as image:
+        assert image.format == "WEBP"
+        assert not image.getexif()
+
+def test_residual_gps_blocks_publication(tmp_path):
+    source = tmp_path / "unsafe.jpg"
+    gps_jpeg(source)
+    with pytest.raises(ValueError, match="GPS"):
+        assert_no_location_metadata(source)
+
+def test_public_release_excludes_unapproved_media(tmp_path):
+    source = tmp_path / "animal.jpg"
+    Image.new("RGB", (100, 80), "green").save(source)
+    manifest = tmp_path / "rights.csv"
+    with manifest.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["source_key", "species_name", "creator", "rights_holder", "scope", "evidence", "attribution", "watermark", "alt_text", "review_state"])
+        writer.writeheader()
+        for state in ["local_preview", "approved"]:
+            writer.writerow({"source_key": "animal.jpg", "species_name": "安徽麝", "creator": "项目资料", "rights_holder": "项目方", "scope": "网站展示", "evidence": state, "attribution": "项目资料", "watermark": "否", "alt_text": "红外相机记录的安徽麝", "review_state": state})
+    local = publish_media(manifest, source_root=tmp_path, output=tmp_path / "local", public_release=False)
+    public = publish_media(manifest, source_root=tmp_path, output=tmp_path / "public", public_release=True)
+    assert len(local) == 2
+    assert len(public) == 1

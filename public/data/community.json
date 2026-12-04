@@ -1,0 +1,162 @@
+[
+  {
+    "plot_id": "TTZ-1",
+    "richness": 16,
+    "woody_individuals": 128,
+    "dominant_species": [
+      "Pinus taiwanensis",
+      "Symplocos tanakana",
+      "Lindera obtusiloba"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-10",
+    "richness": 23,
+    "woody_individuals": 198,
+    "dominant_species": [
+      "Liquidambar formosana",
+      "Camellia oleifera",
+      "Dalbergia hupeana"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-2",
+    "richness": 16,
+    "woody_individuals": 190,
+    "dominant_species": [
+      "Pinus taiwanensis",
+      "Lindera obtusiloba",
+      "Symplocos tanakana"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-3",
+    "richness": 33,
+    "woody_individuals": 203,
+    "dominant_species": [
+      "Pinus taiwanensis",
+      "Quercus aliena var. acutiserrata",
+      "Castanea seguinii"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-4",
+    "richness": 34,
+    "woody_individuals": 161,
+    "dominant_species": [
+      "Quercus serrata",
+      "Symplocos tanakana",
+      "Quercus aliena var. acutiserrata"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-5",
+    "richness": 37,
+    "woody_individuals": 112,
+    "dominant_species": [
+      "Pinus taiwanensis",
+      "Quercus serrata",
+      "Stewartia sinensis"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-6",
+    "richness": 31,
+    "woody_individuals": 105,
+    "dominant_species": [
+      "Quercus shennongii",
+      "Litsea elongata",
+      "Castanea seguinii"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-7",
+    "richness": 32,
+    "woody_individuals": 103,
+    "dominant_species": [
+      "Castanea seguinii",
+      "Platycarya strobilacea",
+      "Quercus shennongii"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-8",
+    "richness": 32,
+    "woody_individuals": 89,
+    "dominant_species": [
+      "Quercus shennongii",
+      "Platycarya strobilacea",
+      "Pinus taiwanensis"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  },
+  {
+    "plot_id": "TTZ-9",
+    "richness": 26,
+    "woody_individuals": 84,
+    "dominant_species": [
+      "Liquidambar formosana",
+      "Pterocarya stenoptera",
+      "Lindera praecox"
+    ],
+    "layers": [
+      "Shrub",
+      "Tree",
+      "Woody"
+    ],
+    "source": "plantComm_composition.xlsx"
+  }
+]
