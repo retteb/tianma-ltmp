@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MediaRecord, Plot, Taxon } from "../../types";
-import { assetUrl, pageUrl } from "../../config/site";
-import { parsePlotQuery } from "../../lib/queryState";
+import { clientUrl } from "../../config/site";
+import { parsePlotQuery, safeReplaceUrl } from "../../lib/queryState";
 
 export default function SpeciesFilter({
   taxa,
@@ -36,7 +36,7 @@ export default function SpeciesFilter({
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    window.history.replaceState({}, "", url);
+    safeReplaceUrl(url);
   }, [plot, grade, group, query]);
 
   const identifiedTaxa = taxa.filter((taxon) => taxon.identified);
@@ -129,7 +129,7 @@ export default function SpeciesFilter({
             <article className="species-card" key={taxon.id} hidden={!visible(taxon)}>
               {photo ? (
                 <img
-                  src={assetUrl(photo.thumbnail_src, import.meta.env.BASE_URL)}
+                  src={clientUrl(photo.thumbnail_src, import.meta.env.BASE_URL)}
                   alt={photo.alt_text}
                   loading="lazy"
                 />
@@ -150,7 +150,7 @@ export default function SpeciesFilter({
                     ? `记录海拔：${taxon.recorded_elevations_m.join("、")} m`
                     : "汇总名录记录"}
                 </p>
-                <a href={pageUrl(`/species/${taxon.id}/`, import.meta.env.BASE_URL)}>
+                <a href={clientUrl(`/species/${taxon.id}/`, import.meta.env.BASE_URL)}>
                   查看物种档案 →
                 </a>
               </div>

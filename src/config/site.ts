@@ -37,6 +37,33 @@ export function assetUrl(path: string, base = "/"): string {
   return pageUrl(path, base);
 }
 
+export function relativeRoot(pathname: string, base = "/"): string {
+  const normBase = normalizedBase(base);
+  const pathOnly = (pathname.split(/[?#]/)[0] || "/");
+  let rel = pathOnly;
+  if (normBase !== "/") {
+    const baseNoTrail = normBase.slice(0, -1);
+    if (pathOnly === baseNoTrail || pathOnly === normBase) {
+      rel = "";
+    } else if (pathOnly.startsWith(normBase)) {
+      rel = pathOnly.slice(normBase.length);
+    }
+  }
+  const segments = rel.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+  return segments.length === 0 ? "." : Array(segments.length).fill("..").join("/");
+}
+
+export function clientUrl(path: string, base = "/"): string {
+  const clean = internalPath(path);
+  if (typeof document !== "undefined") {
+    const siteRoot = document.documentElement.dataset.siteRoot;
+    if (siteRoot) {
+      return clean ? `${siteRoot}/${clean}` : `${siteRoot}/`;
+    }
+  }
+  return pageUrl(path, base);
+}
+
 function normalizePathname(pathname: string): string {
   const stripped = pathname.split(/[?#]/)[0] || "/";
   if (stripped === "/") return "/";

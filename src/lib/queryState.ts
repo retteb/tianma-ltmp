@@ -1,4 +1,4 @@
-import { pageUrl } from "../config/site";
+import { clientUrl } from "../config/site";
 
 export type ExploreMode = "single" | "compare-plots" | "compare-years";
 
@@ -34,17 +34,25 @@ export function parseComparePlots(value: string | null, exclude?: string): strin
 }
 
 export function plotHref(id: string): string {
-  return `${pageUrl("/about/", base())}?plot=${encodeURIComponent(id)}#plot-network`;
+  return `${clientUrl("/about/", base())}?plot=${encodeURIComponent(id)}#plot-network`;
 }
 
 export function plotDetailHref(id: string): string {
-  return pageUrl(`/plots/${encodeURIComponent(id.toLowerCase())}/`, base());
+  return clientUrl(`/plots/${encodeURIComponent(id.toLowerCase())}/`, base());
 }
 
 export function dataHref(id: string): string {
-  return `${pageUrl("/data/", base())}?plot=${encodeURIComponent(id)}`;
+  return `${clientUrl("/data/", base())}?plot=${encodeURIComponent(id)}`;
 }
 
 export function speciesHref(id: string): string {
-  return `${pageUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
+  return `${clientUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
+}
+
+export function safeReplaceUrl(url: URL): void {
+  try {
+    window.history.replaceState({}, "", url);
+  } catch {
+    // Ignore SecurityError in sandboxed iframes or restricted history contexts
+  }
 }

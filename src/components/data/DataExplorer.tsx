@@ -13,6 +13,7 @@ import {
   type ExploreMode,
   parseComparePlots,
   parseExploreMode,
+  safeReplaceUrl,
 } from "../../lib/queryState";
 import EnvironmentChart from "./EnvironmentChart";
 import GrowthChart from "./GrowthChart";
@@ -148,7 +149,7 @@ export default function DataExplorer({
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    window.history.replaceState({}, "", url);
+    safeReplaceUrl(url);
   }, [plot, year, topic, metric, month, effectiveMode, activeComparePlots, loaded]);
 
   // Fetch required chunks lazily based on active mode
@@ -588,7 +589,7 @@ export default function DataExplorer({
                   <p className="chart-caption">注：TTZ-4 当前土壤指标暂无公开展示数据，已自动跳过。</p>
                 )}
                 <EnvironmentChart
-                  records={singleEnvRecords.filter((item) => !month || item.date.slice(5, 7) === month)}
+                  records={visibleSingleEnv}
                   comparison={envComparison}
                   mode={effectiveMode}
                   metric={metric}

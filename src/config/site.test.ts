@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV_ITEMS, assetUrl, isActiveNav, pageUrl } from "./site";
+import { NAV_ITEMS, assetUrl, clientUrl, isActiveNav, pageUrl, relativeRoot } from "./site";
 
 describe("site paths", () => {
   it("joins root paths", () => {
@@ -9,6 +9,28 @@ describe("site paths", () => {
   it("supports GitHub project pages", () => {
     expect(pageUrl("/plots/", "/tianma-ltmp/")).toBe("/tianma-ltmp/plots/");
     expect(assetUrl("data/index.json", "/tianma-ltmp/")).toBe("/tianma-ltmp/data/index.json");
+  });
+  it("computes relative root prefixes from route pathnames", () => {
+    expect(relativeRoot("/")).toBe(".");
+    expect(relativeRoot("/plots/")).toBe("..");
+    expect(relativeRoot("/plots/ttz-1/")).toBe("../..");
+    expect(relativeRoot("/tianma-ltmp/", "/tianma-ltmp/")).toBe(".");
+    expect(relativeRoot("/tianma-ltmp/data/", "/tianma-ltmp/")).toBe("..");
+  });
+  it("falls back to pageUrl for clientUrl when document is unavailable and uses data-site-root in browser", () => {
+    expect(clientUrl("data/env-manifest.json", "/")).toBe("/data/env-manifest.json");
+    expect(clientUrl("/species/sp-001/", "/tianma-ltmp/")).toBe("/tianma-ltmp/species/sp-001/");
+    const prevDoc = globalThis.document;
+    (globalThis as { document?: unknown }).document = {
+      documentElement: { dataset: { siteRoot: ".." } },
+    };
+    try {
+      expect(clientUrl("data/env-manifest.json", "/")).toBe("../data/env-manifest.json");
+      expect(clientUrl("/species/sp-001/", "/")).toBe("../species/sp-001/");
+      expect(clientUrl("/", "/")).toBe("../");
+    } finally {
+      (globalThis as { document?: unknown }).document = prevDoc;
+    }
   });
   it("has seven navigation groups including research results", () => {
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([

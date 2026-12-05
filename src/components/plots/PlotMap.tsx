@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CircleMarker, Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { MapPoint } from "../../types";
-import { assetUrl } from "../../config/site";
+import { clientUrl } from "../../config/site";
 
 const TILE_TIMEOUT_MS = 8000;
 
@@ -83,7 +83,7 @@ export default function PlotMap({ points, active, onSelect }: { points: MapPoint
     <div className="public-map-shell">
       <div ref={container} className="public-map" data-map-ready={ready} style={{ visibility: failed ? "hidden" : "visible" }} role="region" aria-label="OpenStreetMap样地分布地图"></div>
       {!ready && !failed && <div className="public-map-loading">正在加载公开地图底图…</div>}
-      {failed && <><img className="plot-map-fallback" src={assetUrl("media/plot-distribution.webp", import.meta.env.BASE_URL)} alt="天马保护区十个长期观测样地的地形高程与点位分布图" /><button className="button map-retry" onClick={retryMap}>重试公开地图</button></>}
+      {failed && <><img className="plot-map-fallback" src={clientUrl("media/plot-distribution.webp", import.meta.env.BASE_URL)} alt="天马保护区十个长期观测样地的地形高程与点位分布图" /><button className="button map-retry" onClick={retryMap}>重试公开地图</button></>}
     </div>
     <div className="plot-map-selector" aria-label="选择样地">{ordered.map(point => <button key={point.plot_id} aria-pressed={active === point.plot_id} onClick={() => onSelect(point.plot_id)}><b>{point.plot_id}</b><small>{Math.round(point.elevation)} m</small></button>)}</div>
     <div className="plot-map-footer"><span>公开底图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>；点位为约百米概化位置，不用于精确导航；底图加载失败时显示研究报告地形图。</span></div>

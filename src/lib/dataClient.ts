@@ -1,9 +1,9 @@
-import { assetUrl } from "../config/site";
+import { clientUrl } from "../config/site";
 import type { EnvironmentRecord, GrowthRecord } from "../types";
 let manifestPromise: Promise<Record<string, Record<string, string[]>>> | undefined;
 const cache = new Map<string, Promise<unknown>>();
 function fetchJSON<T>(path: string): Promise<T> {
-  const key = assetUrl(path, import.meta.env.BASE_URL);
+  const key = clientUrl(path, import.meta.env.BASE_URL);
   if (!cache.has(key)) cache.set(key, fetch(key).then(response => { if (!response.ok) throw new Error(`数据加载失败（${response.status}）`); return response.json(); }).catch(error => { cache.delete(key); throw error; }));
   return cache.get(key) as Promise<T>;
 }

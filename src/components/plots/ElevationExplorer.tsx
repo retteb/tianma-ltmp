@@ -3,7 +3,7 @@ import type { MapPoint, Plot } from "../../types";
 import ElevationRail from "./ElevationRail";
 import TerrainIllustration from "./TerrainIllustration";
 import PlotMap from "./PlotMap";
-import { dataHref, parsePlotQuery, plotDetailHref, speciesHref } from "../../lib/queryState";
+import { dataHref, parsePlotQuery, plotDetailHref, safeReplaceUrl, speciesHref } from "../../lib/queryState";
 
 export default function ElevationExplorer({ plots, points }: { plots: Plot[]; points: MapPoint[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -23,7 +23,7 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
   useEffect(() => {
     const url = new URL(window.location.href);
     url.searchParams.set("plot", active);
-    window.history.replaceState({}, "", url);
+    safeReplaceUrl(url);
   }, [active]);
 
   function select(id: string) {

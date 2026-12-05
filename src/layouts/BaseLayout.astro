@@ -1,11 +1,50 @@
 ---
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
-import { SITE, assetUrl } from "../config/site";
+import { SITE, assetUrl, relativeRoot } from "../config/site";
 import "../styles/global.css";
-interface Props { title?: string; description?: string; }
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
 const { title, description = SITE.description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const siteRoot = base === "/" ? relativeRoot(Astro.url.pathname, base) : undefined;
 const fullTitle = title ? `${title}｜${SITE.shortName}` : SITE.name;
-const shareImage = new URL(assetUrl("/share-card.png", import.meta.env.BASE_URL), Astro.url);
+const shareImage = new URL(assetUrl("/share-card.png", base), Astro.url);
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{fullTitle}</title><meta name="description" content={description} /><meta name="theme-color" content="#153f32" /><link rel="canonical" href={Astro.url} /><meta property="og:type" content="website" /><meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:image" content={shareImage} /><link rel="icon" href={assetUrl("/favicon.svg",import.meta.env.BASE_URL)} /></head><body><SiteHeader /><main id="main-content"><slot /></main><SiteFooter /></body></html>
+<!doctype html>
+<html lang="zh-CN" data-site-root={siteRoot}>
+  <head>
+    {base === "/" && (
+      <script is:inline>
+        (function () {
+          var p = location.pathname;
+          if (!p.endsWith("/") && !/\.html?$/i.test(p)) {
+            var b = document.createElement("base");
+            b.href = p + "/";
+            document.head.prepend(b);
+          }
+        })();
+      </script>
+    )}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#153f32" />
+    <link rel="canonical" href={Astro.url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <link rel="icon" href={assetUrl("/favicon.svg", base)} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main-content"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

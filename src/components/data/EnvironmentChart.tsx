@@ -67,7 +67,11 @@ export default function EnvironmentChart({
 
     const resize = () => chart.resize();
     window.addEventListener("resize", resize);
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : undefined;
+    observer?.observe(ref.current);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("resize", resize);
       onChartReady?.(null);
       chart.dispose();
