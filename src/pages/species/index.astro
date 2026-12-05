@@ -1,4 +1,24 @@
 ---
-import LegacyRedirect from "../../components/ui/LegacyRedirect.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SpeciesFilter from "../../components/species/SpeciesFilter";
+import type { Plot } from "../../types";
+import catalog from "../../../public/data/species.json";
+import media from "../../../public/data/media.json";
+import plots from "../../../public/data/plots.json";
+
+const plotData = plots as Plot[];
 ---
-<LegacyRedirect path="/species/" />
+<BaseLayout title="物种快照" description="检索红外相机记录的兽类、鸟类、保护等级和海拔分布。">
+  <header class="page-intro">
+    <div class="container">
+      <div class="kicker">BIODIVERSITY CATALOG</div>
+      <h1>物种快照</h1>
+      <p>红外相机记录的兽类与鸟类，可按类群、保护等级、样地海拔和名称筛选。照片为项目资料脱敏副本，本地评审展示不代表公开授权已完成。</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <SpeciesFilter taxa={catalog.taxa} media={media} plots={plotData} client:load />
+    </div>
+  </section>
+</BaseLayout>

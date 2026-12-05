@@ -9,30 +9,32 @@ test("home has traceable content", async ({ page }) => {
   await expect(page.locator("main")).toContainText(/数据|监测|调查|研究/);
 });
 
-test("home presents the seven sections once each in the specified order", async ({ page }) => {
+test("home presents the five sections once each in the specified order", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("main h1")).toHaveText("天马国家级自然保护区海拔梯度长期观测平台");
   const ids = await page.locator("main > section[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
-  expect(ids).toEqual(["location", "environment", "plots", "methods", "results", "species", "contact"]);
+  expect(ids).toEqual(["location", "plots", "methods", "results", "contact"]);
   const headings = await page.locator("main > section[id] .section-heading h2").allTextContents();
-  expect(headings).toEqual(["地理位置", "自然条件", "海拔样地", "监测内容", "监测结果", "物种快照", "联系方式"]);
-  await expect(page.locator(".home-toc a")).toHaveCount(7);
+  expect(headings).toEqual(["自然地理", "海拔样地", "监测内容", "监测结果", "联系方式"]);
+  await expect(page.locator(".home-toc a")).toHaveCount(5);
 });
 
-test("home sections own their content without duplication", async ({ page }) => {
+test("home sections own their content without duplication or unwanted links", async ({ page }) => {
   await page.goto("./");
-  for (const text of ["金寨县", "天堂寨", "大别山"]) await expect(page.locator("#location")).toContainText(text);
-  await expect(page.locator("#location .metric-card")).toHaveCount(4);
-  for (const text of ["9.3—13.9", "78.7—88.9", "常绿针叶林"]) await expect(page.locator("#environment")).toContainText(text);
+  await expect(page.locator("section.hero a")).toHaveCount(0);
+  await expect(page.locator('#results a[href*="data"]')).toHaveCount(0);
+  for (const text of ["金寨县", "天堂寨", "大别山", "9.3—13.9", "78.7%—88.9%", "常绿针叶林"]) {
+    await expect(page.locator("#location")).toContainText(text);
+  }
+  await expect(page.locator("#location .metric-card")).toHaveCount(0);
+  await expect(page.locator("#location .environment-grid")).toHaveCount(0);
   await expect(page.locator(".plot-explorer")).toHaveCount(1);
   await expect(page.locator("#plots .plot-explorer")).toHaveCount(1);
   await expect(page.locator(".method-card")).toHaveCount(6);
   await expect(page.locator("#methods .method-card")).toHaveCount(6);
   await expect(page.locator(".gradient-explorer")).toHaveCount(1);
   await expect(page.locator("#results .gradient-explorer")).toHaveCount(1);
-  await expect(page.locator("#results a", { hasText: "数据探索" })).toBeVisible();
-  await expect(page.locator(".species-app")).toHaveCount(1);
-  await expect(page.locator("#species .species-app")).toHaveCount(1);
+  await expect(page.locator(".species-app")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("建设单位");
   await expect(page.locator(".finding-list")).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText("科研成果");
@@ -41,6 +43,15 @@ test("home sections own their content without duplication", async ({ page }) => 
   await expect(page.locator("main")).not.toContainText("建设历程");
   await expect(page.locator("body")).not.toContainText("使用与引用");
   await expect(page.locator("main")).toContainText("2025");
+});
+
+test("public pages omit all source notes and the footer", async ({ page }) => {
+  for (const path of ["./", "./data/", "./species/", "./plots/ttz-1/", "./species/sp-001/"]) {
+    await page.goto(path);
+    await expect(page.locator(".source-note")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("资料来源");
+    await expect(page.locator(".site-footer")).toHaveCount(0);
+  }
 });
 
 test("public monitoring content omits internal rules", async ({ page }) => {
@@ -57,7 +68,5 @@ test("contact section shows public contact information and co-builders without a
   await expect(page.locator("#contact")).toContainText("资环楼310");
   await expect(page.locator("#contact")).toContainText("上海市闵行区东川路500号");
   await expect(page.locator("#contact")).toContainText("华东师范大学与安徽天马国家级自然保护区管理局共同建设");
-  await expect(page.locator(".site-footer")).toContainText("联系平台");
-  await expect(page.locator(".site-footer a[href='mailto:ksong@des.ecnu.edu.cn']")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("faculty.ecnu.edu.cn");
 });

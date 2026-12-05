@@ -33,16 +33,14 @@ describe("site paths", () => {
     }
   });
   it("has a compact navigation without research results", () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "物种名录"]);
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "物种快照"]);
   });
   it("orders homepage sections as specified", () => {
     expect(HOME_SECTIONS.map((item) => item.label)).toEqual([
-      "地理位置",
-      "自然条件",
+      "自然地理",
       "海拔样地",
       "监测内容",
       "监测结果",
-      "物种快照",
       "联系方式",
     ]);
   });
@@ -53,9 +51,7 @@ describe("site paths", () => {
     expect(legacyTarget(route("/about/"), "", "#contact")).toBe("#contact");
     expect(legacyTarget(route("/methods/"), "", "")).toBe("#methods");
     expect(legacyTarget(route("/plots/"), "", "")).toBe("#results");
-    expect(legacyTarget(route("/species/"), "?plot=TTZ-1&q=麝", "")).toBe(
-      `?species_plot=TTZ-1&q=${encodeURIComponent("麝")}#species`,
-    );
+    expect(LEGACY_ROUTES.find((item) => item.path === "/species/")).toBeUndefined();
     expect(legacyTarget(route("/results/"), "", "")).toBe("");
   });
   it("matches active navigation routes across root and subpath bases", () => {

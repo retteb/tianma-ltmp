@@ -24,7 +24,11 @@ export default function SpeciesFilter({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setPlot(parsePlotQuery(window.location.search, SPECIES_PLOT_PARAM).plot || "");
+    setPlot(
+      parsePlotQuery(window.location.search).plot ||
+        parsePlotQuery(window.location.search, SPECIES_PLOT_PARAM).plot ||
+        "",
+    );
     setGrade(params.get("grade") || "");
     setGroup(params.get("group") || "");
     setQuery(params.get("q") || "");
@@ -32,7 +36,8 @@ export default function SpeciesFilter({
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    for (const [key, value] of Object.entries({ [SPECIES_PLOT_PARAM]: plot, grade, group, q: query })) {
+    url.searchParams.delete(SPECIES_PLOT_PARAM);
+    for (const [key, value] of Object.entries({ plot, grade, group, q: query })) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -115,7 +120,7 @@ export default function SpeciesFilter({
       </div>
 
       {activePlot && (
-        <p className="source-note">
+        <p className="chart-caption">
           正在显示与{activePlot.id}近似海拔层级（样地{Math.round(activePlot.standard_elevation_m)}
           米／相机约{Math.round(activePlot.standard_elevation_m / 100) * 100}
           米）有关的相机记录；不表示同一地理位置。

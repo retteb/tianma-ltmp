@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { MapPoint, Plot } from "../../types";
-import ElevationRail from "./ElevationRail";
-import TerrainIllustration from "./TerrainIllustration";
 import PlotMap from "./PlotMap";
 import { dataHref, parsePlotQuery, plotDetailHref, safeReplaceUrl, speciesHref } from "../../lib/queryState";
 
 export default function ElevationExplorer({ plots, points }: { plots: Plot[]; points: MapPoint[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(plots[0].id);
-  const [tab, setTab] = useState<"map" | "profile" | "terrain">("map");
   const plot = plots.find((item) => item.id === active) || plots[0];
 
   useEffect(() => {
@@ -33,24 +30,7 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
   return (
     <div className="plot-explorer" ref={root}>
       <div className="plot-controls">
-        <div className="plot-tabs" role="tablist" aria-label="样地视图">
-          <button role="tab" aria-selected={tab === "map"} onClick={() => setTab("map")}>
-            地理分布
-          </button>
-          <button role="tab" aria-selected={tab === "profile"} onClick={() => setTab("profile")}>
-            海拔剖面
-          </button>
-          <button role="tab" aria-selected={tab === "terrain"} onClick={() => setTab("terrain")}>
-            地形示意
-          </button>
-        </div>
-        {tab === "map" ? (
-          <PlotMap points={points} active={active} onSelect={select} />
-        ) : tab === "profile" ? (
-          <ElevationRail plots={plots} active={active} onSelect={select} />
-        ) : (
-          <TerrainIllustration plots={plots} active={active} onSelect={select} />
-        )}
+        <PlotMap points={points} active={active} onSelect={select} />
       </div>
       <article className="plot-detail" id="plot-detail" aria-live="polite">
         <span className="kicker">FIXED MONITORING PLOT</span>
@@ -85,7 +65,6 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
             查看关联物种
           </a>
         </div>
-        <p className="source-note">关联物种按红外相机海拔层级整理，不表示相机与该样地位于同一地点。</p>
       </article>
     </div>
   );

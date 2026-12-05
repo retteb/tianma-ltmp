@@ -1,6 +1,5 @@
 ---
 import SiteHeader from "../components/ui/SiteHeader.astro";
-import SiteFooter from "../components/ui/SiteFooter.astro";
 import { SITE, assetUrl, relativeRoot } from "../config/site";
 import "../styles/global.css";
 
@@ -45,6 +44,5 @@ const shareImage = new URL(assetUrl("/share-card.png", base), Astro.url);
   <body>
     <SiteHeader />
     <main id="main-content"><slot /></main>
-    <SiteFooter />
   </body>
 </html>

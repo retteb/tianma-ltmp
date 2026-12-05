@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SourceNote from "../../components/ui/SourceNote.astro";
 import { pageUrl } from "../../config/site";
 import { dataHref, plotDetailHref, plotHref, speciesHref } from "../../lib/queryState";
 import type { Plot } from "../../types";
@@ -93,8 +92,6 @@ const sortedSpecies = [...stand.species].sort((a, b) => b.basal_area_m2 - a.basa
           </table>
         </div>
       </div>
-
-      <SourceNote text="plantComm_composition.xlsx与2023年研究报告。关联物种按近似海拔层级整理，不表示同一地点。" />
 
       <nav class="entity-pager" aria-label="相邻海拔样地切换">
         {lowerPlot ? (

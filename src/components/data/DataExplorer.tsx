@@ -2,13 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ECharts } from "echarts/core";
 import type { EnvironmentRecord, GrowthRecord, Plot } from "../../types";
 import { loadEnvironment, loadGrowth } from "../../lib/dataClient";
-import { summarizeSpeciesAnnualGrowthDistribution } from "../../lib/annualGrowth";
 import {
   buildEnvPlotComparison,
   buildEnvYearComparison,
   buildGrowthComparison,
 } from "../../lib/compareData";
-import { downloadCsv, downloadPngDataUrl } from "../../lib/exportUtils";
+import { downloadPngDataUrl } from "../../lib/exportUtils";
 import {
   type ExploreMode,
   parseComparePlots,
@@ -321,85 +320,6 @@ export default function DataExplorer({
     downloadPngDataUrl(name, dataUrl);
   }
 
-  function handleExportCsv() {
-    if (topic === "community" && stand) {
-      const sorted = [...stand.species].sort((a, b) => b.basal_area_m2 - a.basal_area_m2);
-      downloadCsv(
-        `tianma-community-${plot}-${stand.census_year}.csv`,
-        ["样地", "清查年份", "物种名", "个体数（株）", "胸高断面积（m²）"],
-        sorted.map((item) => [
-          plot,
-          stand.census_year,
-          item.name,
-          item.individuals,
-          item.basal_area_m2.toFixed(6),
-        ]),
-      );
-      return;
-    }
-
-    if (topic === "environment") {
-      if (effectiveMode === "single") {
-        const sorted = [...visibleSingleEnv].sort((a, b) => a.date.localeCompare(b.date));
-        downloadCsv(
-          `tianma-${metric}-${plot}-${year}${month ? `-${month}` : ""}.csv`,
-          ["样地", "日期", `日均值（${metricInfo.unit}）`, `日最小值（${metricInfo.unit}）`, `日最大值（${metricInfo.unit}）`],
-          sorted.map((item) => [plot, item.date, item.mean, item.min, item.max]),
-        );
-      } else if (envComparison) {
-        const headers = [
-          effectiveMode === "compare-years" ? "月-日" : "日期",
-          ...envComparison.series.map((s) => `${s.name} 日均值（${metricInfo.unit}）`),
-        ];
-        const rows = envComparison.axisLabels.map((label, idx) => [
-          label,
-          ...envComparison.series.map((s) => s.values[idx]),
-        ]);
-        const suffix =
-          effectiveMode === "compare-years"
-            ? `${plot}-2023-2025`
-            : `${[plot, ...activeComparePlots].join("-")}-${year}`;
-        downloadCsv(`tianma-${metric}-${suffix}.csv`, headers, rows);
-      }
-      return;
-    }
-
-    if (topic === "growth") {
-      if (effectiveMode === "single") {
-        const summary = summarizeSpeciesAnnualGrowthDistribution(singleGrowthRecords);
-        downloadCsv(
-          `tianma-growth-${plot}-${year}.csv`,
-          ["样地", "年份", "物种", "观测个体数（株）", "最小值（cm/年）", "下四分位（cm/年）", "中位数（cm/年）", "上四分位（cm/年）", "最大值（cm/年）"],
-          summary.map((item) => [
-            plot,
-            year,
-            item.species,
-            item.tree_count,
-            item.box[0],
-            item.box[1],
-            item.box[2],
-            item.box[3],
-            item.box[4],
-          ]),
-        );
-      } else if (growthComparison) {
-        const headers = [
-          "物种",
-          ...growthComparison.series.flatMap((s) => [`${s.name} 中位数（cm/年）`, `${s.name} 个体数（株）`]),
-        ];
-        const rows = growthComparison.species.map((sp, idx) => [
-          sp,
-          ...growthComparison.series.flatMap((s) => [s.values[idx], s.counts[idx]]),
-        ]);
-        const suffix =
-          effectiveMode === "compare-years"
-            ? `${plot}-2023-2025`
-            : `${[plot, ...activeComparePlots].join("-")}-${year}`;
-        downloadCsv(`tianma-growth-${suffix}.csv`, headers, rows);
-      }
-    }
-  }
-
   const kickerText =
     topic === "community"
       ? `${plot} · ${stand?.census_year}`
@@ -425,9 +345,6 @@ export default function DataExplorer({
         : "植物群落组成";
 
   const canExportPng = topic !== "community" && !singleWithheld && !error;
-  const canExportCsv =
-    (topic === "community" && Boolean(stand)) ||
-    (topic !== "community" && !singleWithheld && !error);
 
   return (
     <div className="data-app" data-hydrated={loaded ? "true" : undefined}>
@@ -557,11 +474,6 @@ export default function DataExplorer({
           </div>
           <div className="data-title-right">
             <span className="data-status">历史监测 · 非实时</span>
-            {canExportCsv && (
-              <button type="button" className="export-btn" onClick={handleExportCsv}>
-                导出 CSV
-              </button>
-            )}
             {canExportPng && (
               <button type="button" className="export-btn" onClick={handleExportPng}>
                 导出图表 PNG

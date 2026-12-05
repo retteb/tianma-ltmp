@@ -17,17 +17,15 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "首页", href: "/" },
   { label: "数据探索", href: "/data/" },
-  { label: "物种名录", href: "/#species", match: "/species/" },
+  { label: "物种快照", href: "/species/" },
 ];
 
 /** Homepage sections, in the fixed display order. */
 export const HOME_SECTIONS = [
-  { id: "location", label: "地理位置" },
-  { id: "environment", label: "自然条件" },
+  { id: "location", label: "自然地理" },
   { id: "plots", label: "海拔样地" },
   { id: "methods", label: "监测内容" },
   { id: "results", label: "监测结果" },
-  { id: "species", label: "物种快照" },
   { id: "contact", label: "联系方式" },
 ] as const;
 
@@ -56,12 +54,6 @@ export const LEGACY_ROUTES: readonly LegacyRoute[] = [
   },
   { path: "/methods/", title: "监测内容", target: "methods" },
   { path: "/plots/", title: "海拔梯度监测结果", target: "results" },
-  {
-    path: "/species/",
-    title: "物种快照",
-    target: "species",
-    params: { plot: "species_plot", q: "q", grade: "grade", group: "group" },
-  },
   { path: "/results/", title: "科研成果", target: "" },
 ];
 

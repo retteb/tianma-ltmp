@@ -70,10 +70,10 @@ test("data and species detail pages omit source and version notes", async ({ pag
   await expect(page.locator("main")).not.toContainText("分类与保护信息沿用2021版本名录");
 });
 
-test("supports cross-plot and cross-year comparison modes and export buttons", async ({ page }) => {
+test("supports cross-plot and cross-year comparison modes and chart export only", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=environment&metric=air_temperature");
   await expect(page.locator(".data-app")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("button", { name: "导出 CSV" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "导出 CSV" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "导出图表 PNG" })).toBeVisible();
 
   await page.getByLabel("视图模式").selectOption("compare-plots");

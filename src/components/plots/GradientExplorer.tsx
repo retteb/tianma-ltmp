@@ -66,7 +66,7 @@ export default function GradientExplorer({ data }: { data: GradientData }) {
     <div className="gradient-tabs" role="tablist" aria-label="海拔梯度监测结果主题">{TABS.map(item => <button key={item} role="tab" aria-selected={tab === item} onClick={() => setTab(item)}>{item}</button>)}</div>
     <section className="gradient-panel" aria-live="polite">
       {tab === "植被与木本植物" && <>
-        <div className="gradient-toolbar"><div><h3>植被类型与优势种</h3><p>{data.sources.vegetation}；{data.sources.woody}</p></div><label>木本多样性指标<select value={woodyMetric} onChange={event => setWoodyMetric(event.target.value as keyof typeof WOODY_METRICS)}>{Object.entries(WOODY_METRICS).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select></label></div>
+        <div className="gradient-toolbar"><div><h3>植被类型与优势种</h3></div><label>木本多样性指标<select value={woodyMetric} onChange={event => setWoodyMetric(event.target.value as keyof typeof WOODY_METRICS)}>{Object.entries(WOODY_METRICS).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select></label></div>
         <div className="vegetation-gradient">
           {[...data.vegetation]
             .sort((a, b) => a.elevation - b.elevation)
@@ -85,19 +85,19 @@ export default function GradientExplorer({ data }: { data: GradientData }) {
         <details className="gradient-data"><summary>查看木本植物数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>丰富度</th><th>香农指数</th><th>辛普森指数</th><th>均匀度</th></tr></thead><tbody>{woody.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.richness}</td><td>{item.shannon}</td><td>{item.simpson}</td><td>{item.evenness}</td></tr>)}</tbody></table></div></details>
       </>}
       {tab === "兽类与地面活动鸟类" && <>
-        <div className="gradient-heading"><h3>红外相机记录种数随海拔变化</h3><p>{data.sources.animals}。地面活动鸟类指被地面红外相机记录到的鸟类，包括啄木鸟和大山雀等，不是对物种生态习性的重新分类。</p></div>
+        <div className="gradient-heading"><h3>红外相机记录种数随海拔变化</h3><p>地面活动鸟类指被地面红外相机记录到的鸟类，包括啄木鸟和大山雀等，不是对物种生态习性的重新分类。</p></div>
         <GradientChart option={animalOption} label="兽类和地面活动鸟类记录种数随海拔变化" />
         <details className="gradient-data"><summary>查看动物记录种数表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>兽类（种）</th><th>地面活动鸟类（种）</th></tr></thead><tbody>{data.animals.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.mammals}</td><td>{item.terrestrial_birds}</td></tr>)}</tbody></table></div></details>
       </>}
       {tab === "生长速率与物候" && <>
-        <div className="gradient-toolbar"><div><h3>树木径向生长速率</h3><p>{data.sources.growth}；胸径变化不代表树高变化。</p></div><label>年份<select value={year} onChange={event => setYear(Number(event.target.value))}>{[2023, 2024, 2025].map(value => <option key={value}>{value}</option>)}</select></label></div>
+        <div className="gradient-toolbar"><div><h3>树木径向生长速率</h3><p>胸径变化不代表树高变化。</p></div><label>年份<select value={year} onChange={event => setYear(Number(event.target.value))}>{[2023, 2024, 2025].map(value => <option key={value}>{value}</option>)}</select></label></div>
         <GradientChart option={growthOption} label={`${year}年树木绝对生长速率随海拔变化`} />
         <h3 className="gradient-subheading">胸径径向生长起止时间</h3><GradientChart option={phenologyOption} label={`${year}年胸径径向生长估算起止日期随海拔变化`} />
         <details className="phenology-method"><summary>计算方式</summary><ol><li>每年对每株树取首末胸径记录，年胸径生长量 AGR = (DBH<sub>末</sub> − DBH<sub>初</sub>) ÷ 观测天数 × 365.25；零增长和负增长均纳入生长速率。</li><li>仅对原始年胸径增量 &gt;0.05 cm（0.5 mm）的个体拟合物候。采用 Richards 广义 Logistic 曲线：y(t) = A + (K − A) / (1 + exp(−B(t − M)))<sup>1/v</sup>，观测前后按14天间隔补齐首末值，拟合要求 R² ≥ 0。</li><li>拟合曲线达到总增量5%和95%的日期分别作为估算起止日期，再汇总同一样地有效个体的中位数；未达到增量阈值或拟合失败的个体不计算物候。</li></ol></details>
         <details className="gradient-data"><summary>查看生长速率与物候数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>样地</th><th>海拔（m）</th><th>速率（cm/年）</th><th>估算开始</th><th>估算结束</th><th>速率个体</th><th>物候个体</th></tr></thead><tbody>{growth.map(item => <tr key={item.plot_id}><td>{item.plot_id}</td><td>{item.elevation}</td><td>{item.agr_cm_year}</td><td>{item.start_date??"不适用"}</td><td>{item.end_date??"不适用"}</td><td>{item.tree_count}</td><td>{item.phenology_tree_count}</td></tr>)}</tbody></table></div></details>
       </>}
       {tab === "气温与湿度" && <>
-        <div className="gradient-heading"><h3>年均气温与相对湿度随海拔变化</h3><p>{data.sources.environment}；数值为研究报告汇总口径。</p></div>
+        <div className="gradient-heading"><h3>年均气温与相对湿度随海拔变化</h3></div>
         <GradientChart option={environmentOption} label="年均气温和年均相对湿度随海拔变化" />
         <details className="gradient-data"><summary>查看环境汇总数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>年均气温（℃）</th><th>年均相对湿度（%）</th></tr></thead><tbody>{data.environment.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.air_temperature}</td><td>{item.relative_humidity}</td></tr>)}</tbody></table></div></details>
       </>}

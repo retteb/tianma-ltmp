@@ -5,6 +5,7 @@ const pages = [
   "./",
   "./plots/ttz-1/",
   "./data/",
+  "./species/",
   "./species/sp-001/",
 ];
 

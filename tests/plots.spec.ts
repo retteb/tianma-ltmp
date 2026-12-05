@@ -7,6 +7,7 @@ test("homepage plot section uses a public map and selects plots", async ({ page 
   await expect(page.locator(".plot-map-selector button")).toHaveCount(10);
   await page.locator(".plot-map-selector button").filter({ hasText: "TTZ-3" }).click();
   await expect(page.locator("#plot-detail h3")).toContainText("TTZ-3");
+  await expect(page.locator(".plot-tabs")).toHaveCount(0);
   await expect(page.locator(".plot-explorer")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator(".public-map")).toHaveAttribute("data-map-ready", "true");
   await expect(page.locator(".plot-map")).toContainText("OpenStreetMap");
@@ -25,21 +26,13 @@ test("public map tile failure shows the report terrain map fallback", async ({ p
   await expect(page.locator(".public-map")).toHaveAttribute("data-map-ready", "true");
 });
 
-test("mobile homepage plot section keeps explicit profile tabs", async ({ page }) => {
+test("mobile map uses separated plot selection buttons without extra tabs", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("./#plots");
   await page.locator(".plot-explorer").scrollIntoViewIfNeeded();
   await expect(page.locator(".plot-explorer")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("tab", { name: "海拔剖面", exact: true })).toBeVisible();
-  await page.getByRole("tab", { name: "地形示意", exact: true }).click();
-  await expect(page.getByRole("tab", { name: "地形示意", exact: true })).toHaveAttribute("aria-selected", "true");
-});
-
-test("mobile map uses separated plot selection buttons", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("./#plots");
-  await page.locator(".plot-explorer").scrollIntoViewIfNeeded();
-  await expect(page.locator(".plot-explorer")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.locator(".plot-tabs")).toHaveCount(0);
+  await expect(page.locator(".public-map")).toBeVisible();
   await page.locator(".plot-map-selector button").filter({ hasText: "TTZ-4" }).click();
   await expect(page.locator("#plot-detail h3")).toContainText("TTZ-4");
   await expect(page.locator(".plot-map-footer span")).toBeVisible();

@@ -58,7 +58,7 @@ export default defineConfig({
   integrations: [
     react(),
     // Retired v1 routes are redirect stubs (see LEGACY_ROUTES in src/config/site.ts).
-    sitemap({ filter: (page) => !/\/(about|methods|results|plots|species)\/$/.test(page) }),
+    sitemap({ filter: (page) => !/\/(about|methods|results|plots)\/$/.test(page) }),
     relativizeDefaultBase(),
   ],
   vite: {

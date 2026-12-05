@@ -49,7 +49,7 @@ export function dataHref(id: string): string {
 }
 
 export function speciesHref(id: string): string {
-  return `${clientUrl("/", base())}?${SPECIES_PLOT_PARAM}=${encodeURIComponent(id)}#species`;
+  return `${clientUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
 }
 
 export function safeReplaceUrl(url: URL): void {

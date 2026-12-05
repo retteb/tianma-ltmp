@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("compact navigation without research results", async ({ page }) => {
+test("compact navigation has 物种快照 without research results or footer", async ({ page }) => {
   await page.goto("./");
-  for (const label of ["首页", "数据探索", "物种名录"]) {
+  for (const label of ["首页", "数据探索", "物种快照"]) {
     await expect(page.locator(".desktop-nav").getByRole("link", { name: label, exact: true })).toBeVisible();
   }
   await expect(page.locator(".desktop-nav a")).toHaveCount(3);
   await expect(page.locator("body")).not.toContainText("科研成果");
   await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("首页");
-  await expect(page.locator(".site-footer")).toContainText("网站版本 2.0");
+  await expect(page.locator(".site-footer")).toHaveCount(0);
 });
 
 test("active navigation highlights current and nested routes", async ({ page }) => {
@@ -20,15 +20,18 @@ test("active navigation highlights current and nested routes", async ({ page }) 
   await expect(page.locator(".community-species-table")).toContainText("Pinus taiwanensis");
   await expect(page.locator(".entity-pager")).toContainText("TTZ-2");
 
+  await page.goto("./species/");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种快照");
+
   await page.goto("./species/sp-001/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种名录");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种快照");
 });
 
-test("species nav item jumps to the homepage species section", async ({ page }) => {
+test("species nav item opens the standalone species snapshot page", async ({ page }) => {
   await page.goto("./data/");
-  await page.locator(".desktop-nav").getByRole("link", { name: "物种名录", exact: true }).click();
-  await expect(page).toHaveURL(/#species$/);
-  await expect(page.locator("#species .species-app")).toBeVisible();
+  await page.locator(".desktop-nav").getByRole("link", { name: "物种快照", exact: true }).click();
+  await expect(page).toHaveURL(/\/species\/$/);
+  await expect(page.locator(".species-app")).toBeVisible();
 });
 
 test("sticky header remains fixed at viewport top when scrolling", async ({ page }) => {
@@ -59,7 +62,6 @@ test("retired v1 routes redirect to the matching homepage section", async ({ pag
     ["./about/?plot=TTZ-4#plot-network", /\/\?plot=TTZ-4#plots$/],
     ["./methods/", /\/#methods$/],
     ["./plots/", /\/#results$/],
-    ["./species/?plot=TTZ-1", /\/\?species_plot=TTZ-1#species$/],
     ["./results/", /\/$/],
   ];
   for (const [from, to] of cases) {

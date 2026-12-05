@@ -19,7 +19,7 @@ describe("cross-page plot state", () => {
     expect(plotHref("TTZ-4")).toBe("/?plot=TTZ-4#plots");
     expect(plotDetailHref("TTZ-4")).toBe("/plots/ttz-4/");
     expect(dataHref("TTZ-4")).toBe("/data/?plot=TTZ-4");
-    expect(speciesHref("TTZ-4")).toBe("/?species_plot=TTZ-4#species");
+    expect(speciesHref("TTZ-4")).toBe("/species/?plot=TTZ-4");
   });
   it("parses comparison plots and explore modes safely", () => {
     expect(parseExploreMode("compare-plots")).toBe("compare-plots");
