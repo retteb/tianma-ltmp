@@ -66,6 +66,8 @@ test("data and species detail pages omit source and version notes", async ({ pag
   await expect(page.locator("main")).not.toContainText("Air_climate_hourly_data");
   await expect(page.locator("main")).not.toContainText("数据版本1.0");
   await page.goto("./species/sp-001/");
+  await expect(page.locator("main")).toContainText("照片未经授权不得使用");
+  await expect(page.locator("main")).not.toContainText("公开使用前须完成授权审核");
   await expect(page.locator("main")).not.toContainText("资料来源");
   await expect(page.locator("main")).not.toContainText("分类与保护信息沿用2021版本名录");
 });

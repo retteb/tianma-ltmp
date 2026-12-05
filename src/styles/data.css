@@ -129,6 +129,9 @@
   height: 430px;
   width: 100%;
   margin-top: 20px;
+  background: linear-gradient(180deg, #fcfcfa 0%, #f6f8f3 100%);
+  border: 1px solid #e1e6dc;
+  border-radius: 6px;
 }
 
 .chart-caption {

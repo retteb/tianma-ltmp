@@ -2,7 +2,14 @@ import { useEffect, useRef } from "react";
 import type { ECharts } from "echarts/core";
 import type { EnvironmentRecord } from "../../types";
 import type { EnvCompareResult } from "../../lib/compareData";
-import { BASE_OPTION, CHART_COLORS, echarts } from "../../lib/chartTheme";
+import {
+  BASE_OPTION,
+  CHART_COLORS,
+  areaGradient,
+  categoryAxis,
+  echarts,
+  valueAxis,
+} from "../../lib/chartTheme";
 
 interface EnvironmentChartProps {
   records?: EnvironmentRecord[];
@@ -34,34 +41,68 @@ export default function EnvironmentChart({
         .sort((a, b) => a.date.localeCompare(b.date));
       chart.setOption({
         ...BASE_OPTION,
-        color: CHART_COLORS,
-        legend: { data: ["日均值", "日最小值", "日最大值"] },
-        xAxis: { type: "category", data: data.map((item) => item.date), axisLabel: { hideOverlap: true } },
-        yAxis: { type: "value", name: `单位：${unit}`, scale: true },
+        color: ["#1b5e47", "#2b6cb0", "#c87d20"],
+        legend: { ...BASE_OPTION.legend, data: ["日均值", "日最小值", "日最大值"] },
+        xAxis: categoryAxis({
+          data: data.map((item) => item.date),
+          axisLabel: { hideOverlap: true },
+        }),
+        yAxis: valueAxis({ name: `单位：${unit}`, scale: true }),
         series: [
-          { name: "日均值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.mean) },
-          { name: "日最小值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.min) },
-          { name: "日最大值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.max) },
+          {
+            name: "日均值",
+            type: "line",
+            showSymbol: false,
+            connectNulls: false,
+            smooth: 0.15,
+            z: 3,
+            lineStyle: { width: 2.2 },
+            areaStyle: { color: areaGradient("#1b5e47", 0.16, 0.01) },
+            data: data.map((item) => item.mean),
+          },
+          {
+            name: "日最小值",
+            type: "line",
+            showSymbol: false,
+            connectNulls: false,
+            smooth: 0.15,
+            lineStyle: { width: 1.3, opacity: 0.85 },
+            data: data.map((item) => item.min),
+          },
+          {
+            name: "日最大值",
+            type: "line",
+            showSymbol: false,
+            connectNulls: false,
+            smooth: 0.15,
+            lineStyle: { width: 1.3, opacity: 0.85 },
+            data: data.map((item) => item.max),
+          },
         ],
       });
     } else if (comparison) {
       chart.setOption({
         ...BASE_OPTION,
         color: CHART_COLORS,
-        legend: { data: comparison.series.map((s) => s.name) },
-        xAxis: {
-          type: "category",
+        legend: { ...BASE_OPTION.legend, data: comparison.series.map((s) => s.name) },
+        xAxis: categoryAxis({
           data: comparison.axisLabels,
           axisLabel: { hideOverlap: true },
-        },
-        yAxis: { type: "value", name: `日均值（${unit}）`, scale: true },
-        series: comparison.series.map((s) => ({
-          name: s.name,
-          type: "line" as const,
-          showSymbol: false,
-          connectNulls: false,
-          data: s.values,
-        })),
+        }),
+        yAxis: valueAxis({ name: `日均值（${unit}）`, scale: true }),
+        series: comparison.series.map((s, idx) => {
+          const color = CHART_COLORS[idx % CHART_COLORS.length];
+          return {
+            name: s.name,
+            type: "line" as const,
+            showSymbol: false,
+            connectNulls: false,
+            smooth: 0.15,
+            lineStyle: { width: 2.2 },
+            ...(idx === 0 ? { areaStyle: { color: areaGradient(color, 0.12, 0.01) } } : {}),
+            data: s.values,
+          };
+        }),
       });
     }
 

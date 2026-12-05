@@ -41,6 +41,20 @@ export default function GradientExplorer({ data }: { data: GradientData }) {
   }), [year]);
   const phenologyOption = useMemo(() => ({
     legend: { data: ["估算开始日期", "估算结束日期"] },
+    tooltip: {
+      trigger: "axis" as const,
+      formatter: (params: unknown) => {
+        const items = params as { seriesName: string; marker: string; value: [number, number | null] }[];
+        if (!Array.isArray(items) || !items.length) return "";
+        const elev = Math.round(items[0].value[0]);
+        const lines = items.map((entry) => {
+          const day = entry.value[1];
+          const formatted = day === null || day === undefined ? "不适用" : formatDayOfYear(day, year);
+          return `${entry.marker}${entry.seriesName}：<b>${formatted}</b>`;
+        });
+        return `海拔 ${elev} m<br/>${lines.join("<br/>")}`;
+      },
+    },
     xAxis: { type: "value" as const, name: "海拔（m）", axisLabel: { hideOverlap: true }, min: 600, max: 1620 },
     yAxis: { type: "value" as const, name: "年内日期", min: 60, max: 330, axisLabel: { formatter: (value: number) => formatDayOfYear(value, year) } },
     series: [
@@ -50,15 +64,30 @@ export default function GradientExplorer({ data }: { data: GradientData }) {
   }), [year]);
   const environmentOption = useMemo(() => ({
     legend: { data: ["年均气温", "年均相对湿度"] },
-    grid: { left: 65, right: 65, top: 55, bottom: 55 },
+    grid: { left: 68, right: 68, top: 56, bottom: 58 },
     xAxis: { type: "value" as const, name: "海拔（m）", axisLabel: { hideOverlap: true }, min: 600, max: 1620 },
     yAxis: [
-      { type: "value" as const, name: "气温（℃）", scale: true },
-      { type: "value" as const, name: "相对湿度（%）", scale: true },
+      {
+        type: "value" as const,
+        name: "气温（℃）",
+        scale: true,
+        nameTextStyle: { color: "#c87d20", fontWeight: 600 },
+        axisLine: { lineStyle: { color: "#c87d20" } },
+        axisLabel: { color: "#8f5710" },
+      },
+      {
+        type: "value" as const,
+        name: "相对湿度（%）",
+        scale: true,
+        nameTextStyle: { color: "#2b6cb0", fontWeight: 600 },
+        axisLine: { lineStyle: { color: "#2b6cb0" } },
+        axisLabel: { color: "#1f5389" },
+        splitLine: { show: false },
+      },
     ],
     series: [
-      { name: "年均气温", type: "line" as const, data: data.environment.map(item => [item.elevation, item.air_temperature]), symbolSize: 8 },
-      { name: "年均相对湿度", type: "line" as const, yAxisIndex: 1, data: data.environment.map(item => [item.elevation, item.relative_humidity]), symbolSize: 8 },
+      { name: "年均气温", type: "line" as const, itemStyle: { color: "#c87d20" }, data: data.environment.map(item => [item.elevation, item.air_temperature]), symbolSize: 8 },
+      { name: "年均相对湿度", type: "line" as const, yAxisIndex: 1, itemStyle: { color: "#2b6cb0" }, data: data.environment.map(item => [item.elevation, item.relative_humidity]), symbolSize: 8 },
     ],
   }), [data.environment]);
 
