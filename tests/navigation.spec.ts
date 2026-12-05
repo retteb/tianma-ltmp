@@ -45,6 +45,7 @@ test("sticky header remains fixed at viewport top when scrolling", async ({ page
 
 test("plot detail archives are linked from the homepage plot and results sections", async ({ page }) => {
   await page.goto("./?plot=TTZ-4#plots");
+  await expect(page.locator("#plot-detail h3")).toContainText("TTZ-4");
   const archiveLink = page.locator("#plot-detail a", { hasText: "样地档案" });
   await expect(archiveLink).toBeVisible();
   await archiveLink.click();
