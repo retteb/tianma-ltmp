@@ -1,11 +1,115 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SourceNote from "../../components/ui/SourceNote.astro";
-import { dataHref, speciesHref } from "../../lib/queryState";
+import { pageUrl } from "../../config/site";
+import { dataHref, plotDetailHref, plotHref, speciesHref } from "../../lib/queryState";
 import type { Plot } from "../../types";
 import plots from "../../../public/data/plots.json";
 import community from "../../../public/data/community.json";
-export function getStaticPaths(){return plots.map(plot=>({params:{id:plot.id.toLowerCase()},props:{plot:plot as Plot,community:community.find(item=>item.plot_id===plot.id)}}));}
-const {plot,community:stand}=Astro.props;
+
+interface CommunityStand {
+  plot_id: string;
+  richness: number;
+  woody_individuals: number;
+  dominant_species: string[];
+  census_year: number;
+  species: { name: string; individuals: number; basal_area_m2: number }[];
+}
+
+export function getStaticPaths() {
+  const ordered = [...(plots as Plot[])].sort((a, b) => a.standard_elevation_m - b.standard_elevation_m);
+  return ordered.map((plot, index) => ({
+    params: { id: plot.id.toLowerCase() },
+    props: {
+      plot,
+      stand: (community as CommunityStand[]).find((item) => item.plot_id === plot.id)!,
+      lowerPlot: index > 0 ? ordered[index - 1] : null,
+      higherPlot: index < ordered.length - 1 ? ordered[index + 1] : null,
+    },
+  }));
+}
+
+const { plot, stand, lowerPlot, higherPlot } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const sortedSpecies = [...stand.species].sort((a, b) => b.basal_area_m2 - a.basal_area_m2);
 ---
-<BaseLayout title={`${plot.id}样地`} description={`${plot.id}固定样地，标准海拔${plot.standard_elevation_m}米，${plot.vegetation}。`}><header class="page-intro"><div class="container"><div class="kicker">FIXED PLOT · {plot.id}</div><h1>{Math.round(plot.standard_elevation_m)}米 · {plot.vegetation}</h1><p>{plot.dominant_species_zh}构成该样地的主要优势种。样地面积{plot.area_m2}平方米，基础调查档案年份为{plot.census_year}年。</p></div></header><section class="section"><div class="container prose"><h2>群落档案</h2><p>群落组成表记录{stand.richness}个物种名称，木本层记录{stand.woody_individuals}株个体。该数量反映对应调查与表内记录，不代表持续不变的现存量。</p><p>群落优势种拉丁名：{stand.dominant_species.map(name=><i>{name}</i>).reduce((previous,current)=><>{previous}、{current}</>)}</p><div class="actions"><a class="button" href={dataHref(plot.id)}>查看监测数据</a><a class="button secondary" href={speciesHref(plot.id)}>查看关联物种</a></div><SourceNote text="plantComm_composition.xlsx与2023年研究报告。关联物种按近似海拔层级整理，不表示同一地点。" /></div></section></BaseLayout>
+<BaseLayout title={`${plot.id}样地`} description={`${plot.id}固定样地，标准海拔${plot.standard_elevation_m}米，${plot.vegetation}。`}>
+  <header class="page-intro">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="页面路径">
+        <a href={plotHref(plot.id)}>固定样地网络</a>
+        <span aria-hidden="true">/</span>
+        <a href={pageUrl("/plots/", base)}>海拔梯度结果</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{plot.id}</span>
+      </nav>
+      <div class="kicker">FIXED PLOT · {plot.id}</div>
+      <h1>{Math.round(plot.standard_elevation_m)}米 · {plot.vegetation}</h1>
+      <p>{plot.dominant_species_zh}构成该样地的主要优势种。样地面积{plot.area_m2}平方米，基础调查档案年份为{plot.census_year}年。</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>群落档案</h2>
+        <p>群落组成表记录{stand.richness}个物种名称，木本层记录{stand.woody_individuals}株个体。该数量反映对应调查与表内记录，不代表持续不变的现存量。</p>
+        <p>
+          群落优势种拉丁名：
+          {stand.dominant_species.map((name, idx) => (
+            <>
+              {idx > 0 && "、"}
+              <i>{name}</i>
+            </>
+          ))}
+        </p>
+        <div class="actions">
+          <a class="button" href={dataHref(plot.id)}>查看监测数据</a>
+          <a class="button secondary" href={speciesHref(plot.id)}>查看关联物种</a>
+          <a class="button secondary" href={plotHref(plot.id)}>在地图中定位</a>
+        </div>
+      </div>
+
+      <div class="plot-species-section">
+        <div class="table-scroll">
+          <table class="data-table community-species-table">
+            <caption>{stand.census_year}年木本植物物种组成（按胸高断面积排序）</caption>
+            <thead>
+              <tr>
+                <th>物种名</th>
+                <th>个体数（株）</th>
+                <th>胸高断面积（m²）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedSpecies.map((item) => (
+                <tr>
+                  <td><i>{item.name}</i></td>
+                  <td>{item.individuals}</td>
+                  <td>{item.basal_area_m2.toFixed(6)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <SourceNote text="plantComm_composition.xlsx与2023年研究报告。关联物种按近似海拔层级整理，不表示同一地点。" />
+
+      <nav class="entity-pager" aria-label="相邻海拔样地切换">
+        {lowerPlot ? (
+          <a href={plotDetailHref(lowerPlot.id)}>
+            <span>← 较低海拔</span>
+            <strong>{Math.round(lowerPlot.standard_elevation_m)} m · {lowerPlot.id}</strong>
+          </a>
+        ) : <span />}
+        {higherPlot ? (
+          <a class="next" href={plotDetailHref(higherPlot.id)}>
+            <span>较高海拔 →</span>
+            <strong>{Math.round(higherPlot.standard_elevation_m)} m · {higherPlot.id}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

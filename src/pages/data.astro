@@ -4,4 +4,4 @@ import DataExplorer from "../components/data/DataExplorer";
 import plots from "../../public/data/plots.json";
 import community from "../../public/data/community.json";
 ---
-<BaseLayout title="数据探索" description="按样地、年份与指标探索2023—2025年环境、树木胸径和植物群落监测资料。"><header class="page-intro"><div class="container"><div class="kicker">MONITORING DATA · 2023—2025</div><h1>监测数据探索</h1><p>按样地、年份和指标查看2023—2025年历史环境监测、树木胸径和植物群落资料。</p></div></header><section class="section"><div class="container"><DataExplorer plots={plots} community={community} client:idle /></div></section></BaseLayout>
+<BaseLayout title="数据探索" description="按样地、年份与指标探索2023—2025年环境、树木胸径和植物群落监测资料。"><header class="page-intro"><div class="container"><div class="kicker">MONITORING DATA · 2023—2025</div><h1>监测数据探索</h1><p>按样地、年份和指标查看2023—2025年历史环境监测、树木胸径和植物群落资料。</p></div></header><section class="section"><div class="container"><DataExplorer plots={plots} community={community} client:load /></div></section></BaseLayout>

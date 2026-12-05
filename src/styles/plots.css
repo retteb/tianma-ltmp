@@ -1,0 +1,588 @@
+/* Fixed plot network explorer (map, elevation rail, terrain illustration) */
+.plot-explorer {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  min-height: 600px;
+}
+
+.plot-controls {
+  padding: 30px;
+  border-right: 1px solid var(--line);
+}
+
+.plot-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.plot-tabs button {
+  border: 0;
+  background: none;
+  padding: 12px 22px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.plot-tabs button[aria-selected="true"] {
+  color: var(--forest);
+  font-weight: 600;
+  border-bottom: 2px solid var(--forest);
+}
+
+.elevation-rail {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.elevation-rail::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 25px;
+  bottom: 25px;
+  width: 1px;
+  background: #a8b9aa;
+}
+
+.elevation-rail button {
+  display: grid;
+  grid-template-columns: 20px 100px 1fr;
+  gap: 16px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.elevation-rail button strong {
+  font-family: var(--serif);
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.elevation-rail button small {
+  font-size: 11px;
+}
+
+.rail-point {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--forest);
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: 1;
+  margin-left: 8px;
+}
+
+.elevation-rail button[aria-pressed="true"] {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.elevation-rail button[aria-pressed="true"] .rail-point {
+  background: var(--forest);
+  box-shadow: 0 0 0 5px #dbe7da;
+}
+
+.plot-detail {
+  padding: 46px;
+  align-self: center;
+}
+
+.plot-elevation {
+  font-family: var(--serif);
+  font-size: 74px;
+  color: var(--forest);
+  line-height: 1.2;
+}
+
+.plot-elevation small {
+  font-size: 23px;
+}
+
+.plot-detail h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  margin: 4px 0;
+}
+
+.plot-detail .vegetation {
+  font-size: 17px;
+  color: var(--forest2);
+}
+
+.plot-detail dl > div {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.plot-detail dt {
+  color: var(--muted);
+}
+
+.plot-detail dd {
+  margin: 0;
+}
+
+.terrain-figure {
+  margin: 0;
+}
+
+.terrain-figure svg {
+  width: 100%;
+  height: auto;
+}
+
+.terrain-figure figcaption {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.terrain-point {
+  cursor: pointer;
+  fill: #f7f4e9;
+  stroke: #315841;
+  stroke-width: 2;
+}
+
+.terrain-point text {
+  font-size: 11px;
+  fill: #254637;
+}
+
+.terrain-point.active {
+  fill: #b27819;
+  stroke: #63400b;
+}
+
+/* Public Leaflet map and fallback */
+.plot-map-meta,
+.plot-map-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.plot-map-meta {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plot-map-footer {
+  align-items: center;
+  justify-content: center;
+}
+
+.plot-map-footer span {
+  display: block;
+  text-align: center;
+}
+
+.plot-map-footer a {
+  text-decoration: underline;
+}
+
+.public-map-shell {
+  position: relative;
+  height: 465px;
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.public-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.public-map-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.plot-map-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.map-retry {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.plot-map-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.plot-map-selector button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.plot-map-selector b,
+.plot-map-selector small {
+  flex-shrink: 0;
+}
+
+.plot-map-selector small {
+  font-size: 11px;
+}
+
+.plot-map-selector button[aria-pressed="true"] {
+  background: var(--forest);
+  color: #ffffff;
+  border-color: var(--forest);
+}
+
+.leaflet-container {
+  font-family: var(--sans);
+  background: var(--surface);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+.leaflet-tooltip {
+  font-family: var(--sans);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+/* Elevation gradient results explorer */
+.gradient-section {
+  padding-top: 36px;
+}
+
+.gradient-explorer {
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.gradient-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.gradient-tabs button {
+  flex: 1;
+  min-width: max-content;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: #45524b;
+  padding: 16px 22px;
+  cursor: pointer;
+}
+
+.gradient-tabs button[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--forest);
+  font-weight: 700;
+  box-shadow: inset 0 3px var(--forest);
+}
+
+.gradient-panel {
+  padding: 28px;
+}
+
+.gradient-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+}
+
+.gradient-toolbar h3,
+.gradient-heading h3,
+.gradient-subheading {
+  font-family: var(--serif);
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+
+.gradient-toolbar p,
+.gradient-heading p,
+.gradient-method-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gradient-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 210px;
+}
+
+.gradient-toolbar select {
+  border: 1px solid #b9c5b9;
+  background: #ffffff;
+  padding: 8px;
+  color: var(--ink);
+}
+
+.vegetation-gradient {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.vegetation-card {
+  display: block;
+  border-top: 3px solid var(--forest2);
+  background: var(--surface-soft);
+  padding: 12px;
+  min-height: 118px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.vegetation-card:hover {
+  background: #e5eadb;
+  border-top-color: var(--forest);
+}
+
+.vegetation-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vegetation-card b {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.vegetation-card em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--forest2);
+  font-weight: 600;
+}
+
+.vegetation-card span,
+.vegetation-card small {
+  display: block;
+}
+
+.vegetation-card span {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.vegetation-card small {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gradient-chart {
+  height: 420px;
+}
+
+.gradient-data {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.gradient-data summary {
+  cursor: pointer;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gradient-subheading {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.gradient-method-note {
+  padding: 16px 28px;
+  border-top: 1px solid var(--line);
+  background: #f5f3eb;
+}
+
+.phenology-method {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.phenology-method summary {
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.phenology-method li {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.plot-species-section {
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .plot-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .plot-controls {
+    padding: 20px;
+    border-right: 0;
+  }
+
+  .plot-tabs {
+    position: sticky;
+    top: 84px;
+    background: #ffffff;
+    z-index: 10;
+  }
+
+  .plot-detail {
+    padding: 30px;
+  }
+
+  .plot-elevation {
+    font-size: 55px;
+  }
+
+  .plot-map-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vegetation-gradient {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gradient-toolbar {
+    flex-direction: column;
+  }
+
+  .gradient-toolbar label {
+    width: 100%;
+  }
+
+  .gradient-panel {
+    padding: 22px;
+  }
+
+  .gradient-tabs button {
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .plot-controls {
+    padding: 15px;
+  }
+
+  .plot-tabs {
+    top: 72px;
+  }
+
+  .plot-tabs button {
+    padding: 12px 10px;
+    font-size: 12px;
+    flex: 1;
+  }
+
+  .elevation-rail button {
+    grid-template-columns: 20px 85px 1fr;
+  }
+
+  .plot-detail {
+    padding: 25px 20px;
+  }
+
+  .public-map-shell {
+    height: 390px;
+  }
+
+  .plot-map-meta {
+    font-size: 10px;
+  }
+
+  .plot-map-selector {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gradient-section {
+    padding-top: 28px;
+  }
+
+  .gradient-tabs button {
+    padding: 12px 16px;
+  }
+
+  .gradient-panel {
+    padding: 18px 12px;
+  }
+
+  .gradient-chart {
+    height: 360px;
+  }
+
+  .gradient-method-note {
+    padding: 14px 16px;
+  }
+
+  .gradient-heading h3,
+  .gradient-toolbar h3,
+  .gradient-subheading {
+    font-size: 22px;
+  }
+}

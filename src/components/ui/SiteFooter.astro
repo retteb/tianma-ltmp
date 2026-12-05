@@ -1,4 +1,28 @@
 ---
 import { SITE, pageUrl } from "../../config/site";
+
+const base = import.meta.env.BASE_URL;
 ---
-<footer class="site-footer"><div class="footer-grid"><div><div class="footer-brand">天马 <span>TIANMA</span></div><p>{SITE.description}</p></div><div><h2>快速访问</h2><a href={pageUrl("/about/#plot-network",import.meta.env.BASE_URL)}>十个固定样地</a><a href={pageUrl("/data/",import.meta.env.BASE_URL)}>监测数据探索</a><a href={pageUrl("/results/",import.meta.env.BASE_URL)}>科研成果</a></div><div><h2>联系平台</h2><a href="mailto:ksong@des.ecnu.edu.cn">ksong@des.ecnu.edu.cn</a><a href={pageUrl("/about/#contact",import.meta.env.BASE_URL)}>查看联系方式</a></div></div><div class="footer-bottom"><span>建设单位：华东师范大学、安徽天马国家级自然保护区管理局</span><span>网站版本 1.0 · {SITE.surveyCutoff}</span></div></footer>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">天马 <span>TIANMA</span></div>
+      <p>{SITE.description}</p>
+    </div>
+    <div>
+      <h2>快速访问</h2>
+      <a href={pageUrl("/about/#plot-network", base)}>十个固定样地</a>
+      <a href={pageUrl("/data/", base)}>监测数据探索</a>
+      <a href={pageUrl("/results/", base)}>科研成果</a>
+    </div>
+    <div>
+      <h2>联系平台</h2>
+      <a href="mailto:ksong@des.ecnu.edu.cn">ksong@des.ecnu.edu.cn</a>
+      <a href={pageUrl("/about/#contact", base)}>查看联系方式</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>建设单位：华东师范大学、安徽天马国家级自然保护区管理局</span>
+    <span>网站版本 {SITE.version} · {SITE.surveyCutoff}</span>
+  </div>
+</footer>

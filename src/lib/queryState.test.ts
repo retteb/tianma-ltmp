@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { dataHref, parsePlotQuery, plotHref, speciesHref } from "./queryState";
+import {
+  dataHref,
+  parseComparePlots,
+  parseExploreMode,
+  parsePlotQuery,
+  plotDetailHref,
+  plotHref,
+  speciesHref,
+} from "./queryState";
 
 describe("cross-page plot state", () => {
   it("accepts only known plot identifiers", () => {
@@ -7,8 +15,16 @@ describe("cross-page plot state", () => {
     expect(parsePlotQuery("?plot=UNKNOWN")).toEqual({});
   });
   it("builds shareable internal links", () => {
-    expect(plotHref("TTZ-4")).toBe("/plots/?plot=TTZ-4");
+    expect(plotHref("TTZ-4")).toBe("/about/?plot=TTZ-4#plot-network");
+    expect(plotDetailHref("TTZ-4")).toBe("/plots/ttz-4/");
     expect(dataHref("TTZ-4")).toBe("/data/?plot=TTZ-4");
     expect(speciesHref("TTZ-4")).toBe("/species/?plot=TTZ-4");
+  });
+  it("parses comparison plots and explore modes safely", () => {
+    expect(parseExploreMode("compare-plots")).toBe("compare-plots");
+    expect(parseExploreMode("compare-years")).toBe("compare-years");
+    expect(parseExploreMode("invalid")).toBe("single");
+    expect(parseComparePlots("TTZ-1,TTZ-10,TTZ-5,TTZ-2", "TTZ-1")).toEqual(["TTZ-10", "TTZ-5"]);
+    expect(parseComparePlots("BAD,TTZ-3,TTZ-3", "TTZ-1")).toEqual(["TTZ-3"]);
   });
 });

@@ -1,10 +1,50 @@
 import { pageUrl } from "../config/site";
+
+export type ExploreMode = "single" | "compare-plots" | "compare-years";
+
 const PLOT_IDS = new Set(Array.from({ length: 10 }, (_, index) => `TTZ-${index + 1}`));
+const EXPLORE_MODES = new Set<ExploreMode>(["single", "compare-plots", "compare-years"]);
 const base = () => import.meta.env.BASE_URL || "/";
+
+export function isKnownPlot(id: string | null | undefined): id is string {
+  return Boolean(id && PLOT_IDS.has(id));
+}
+
 export function parsePlotQuery(search: string): { plot?: string } {
   const plot = new URLSearchParams(search).get("plot") || "";
   return PLOT_IDS.has(plot) ? { plot } : {};
 }
-export function plotHref(id: string): string { return `${pageUrl("/plots/", base())}?plot=${encodeURIComponent(id)}`; }
-export function dataHref(id: string): string { return `${pageUrl("/data/", base())}?plot=${encodeURIComponent(id)}`; }
-export function speciesHref(id: string): string { return `${pageUrl("/species/", base())}?plot=${encodeURIComponent(id)}`; }
+
+export function parseExploreMode(value: string | null): ExploreMode {
+  return value && EXPLORE_MODES.has(value as ExploreMode) ? (value as ExploreMode) : "single";
+}
+
+export function parseComparePlots(value: string | null, exclude?: string): string[] {
+  if (!value) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const raw of value.split(",")) {
+    const id = raw.trim();
+    if (!PLOT_IDS.has(id) || id === exclude || seen.has(id)) continue;
+    seen.add(id);
+    result.push(id);
+    if (result.length >= 2) break;
+  }
+  return result;
+}
+
+export function plotHref(id: string): string {
+  return `${pageUrl("/about/", base())}?plot=${encodeURIComponent(id)}#plot-network`;
+}
+
+export function plotDetailHref(id: string): string {
+  return pageUrl(`/plots/${encodeURIComponent(id.toLowerCase())}/`, base());
+}
+
+export function dataHref(id: string): string {
+  return `${pageUrl("/data/", base())}?plot=${encodeURIComponent(id)}`;
+}
+
+export function speciesHref(id: string): string {
+  return `${pageUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { GradientData } from "../../types";
 import GradientChart from "./GradientChart";
 import { formatDayOfYear } from "../../lib/dateLabels";
+import { plotDetailHref } from "../../lib/queryState";
 
 const TABS = ["植被与木本植物", "兽类与地面活动鸟类", "生长速率与物候", "气温与湿度"] as const;
 const WOODY_METRICS = {
@@ -66,7 +67,20 @@ export default function GradientExplorer({ data }: { data: GradientData }) {
     <section className="gradient-panel" aria-live="polite">
       {tab === "植被与木本植物" && <>
         <div className="gradient-toolbar"><div><h3>植被类型与优势种</h3><p>{data.sources.vegetation}；{data.sources.woody}</p></div><label>木本多样性指标<select value={woodyMetric} onChange={event => setWoodyMetric(event.target.value as keyof typeof WOODY_METRICS)}>{Object.entries(WOODY_METRICS).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select></label></div>
-        <div className="vegetation-gradient">{[...data.vegetation].sort((a, b) => a.elevation - b.elevation).map(item => <article key={item.plot_id}><b>{Math.round(item.elevation)} m</b><span>{item.vegetation}</span><small>{item.dominant_species}</small></article>)}</div>
+        <div className="vegetation-gradient">
+          {[...data.vegetation]
+            .sort((a, b) => a.elevation - b.elevation)
+            .map((item) => (
+              <a className="vegetation-card" key={item.plot_id} href={plotDetailHref(item.plot_id)}>
+                <div className="vegetation-card-head">
+                  <b>{Math.round(item.elevation)} m</b>
+                  <em>{item.plot_id}</em>
+                </div>
+                <span>{item.vegetation}</span>
+                <small>{item.dominant_species}</small>
+              </a>
+            ))}
+        </div>
         <GradientChart option={woodyOption} label={`木本植物${WOODY_METRICS[woodyMetric].label}随海拔变化`} />
         <details className="gradient-data"><summary>查看木本植物数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>丰富度</th><th>香农指数</th><th>辛普森指数</th><th>均匀度</th></tr></thead><tbody>{woody.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.richness}</td><td>{item.shannon}</td><td>{item.simpson}</td><td>{item.evenness}</td></tr>)}</tbody></table></div></details>
       </>}

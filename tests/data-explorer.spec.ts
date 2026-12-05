@@ -69,3 +69,26 @@ test("data and species detail pages omit source and version notes", async ({ pag
   await expect(page.locator("main")).not.toContainText("资料来源");
   await expect(page.locator("main")).not.toContainText("分类与保护信息沿用2021版本名录");
 });
+
+test("supports cross-plot and cross-year comparison modes and export buttons", async ({ page }) => {
+  await page.goto("./data/?plot=TTZ-1&year=2024&topic=environment&metric=air_temperature");
+  await expect(page.locator(".data-app")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.getByRole("button", { name: "导出 CSV" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "导出图表 PNG" })).toBeVisible();
+
+  await page.getByLabel("视图模式").selectOption("compare-plots");
+  await expect(page.locator(".compare-bar")).toBeVisible();
+  await expect(page.locator(".data-title h2")).toContainText("跨样地对比");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /多海拔样地/);
+  expect(page.url()).toContain("mode=compare-plots");
+
+  await page.getByLabel("视图模式").selectOption("compare-years");
+  await expect(page.locator(".data-title h2")).toContainText("跨年份对比");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /跨年/);
+  expect(page.url()).toContain("mode=compare-years");
+
+  await page.getByLabel("主题").selectOption("growth");
+  await expect(page.locator(".data-title h2")).toContainText("物种年胸径生长量（跨年份对比）");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /柱状图/);
+});
+

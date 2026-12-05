@@ -1,0 +1,222 @@
+/* Species filter, status bar, gallery cards, and detail page */
+.species-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.species-filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  color: var(--muted);
+  gap: 5px;
+}
+
+.species-filters select,
+.species-filters input {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #b9c5b9;
+  padding: 8px 12px;
+  min-width: 145px;
+  border-radius: 0;
+}
+
+.species-filters input {
+  min-width: 210px;
+}
+
+.species-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  background: #eff2e9;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.species-count strong {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.button-reset {
+  padding: 5px 12px;
+  font-size: 12px;
+  border: 1px solid var(--forest);
+  background: #ffffff;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.button-reset:hover {
+  background: var(--forest);
+  color: #ffffff;
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.species-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.species-card > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-unavailable {
+  aspect-ratio: 4 / 3;
+  background: #e2e8de;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #45524b;
+  font-size: 12px;
+  padding: 30px;
+}
+
+.species-card-body {
+  padding: 22px;
+}
+
+.species-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--forest);
+}
+
+.species-tags span {
+  border: 1px solid #c5d2c4;
+  padding: 1px 6px;
+  font-weight: 500;
+}
+
+.species-card h2 {
+  font-family: var(--serif);
+  font-size: 25px;
+  margin: 13px 0 0;
+}
+
+.latin {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.elevations {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 44px;
+}
+
+.species-card a {
+  font-size: 12px;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.species-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.species-detail img {
+  width: 100%;
+  display: block;
+}
+
+.species-detail h1 {
+  font-family: var(--serif);
+  font-size: 50px;
+  margin: 10px 0;
+}
+
+.species-detail dl > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.species-detail dt {
+  color: var(--muted);
+}
+
+.species-detail dd {
+  margin: 0;
+}
+
+.elevation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.elevation-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: var(--surface-soft);
+  border: 1px solid #c5d2c4;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.species-disclaimer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .species-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .species-detail {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .species-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .species-filters label {
+    width: calc(50% - 6px);
+  }
+
+  .species-filters input,
+  .species-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .species-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .species-detail h1 {
+    font-size: 38px;
+  }
+}

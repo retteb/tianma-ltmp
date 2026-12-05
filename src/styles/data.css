@@ -1,0 +1,271 @@
+/* Data explorer filters, comparison bar, exports, charts, and tables */
+.filter-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.filter-bar label {
+  font-size: 12px;
+  color: #45524b;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-bar select,
+.filter-bar input {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #b9c5b9;
+  padding: 8px 12px;
+  min-width: 145px;
+  border-radius: 0;
+}
+
+.compare-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #f3f5ee;
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.compare-bar-label {
+  font-size: 12px;
+  color: #45524b;
+  font-weight: 600;
+}
+
+.compare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compare-chip {
+  padding: 6px 12px;
+  font-size: 12px;
+  border: 1px solid #b9c5b9;
+  background: #ffffff;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.compare-chip:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.compare-chip.primary {
+  background: #dce5da;
+  border-color: var(--forest);
+  color: var(--forest);
+  font-weight: 700;
+  cursor: default;
+}
+
+.compare-chip.selected {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.data-view {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 30px;
+}
+
+.data-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.data-title h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  margin: 5px 0;
+}
+
+.data-title-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.data-status {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+}
+
+.export-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border: 1px solid var(--forest);
+  background: #ffffff;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: var(--forest);
+  color: #ffffff;
+}
+
+.chart-canvas {
+  height: 430px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.chart-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.data-table caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}
+
+.error-state {
+  padding: 45px 20px;
+  text-align: center;
+  color: #7d3428;
+}
+
+.empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--muted);
+  background: #f2f3ed;
+  margin-top: 20px;
+}
+
+.metric-help {
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metric-help h3 {
+  color: var(--ink);
+}
+
+.community-composition {
+  margin-top: 20px;
+}
+
+.community-species-table {
+  min-width: 620px;
+}
+
+.community-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.community-summary > div {
+  padding: 35px;
+  background: #edf0e7;
+}
+
+.community-summary strong {
+  font-family: var(--serif);
+  font-size: 50px;
+  color: var(--forest);
+  display: block;
+}
+
+.community-summary p {
+  grid-column: 1 / -1;
+}
+
+.community-summary i {
+  margin-right: 12px;
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .filter-bar label {
+    width: calc(50% - 5px);
+  }
+
+  .filter-bar select,
+  .filter-bar input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .compare-bar {
+    padding: 12px 14px;
+  }
+
+  .data-view {
+    padding: 20px 14px;
+  }
+
+  .data-title {
+    align-items: start;
+  }
+
+  .data-title h2 {
+    font-size: 24px;
+  }
+
+  .chart-canvas {
+    height: 350px;
+  }
+
+  .community-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .community-summary p {
+    grid-column: auto;
+  }
+}

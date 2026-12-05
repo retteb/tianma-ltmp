@@ -1,9 +1,96 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { assetUrl } from "../../config/site";
+import { assetUrl, pageUrl } from "../../config/site";
 import catalog from "../../../public/data/species.json";
 import media from "../../../public/data/media.json";
-export function getStaticPaths(){return catalog.taxa.filter(taxon=>taxon.identified).map(taxon=>({params:{id:taxon.id},props:{taxon,photo:media.find(item=>item.species_name===taxon.name)}}));}
-const{taxon,photo}=Astro.props;
+
+export function getStaticPaths() {
+  const identified = catalog.taxa.filter((taxon) => taxon.identified);
+  return identified.map((taxon, index) => ({
+    params: { id: taxon.id },
+    props: {
+      taxon,
+      photo: media.find((item) => item.species_name === taxon.name),
+      prevTaxon: index > 0 ? identified[index - 1] : null,
+      nextTaxon: index < identified.length - 1 ? identified[index + 1] : null,
+    },
+  }));
+}
+
+const { taxon, photo, prevTaxon, nextTaxon } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-<BaseLayout title={taxon.name} description={`${taxon.name}（${taxon.latin_name}）的红外相机记录、分类与保护信息。`}><section class="section"><div class="container species-detail"><div>{photo?<img src={assetUrl(photo.src,import.meta.env.BASE_URL)} alt={photo.alt_text}/>:<div class="photo-unavailable">暂未提供经整理的代表照片</div>}<p class="source-note">{photo?`${photo.attribution}。公开使用前须完成授权审核。`:'本页保留名录信息，不生成替代动物图像。'}</p></div><div><span class="kicker">SPECIES RECORD · {taxon.id}</span><h1>{taxon.name}</h1><p class="latin">{taxon.latin_name}</p><dl><div><dt>类群</dt><dd>{taxon.group} · {taxon.order} · {taxon.family}</dd></div><div><dt>国家保护等级</dt><dd>{taxon.national_grade||'否'}</dd></div><div><dt>中国红色名录</dt><dd>{taxon.red_list_status}</dd></div><div><dt>中国特有种</dt><dd>{taxon.endemic?'是':'否'}</dd></div><div><dt>相机记录海拔</dt><dd>{taxon.recorded_elevations_m.join('、')} m</dd></div></dl><p>本页说明红外相机名录中的记录，不表示个体数量、种群密度或精确活动位置。</p></div></div></section></BaseLayout>
+<BaseLayout title={taxon.name} description={`${taxon.name}（${taxon.latin_name}）的红外相机记录、分类与保护信息。`}>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="页面路径">
+        <a href={pageUrl("/species/", base)}>← 返回物种快照</a>
+      </nav>
+
+      <div class="species-detail">
+        <div>
+          {photo ? (
+            <img src={assetUrl(photo.src, base)} alt={photo.alt_text} />
+          ) : (
+            <div class="photo-unavailable">暂未提供经整理的代表照片</div>
+          )}
+          <p class="source-note">
+            {photo ? `${photo.attribution}。公开使用前须完成授权审核。` : "本页保留名录信息，不生成替代动物图像。"}
+          </p>
+        </div>
+        <div>
+          <span class="kicker">SPECIES RECORD · {taxon.id}</span>
+          <h1>{taxon.name}</h1>
+          <p class="latin">{taxon.latin_name}</p>
+          <dl>
+            <div>
+              <dt>类群</dt>
+              <dd>{taxon.group} · {taxon.order} · {taxon.family}</dd>
+            </div>
+            <div>
+              <dt>国家保护等级</dt>
+              <dd>{taxon.national_grade || "否"}</dd>
+            </div>
+            <div>
+              <dt>中国红色名录</dt>
+              <dd>{taxon.red_list_status}</dd>
+            </div>
+            <div>
+              <dt>中国特有种</dt>
+              <dd>{taxon.endemic ? "是" : "否"}</dd>
+            </div>
+            <div>
+              <dt>相机记录海拔</dt>
+              <dd>
+                <div class="elevation-chips">
+                  {taxon.recorded_elevations_m.map((elev) => (
+                    <span class="elevation-chip">{elev} m</span>
+                  ))}
+                </div>
+              </dd>
+            </div>
+          </dl>
+          <p class="species-disclaimer">本页说明红外相机名录中的记录，不表示个体数量、种群密度或精确活动位置。</p>
+          <div class="actions">
+            <a class="button secondary" href={pageUrl("/plots/", base)}>查看海拔梯度动物分布</a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="entity-pager" aria-label="相邻物种切换">
+        {prevTaxon ? (
+          <a href={pageUrl(`/species/${prevTaxon.id}/`, base)}>
+            <span>← 上一物种</span>
+            <strong>{prevTaxon.name}</strong>
+          </a>
+        ) : <span />}
+        {nextTaxon ? (
+          <a class="next" href={pageUrl(`/species/${nextTaxon.id}/`, base)}>
+            <span>下一物种 →</span>
+            <strong>{nextTaxon.name}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

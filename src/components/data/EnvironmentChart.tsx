@@ -1,8 +1,85 @@
 import { useEffect, useRef } from "react";
+import type { ECharts } from "echarts/core";
 import type { EnvironmentRecord } from "../../types";
+import type { EnvCompareResult } from "../../lib/compareData";
 import { BASE_OPTION, CHART_COLORS, echarts } from "../../lib/chartTheme";
-export default function EnvironmentChart({ records, metric, unit }: { records: EnvironmentRecord[]; metric: string; unit: string }) {
-  const ref=useRef<HTMLDivElement>(null);
-  useEffect(()=>{if(!ref.current)return;const chart=echarts.init(ref.current);const data=records.filter(item=>item.metric===metric).sort((a,b)=>a.date.localeCompare(b.date));chart.setOption({...BASE_OPTION,color:CHART_COLORS,legend:{data:["日均值","日最小值","日最大值"]},xAxis:{type:"category",data:data.map(item=>item.date),axisLabel:{hideOverlap:true}},yAxis:{type:"value",name:`单位：${unit}`,scale:true},series:[{name:"日均值",type:"line",showSymbol:false,connectNulls:false,data:data.map(item=>item.mean)},{name:"日最小值",type:"line",showSymbol:false,connectNulls:false,data:data.map(item=>item.min)},{name:"日最大值",type:"line",showSymbol:false,connectNulls:false,data:data.map(item=>item.max)}]});const resize=()=>chart.resize();window.addEventListener("resize",resize);return()=>{window.removeEventListener("resize",resize);chart.dispose()}},[records,metric,unit]);
-  return <div className="chart-canvas" ref={ref} role="img" aria-label="环境指标日汇总折线图，缺测区间不连线" />;
+
+interface EnvironmentChartProps {
+  records?: EnvironmentRecord[];
+  comparison?: EnvCompareResult;
+  mode?: "single" | "compare-plots" | "compare-years";
+  metric: string;
+  unit: string;
+  onChartReady?: (chart: ECharts | null) => void;
+}
+
+export default function EnvironmentChart({
+  records = [],
+  comparison,
+  mode = "single",
+  metric,
+  unit,
+  onChartReady,
+}: EnvironmentChartProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const chart = echarts.init(ref.current);
+    onChartReady?.(chart);
+
+    if (mode === "single") {
+      const data = records
+        .filter((item) => item.metric === metric)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      chart.setOption({
+        ...BASE_OPTION,
+        color: CHART_COLORS,
+        legend: { data: ["日均值", "日最小值", "日最大值"] },
+        xAxis: { type: "category", data: data.map((item) => item.date), axisLabel: { hideOverlap: true } },
+        yAxis: { type: "value", name: `单位：${unit}`, scale: true },
+        series: [
+          { name: "日均值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.mean) },
+          { name: "日最小值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.min) },
+          { name: "日最大值", type: "line", showSymbol: false, connectNulls: false, data: data.map((item) => item.max) },
+        ],
+      });
+    } else if (comparison) {
+      chart.setOption({
+        ...BASE_OPTION,
+        color: CHART_COLORS,
+        legend: { data: comparison.series.map((s) => s.name) },
+        xAxis: {
+          type: "category",
+          data: comparison.axisLabels,
+          axisLabel: { hideOverlap: true },
+        },
+        yAxis: { type: "value", name: `日均值（${unit}）`, scale: true },
+        series: comparison.series.map((s) => ({
+          name: s.name,
+          type: "line" as const,
+          showSymbol: false,
+          connectNulls: false,
+          data: s.values,
+        })),
+      });
+    }
+
+    const resize = () => chart.resize();
+    window.addEventListener("resize", resize);
+    return () => {
+      window.removeEventListener("resize", resize);
+      onChartReady?.(null);
+      chart.dispose();
+    };
+  }, [records, comparison, mode, metric, unit, onChartReady]);
+
+  const ariaLabel =
+    mode === "compare-plots"
+      ? "多海拔样地环境指标日均值对比折线图，缺测区间不连线"
+      : mode === "compare-years"
+        ? "2023至2025年环境指标跨年日均值对比折线图，缺测区间不连线"
+        : "环境指标日汇总折线图，缺测区间不连线";
+
+  return <div className="chart-canvas" ref={ref} role="img" aria-label={ariaLabel} />;
 }
