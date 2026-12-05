@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MediaRecord, Plot, Taxon } from "../../types";
 import { clientUrl } from "../../config/site";
-import { parsePlotQuery, safeReplaceUrl } from "../../lib/queryState";
+import { SPECIES_PLOT_PARAM, parsePlotQuery, safeReplaceUrl } from "../../lib/queryState";
 
 export default function SpeciesFilter({
   taxa,
@@ -24,7 +24,7 @@ export default function SpeciesFilter({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setPlot(parsePlotQuery(window.location.search).plot || "");
+    setPlot(parsePlotQuery(window.location.search, SPECIES_PLOT_PARAM).plot || "");
     setGrade(params.get("grade") || "");
     setGroup(params.get("group") || "");
     setQuery(params.get("q") || "");
@@ -32,7 +32,7 @@ export default function SpeciesFilter({
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    for (const [key, value] of Object.entries({ plot, grade, group, q: query })) {
+    for (const [key, value] of Object.entries({ [SPECIES_PLOT_PARAM]: plot, grade, group, q: query })) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -143,7 +143,7 @@ export default function SpeciesFilter({
                   <span>中国特有种：{taxon.endemic ? "是" : "否"}</span>
                   <span>{taxon.red_list_status || "—"}</span>
                 </div>
-                <h2>{taxon.name}</h2>
+                <h3>{taxon.name}</h3>
                 <p className="latin">{taxon.latin_name || "分类鉴定待完善"}</p>
                 <p className="elevations">
                   {taxon.recorded_elevations_m.length

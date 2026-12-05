@@ -55,7 +55,12 @@ export default defineConfig({
   site: process.env.SITE_URL || "http://localhost:4321",
   base: process.env.BASE_URL || "/",
   output: "static",
-  integrations: [react(), sitemap(), relativizeDefaultBase()],
+  integrations: [
+    react(),
+    // Retired v1 routes are redirect stubs (see LEGACY_ROUTES in src/config/site.ts).
+    sitemap({ filter: (page) => !/\/(about|methods|results|plots|species)\/$/.test(page) }),
+    relativizeDefaultBase(),
+  ],
   vite: {
     server: { allowedHosts: true },
     preview: { allowedHosts: true },

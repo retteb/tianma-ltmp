@@ -13,12 +13,13 @@ describe("cross-page plot state", () => {
   it("accepts only known plot identifiers", () => {
     expect(parsePlotQuery("?plot=TTZ-4")).toEqual({ plot: "TTZ-4" });
     expect(parsePlotQuery("?plot=UNKNOWN")).toEqual({});
+    expect(parsePlotQuery("?plot=TTZ-2&species_plot=TTZ-7", "species_plot")).toEqual({ plot: "TTZ-7" });
   });
   it("builds shareable internal links", () => {
-    expect(plotHref("TTZ-4")).toBe("/about/?plot=TTZ-4#plot-network");
+    expect(plotHref("TTZ-4")).toBe("/?plot=TTZ-4#plots");
     expect(plotDetailHref("TTZ-4")).toBe("/plots/ttz-4/");
     expect(dataHref("TTZ-4")).toBe("/data/?plot=TTZ-4");
-    expect(speciesHref("TTZ-4")).toBe("/species/?plot=TTZ-4");
+    expect(speciesHref("TTZ-4")).toBe("/?species_plot=TTZ-4#species");
   });
   it("parses comparison plots and explore modes safely", () => {
     expect(parseExploreMode("compare-plots")).toBe("compare-plots");

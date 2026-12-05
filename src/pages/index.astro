@@ -2,17 +2,191 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MetricCard from "../components/ui/MetricCard.astro";
 import SourceNote from "../components/ui/SourceNote.astro";
-import { SITE, assetUrl, pageUrl } from "../config/site";
+import ElevationExplorer from "../components/plots/ElevationExplorer";
+import GradientExplorer from "../components/plots/GradientExplorer";
+import SpeciesFilter from "../components/species/SpeciesFilter";
+import { HOME_SECTIONS, SITE, assetUrl, pageUrl } from "../config/site";
+import type { GradientData, Plot } from "../types";
 import methods from "../content/monitoring-methods.json";
 import plots from "../../public/data/plots.json";
+import gradient from "../../public/data/gradient.json";
 import catalog from "../../public/data/species.json";
 import media from "../../public/data/media.json";
-const featuredNames=["安徽麝","白冠长尾雉","红嘴蓝鹊"];
-const featured=featuredNames.map(name=>({taxon:catalog.taxa.find(t=>t.name===name)!,photo:media.find(m=>m.species_name===name)}));
+
+const base = import.meta.env.BASE_URL;
+const plotData = plots as Plot[];
+const gradientData = gradient as GradientData;
+const gallery = [
+  { file: "method-growth-band.webp", title: "树木生长环" },
+  { file: "method-air-monitor.webp", title: "空气温湿度监测设备" },
+  { file: "method-soil-monitor.webp", title: "土壤温湿度监测设备" },
+  { file: "method-soil-survey.webp", title: "土壤调查" },
+  { file: "method-lidar-flight.webp", title: "无人机激光雷达航测" },
+];
+const vegetationBands = [
+  { range: "低海拔", name: "次生性落叶阔叶林" },
+  { range: "中低海拔", name: "常绿落叶阔叶混交林" },
+  { range: "中高海拔", name: "落叶阔叶林" },
+  { range: "高海拔", name: "常绿针叶林" },
+];
 ---
 <BaseLayout>
-<section class="hero"><div class="hero-inner"><div><div class="eyebrow">TIANMA · ELEVATION · ECOLOGY</div><h1>天马国家级自然保护区海拔梯度长期观测平台</h1><p class="lead">10个长期固定样地｜海拔630—1587米｜生物多样性、树木生长与环境监测</p><div class="actions"><a class="button light" href={pageUrl('/plots/',import.meta.env.BASE_URL)}>查看海拔梯度结果 ↗</a><a class="button secondary" href={pageUrl('/about/',import.meta.env.BASE_URL)}>平台概况</a></div></div><figure class="hero-art"><span class="vertical">630 — 1587 M · 十个长期固定样地</span><svg viewBox="0 0 500 300" role="img" aria-label="十个样地的海拔梯度艺术示意"><defs><linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b9b82"/><stop offset="1" stop-color="#294e3e"/></linearGradient></defs><path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75V300H0Z" fill="url(#mountain)"/><path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75" fill="none" stroke="#c9d8c9" stroke-width="1"/>{[55,92,130,170,212,255,297,342,389,445].map((x,i)=><g><circle cx={x} cy={260-i*19} r="5" fill="#f0d49b"/><text x={x+10} y={264-i*19} fill="#edf2eb" font-size="10">{Math.round(plots[9-i].standard_elevation_m)} m</text></g>)}</svg><figcaption>十个固定样地海拔梯度示意</figcaption></figure></div></section>
-<section class="section"><div class="container"><div class="section-heading"><div><div class="kicker">LONG-TERM EVIDENCE</div><h2>长期监测概况</h2></div><p>数据来自固定样地、监测设备与专项调查。每个数字均保留调查时段，不把名录记录解释为种群数量。</p></div><div class="metrics"><MetricCard value="10" unit="个" label="长期固定样地" note="单样地400平方米 · 2019年调查档案" /><MetricCard value="957" unit="米" label="海拔跨度" note="630—1587米 · 样地主表基准" /><MetricCard value={catalog.identified_count} unit="种" label="红外相机已鉴定物种" note={SITE.speciesCutoff} /><MetricCard value="3" unit="年" label="连续环境与生长资料" note="2023—2025年 · 历史监测数据" /></div><SourceNote text="样地主表、红外相机完整物种名录与2023—2025年监测数据。" /></div></section>
-<section class="section"><div class="container"><div class="section-heading"><div><div class="kicker">MONITORING SYSTEM</div><h2>监测内容</h2></div><a class="text-link" href={pageUrl('/methods/',import.meta.env.BASE_URL)}>查看监测内容 →</a></div><div class="method-grid">{methods.map(method=><article class="method-card"><span class="number">{method.number}</span><h3>{method.title}</h3><div class="en">{method.subtitle}</div><p>{method.description}</p></article>)}</div></div></section>
-<section class="section"><div class="container"><div class="section-heading"><div><div class="kicker">THROUGH THE CAMERA</div><h2>红外相机记录物种</h2></div><a class="text-link" href={pageUrl('/species/',import.meta.env.BASE_URL)}>查看完整名录 →</a></div><div class="species-preview">{featured.map(({taxon,photo})=><article>{photo&&<img src={assetUrl(photo.thumbnail_src,import.meta.env.BASE_URL)} alt={photo.alt_text} loading="lazy" />}<div class="caption"><h3>{taxon.name}</h3><p><i>{taxon.latin_name}</i></p><p>{taxon.national_grade?`国家${taxon.national_grade}重点保护野生动物`:'红外相机记录物种'} · {taxon.red_list_status}</p></div></article>)}</div><SourceNote text="照片为项目资料脱敏副本；本地评审展示不代表公开授权已完成。" /></div></section>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">TIANMA · ELEVATION · ECOLOGY</div>
+        <h1>天马国家级自然保护区海拔梯度长期观测平台</h1>
+        <p class="lead">10个长期固定样地｜海拔630—1587米｜生物多样性、树木生长与环境监测</p>
+        <div class="actions">
+          <a class="button light" href="#plots">查看海拔样地 ↓</a>
+          <a class="button secondary" href={pageUrl("/data/", base)}>进入数据探索</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <span class="vertical">630 — 1587 M · 十个长期固定样地</span>
+        <svg viewBox="0 0 500 300" role="img" aria-label="十个样地的海拔梯度艺术示意">
+          <defs><linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b9b82" /><stop offset="1" stop-color="#294e3e" /></linearGradient></defs>
+          <path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75V300H0Z" fill="url(#mountain)" />
+          <path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75" fill="none" stroke="#c9d8c9" stroke-width="1" />
+          {[55, 92, 130, 170, 212, 255, 297, 342, 389, 445].map((x, i) => (
+            <g>
+              <circle cx={x} cy={260 - i * 19} r="5" fill="#f0d49b" />
+              <text x={x + 10} y={264 - i * 19} fill="#edf2eb" font-size="10">{Math.round(plotData[9 - i].standard_elevation_m)} m</text>
+            </g>
+          ))}
+        </svg>
+        <figcaption>十个固定样地海拔梯度示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="home-toc" aria-label="本页板块">
+    <div class="container">
+      {HOME_SECTIONS.map((item, index) => (
+        <a href={`#${item.id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.label}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="section home-section" id="location" aria-labelledby="location-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">01 · LOCATION</div><h2 id="location-title">地理位置</h2></div>
+        <p>观测平台位于安徽省六安市金寨县天堂寨，地处大别山北坡、天马国家级自然保护区核心区域。十个长期固定样地沿山体海拔梯度布设，海拔范围为630—1587米。</p>
+      </div>
+      <div class="metrics">
+        <MetricCard value="10" unit="个" label="长期固定样地" note="单样地400平方米 · 2019年调查档案" />
+        <MetricCard value="957" unit="米" label="海拔跨度" note="630—1587米 · 样地主表基准" />
+        <MetricCard value={catalog.identified_count} unit="种" label="红外相机已鉴定物种" note={SITE.speciesCutoff} />
+        <MetricCard value="3" unit="年" label="连续环境与生长资料" note="2023—2025年 · 历史监测数据" />
+      </div>
+      <SourceNote text="样地主表、红外相机完整物种名录与2023—2025年监测数据。每个数字均保留调查时段，不把名录记录解释为种群数量。" />
+    </div>
+  </section>
+
+  <section class="section home-section home-section-alt" id="environment" aria-labelledby="environment-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">02 · NATURAL CONDITIONS</div><h2 id="environment-title">自然条件</h2></div>
+        <p>保护区位于我国亚热带北缘，处于亚热带向暖温带过渡地带，南北植物区系在此交汇。</p>
+      </div>
+      <div class="environment-grid">
+        <div class="environment-facts">
+          <div><strong>9.3—13.9<small>℃</small></strong><span>不同海拔样地年均气温</span></div>
+          <div><strong>78.7—88.9<small>%</small></strong><span>不同海拔样地年均相对湿度</span></div>
+          <p>数值来自现有样地汇总资料。平台同步记录空气、土壤温湿度及土壤理化指标。</p>
+        </div>
+        <div class="vegetation-bands">
+          <h3>植被随海拔升高的过渡</h3>
+          <ol>
+            {vegetationBands.map((band) => <li><span>{band.range}</span>{band.name}</li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-section plot-network-section" id="plots" aria-labelledby="plots-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">03 · ELEVATION PLOTS</div><h2 id="plots-title">海拔样地</h2></div>
+        <p>10个20米×20米长期固定样地，相邻海拔间隔约100米。选择样地可查看群落档案、监测数据和关联物种。</p>
+      </div>
+      <ElevationExplorer plots={plotData} points={gradientData.map_points} client:load />
+      <SourceNote text="样地编号、地理位置与标准海拔来自Stand_info.xlsx；优势种与植被类型来自2023年研究报告。公开地图使用OpenStreetMap底图，点位概化至约百米，备用图来自研究报告图1。" />
+    </div>
+  </section>
+
+  <section class="section home-section home-section-alt" id="methods" aria-labelledby="methods-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">04 · MONITORING</div><h2 id="methods-title">监测内容</h2></div>
+        <p>固定样地、植物群落调查、树木生长环、环境传感器、红外相机和激光雷达共同构成平台的监测体系。不同资料按各自调查时间和方法整理。</p>
+      </div>
+      <div class="method-grid">
+        {methods.map((method) => (
+          <article class="method-card">
+            <span class="number">{method.number}</span>
+            <h3>{method.title}</h3>
+            <div class="en">{method.subtitle}</div>
+            <p>{method.description}</p>
+            <p class="method-meta">{method.frequency}<br />{method.unit}</p>
+          </article>
+        ))}
+      </div>
+      <div class="method-gallery">
+        <h3>监测现场与设备</h3>
+        <div class="method-photo-grid">
+          {gallery.map((item) => (
+            <figure class="method-photo">
+              <img src={assetUrl(`media/${item.file}`, base)} alt={item.title} loading="lazy" />
+              <figcaption>{item.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-section gradient-section" id="results" aria-labelledby="results-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">05 · RESULTS · 630—1587 M</div><h2 id="results-title">监测结果</h2></div>
+        <p>按统一海拔轴展示植被、木本植物、兽类、地面活动鸟类、树木径向生长和环境汇总指标。各数据集的调查时段与统计口径分别标注。</p>
+      </div>
+      <GradientExplorer data={gradientData} client:idle />
+      <div class="actions section-cta">
+        <a class="button" href={pageUrl("/data/", base)}>进入2023—2025年数据探索 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-section home-section-alt" id="species" aria-labelledby="species-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">06 · THROUGH THE CAMERA</div><h2 id="species-title">物种快照</h2></div>
+        <p>红外相机记录的兽类与鸟类，可按类群、保护等级、样地海拔和名称筛选。照片为项目资料脱敏副本，本地评审展示不代表公开授权已完成。</p>
+      </div>
+      <SpeciesFilter taxa={catalog.taxa} media={media} plots={plotData} client:idle />
+      <SourceNote text="完整物种名录与十个海拔层级名录。国家保护等级依据《国家重点保护野生动物名录（2021年版）》；红色名录依据《中国生物多样性红色名录》（2021），沿用原资料字段。" />
+    </div>
+  </section>
+
+  <section class="section home-section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">07 · CONTACT</div><h2 id="contact-title">联系方式</h2></div>
+        <p>平台由华东师范大学与安徽天马国家级自然保护区管理局共同建设。</p>
+      </div>
+      <div class="contact-info">
+        <dl>
+          <div><dt>联系人</dt><dd>宋坤，副教授</dd></div>
+          <div><dt>部门</dt><dd>华东师范大学生态与环境科学学院</dd></div>
+          <div><dt>电子邮箱</dt><dd><a href="mailto:ksong@des.ecnu.edu.cn">ksong@des.ecnu.edu.cn</a></dd></div>
+          <div><dt>办公地址</dt><dd>资环楼310</dd></div>
+          <div><dt>通讯地址</dt><dd>上海市闵行区东川路500号 资环楼470</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

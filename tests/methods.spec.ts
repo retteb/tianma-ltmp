@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-test("methods includes five monitoring equipment and fieldwork photos without source captions", async ({ page }) => {
-  await page.goto("./methods/");
+test("home monitoring section includes five monitoring equipment and fieldwork photos without source captions", async ({ page }) => {
+  await page.goto("./#methods");
   await page.locator(".method-gallery").scrollIntoViewIfNeeded();
   await expect(page.locator(".method-photo")).toHaveCount(5);
   await expect(page.locator(".method-gallery")).toContainText("树木生长环");

@@ -1,0 +1,48 @@
+---
+import { LEGACY_ROUTES, SITE, legacyTarget } from "../../config/site";
+
+interface Props {
+  path: string;
+}
+
+const route = LEGACY_ROUTES.find((item) => item.path === Astro.props.path);
+if (!route) throw new Error(`Unknown legacy route ${Astro.props.path}`);
+// Legacy routes sit one level below the site root, so "../" always reaches the homepage,
+// under "/" as well as under a sub-path deployment or preview proxy prefix.
+const fallback = `../${legacyTarget(route, "", "")}`;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{route.title}已并入首页｜{SITE.shortName}</title>
+    <script is:inline define:vars={{ route }}>
+      (function () {
+        var incoming = new URLSearchParams(location.search);
+        var outgoing = new URLSearchParams();
+        var params = route.params || {};
+        Object.keys(params).forEach(function (from) {
+          var value = incoming.get(from);
+          if (value) outgoing.set(params[from], value);
+        });
+        var query = outgoing.toString();
+        var oldHash = location.hash.replace(/^#/, "");
+        var section = route.target;
+        if (query && route.paramTarget) section = route.paramTarget;
+        if (oldHash && route.hashes && route.hashes[oldHash]) section = route.hashes[oldHash];
+        var path = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+        var target = new URL("../", location.origin + path);
+        location.replace(target.pathname + (query ? "?" + query : "") + (section ? "#" + section : ""));
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+  </head>
+  <body>
+    <main>
+      <h1>{route.title}已并入首页</h1>
+      <p><a href={fallback}>前往{SITE.name}首页</a></p>
+    </main>
+  </body>
+</html>

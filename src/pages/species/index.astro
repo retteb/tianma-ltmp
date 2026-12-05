@@ -1,10 +1,4 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SourceNote from "../../components/ui/SourceNote.astro";
-import SpeciesFilter from "../../components/species/SpeciesFilter";
-import { pageUrl } from "../../config/site";
-import catalog from "../../../public/data/species.json";
-import media from "../../../public/data/media.json";
-import plots from "../../../public/data/plots.json";
+import LegacyRedirect from "../../components/ui/LegacyRedirect.astro";
 ---
-<BaseLayout title="物种快照" description="检索红外相机记录的兽类、鸟类、保护等级和海拔分布。"><header class="page-intro"><div class="container"><div class="kicker">BIODIVERSITY CATALOG</div><h1>物种快照</h1></div></header><section class="section"><div class="container"><SpeciesFilter taxa={catalog.taxa} media={media} plots={plots} client:load /><SourceNote text="完整物种名录与十个海拔层级名录。国家保护等级依据《国家重点保护野生动物名录（2021年版）》；红色名录依据《中国生物多样性红色名录》（2021），沿用原资料字段。" /><div class="actions"><a class="button" href={pageUrl('/results/',import.meta.env.BASE_URL)}>继续阅读科研成果</a></div></div></section></BaseLayout>
+<LegacyRedirect path="/species/" />

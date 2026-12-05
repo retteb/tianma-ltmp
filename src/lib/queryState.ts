@@ -10,8 +10,11 @@ export function isKnownPlot(id: string | null | undefined): id is string {
   return Boolean(id && PLOT_IDS.has(id));
 }
 
-export function parsePlotQuery(search: string): { plot?: string } {
-  const plot = new URLSearchParams(search).get("plot") || "";
+/** Homepage hosts both the plot explorer and the species filter, so they use separate keys. */
+export const SPECIES_PLOT_PARAM = "species_plot";
+
+export function parsePlotQuery(search: string, key = "plot"): { plot?: string } {
+  const plot = new URLSearchParams(search).get(key) || "";
   return PLOT_IDS.has(plot) ? { plot } : {};
 }
 
@@ -34,7 +37,7 @@ export function parseComparePlots(value: string | null, exclude?: string): strin
 }
 
 export function plotHref(id: string): string {
-  return `${clientUrl("/about/", base())}?plot=${encodeURIComponent(id)}#plot-network`;
+  return `${clientUrl("/", base())}?plot=${encodeURIComponent(id)}#plots`;
 }
 
 export function plotDetailHref(id: string): string {
@@ -46,7 +49,7 @@ export function dataHref(id: string): string {
 }
 
 export function speciesHref(id: string): string {
-  return `${clientUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
+  return `${clientUrl("/", base())}?${SPECIES_PLOT_PARAM}=${encodeURIComponent(id)}#species`;
 }
 
 export function safeReplaceUrl(url: URL): void {

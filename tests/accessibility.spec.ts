@@ -3,14 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 const pages = [
   "./",
-  "./about/",
-  "./plots/",
   "./plots/ttz-1/",
-  "./methods/",
   "./data/",
-  "./species/",
   "./species/sp-001/",
-  "./results/",
 ];
 
 for (const path of pages) {

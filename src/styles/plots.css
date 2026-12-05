@@ -108,7 +108,7 @@
   font-size: 23px;
 }
 
-.plot-detail h2 {
+.plot-detail h3 {
   font-family: var(--serif);
   font-size: 26px;
   margin: 4px 0;
@@ -289,10 +289,6 @@
 }
 
 /* Elevation gradient results explorer */
-.gradient-section {
-  padding-top: 36px;
-}
-
 .gradient-explorer {
   border: 1px solid var(--line);
   background: #ffffff;
@@ -558,10 +554,6 @@
 
   .plot-map-selector {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .gradient-section {
-    padding-top: 28px;
   }
 
   .gradient-tabs button {

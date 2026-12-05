@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("species gallery only shows identified taxa and explicit no values", async ({ page }) => {
-  await page.goto("./species/");
+  await page.goto("./#species");
   await expect(page.locator(".species-app")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator(".species-card")).toHaveCount(36);
   await expect(page.locator(".species-count")).toContainText("36 / 36");
@@ -19,9 +19,9 @@ test("species gallery only shows identified taxa and explicit no values", async 
 });
 
 test("species search, plot association, and detail navigation work", async ({ page }) => {
-  await page.goto("./species/?q=白冠长尾雉");
+  await page.goto("./?q=白冠长尾雉#species");
   await expect(page.locator(".species-card:visible")).toHaveCount(1);
-  await page.goto("./species/?plot=TTZ-1");
+  await page.goto("./?species_plot=TTZ-1#species");
   await expect(page.locator(".species-card:visible").first()).toContainText("1600");
   await page.goto("./species/sp-001/");
   await expect(page.locator(".breadcrumb")).toContainText("返回物种快照");

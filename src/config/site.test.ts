@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV_ITEMS, assetUrl, clientUrl, isActiveNav, pageUrl, relativeRoot } from "./site";
+import { HOME_SECTIONS, LEGACY_ROUTES, NAV_ITEMS, assetUrl, clientUrl, isActiveNav, legacyTarget, pageUrl, relativeRoot } from "./site";
 
 describe("site paths", () => {
   it("joins root paths", () => {
@@ -32,25 +32,41 @@ describe("site paths", () => {
       (globalThis as { document?: unknown }).document = prevDoc;
     }
   });
-  it("has seven navigation groups including research results", () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual([
-      "首页",
-      "平台概况",
+  it("has a compact navigation without research results", () => {
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "物种名录"]);
+  });
+  it("orders homepage sections as specified", () => {
+    expect(HOME_SECTIONS.map((item) => item.label)).toEqual([
+      "地理位置",
+      "自然条件",
       "海拔样地",
       "监测内容",
-      "数据探索",
+      "监测结果",
       "物种快照",
-      "科研成果",
+      "联系方式",
     ]);
+  });
+  it("maps retired routes onto homepage sections and carries filters", () => {
+    const route = (path: string) => LEGACY_ROUTES.find((item) => item.path === path)!;
+    expect(legacyTarget(route("/about/"), "", "")).toBe("#location");
+    expect(legacyTarget(route("/about/"), "?plot=TTZ-4", "#plot-network")).toBe("?plot=TTZ-4#plots");
+    expect(legacyTarget(route("/about/"), "", "#contact")).toBe("#contact");
+    expect(legacyTarget(route("/methods/"), "", "")).toBe("#methods");
+    expect(legacyTarget(route("/plots/"), "", "")).toBe("#results");
+    expect(legacyTarget(route("/species/"), "?plot=TTZ-1&q=麝", "")).toBe(
+      `?species_plot=TTZ-1&q=${encodeURIComponent("麝")}#species`,
+    );
+    expect(legacyTarget(route("/results/"), "", "")).toBe("");
   });
   it("matches active navigation routes across root and subpath bases", () => {
     expect(isActiveNav("/", "/", "/")).toBe(true);
-    expect(isActiveNav("/", "/about/", "/")).toBe(false);
-    expect(isActiveNav("/plots/", "/plots/ttz-1/", "/")).toBe(true);
+    expect(isActiveNav("/", "/data/", "/")).toBe(false);
+    expect(isActiveNav("/data/", "/data/", "/")).toBe(true);
     expect(isActiveNav("/species/", "/species/sp-001/", "/")).toBe(true);
-    expect(isActiveNav("/results/", "/tianma-ltmp/results/", "/tianma-ltmp/")).toBe(true);
+    expect(isActiveNav("/species/", "/", "/")).toBe(false);
+    expect(isActiveNav("/data/", "/tianma-ltmp/data/", "/tianma-ltmp/")).toBe(true);
     expect(isActiveNav("/", "/tianma-ltmp/", "/tianma-ltmp/")).toBe(true);
-    expect(isActiveNav("/", "/tianma-ltmp/about/", "/tianma-ltmp/")).toBe(false);
+    expect(isActiveNav("/", "/tianma-ltmp/data/", "/tianma-ltmp/")).toBe(false);
   });
   it("rejects external page targets", () => {
     expect(() => pageUrl("https://example.com", "/")).toThrow("Internal path required");

@@ -1,29 +1,38 @@
 import { expect, test } from "@playwright/test";
 
-test("seven navigation groups are available including research results", async ({ page }) => {
+test("compact navigation without research results", async ({ page }) => {
   await page.goto("./");
-  for (const label of ["首页", "平台概况", "海拔样地", "监测内容", "数据探索", "物种快照", "科研成果"]) {
-    await expect(page.getByRole("link", { name: label, exact: true }).first()).toBeVisible();
+  for (const label of ["首页", "数据探索", "物种名录"]) {
+    await expect(page.locator(".desktop-nav").getByRole("link", { name: label, exact: true })).toBeVisible();
   }
+  await expect(page.locator(".desktop-nav a")).toHaveCount(3);
+  await expect(page.locator("body")).not.toContainText("科研成果");
   await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("首页");
   await expect(page.locator(".site-footer")).toContainText("网站版本 2.0");
 });
 
 test("active navigation highlights current and nested routes", async ({ page }) => {
-  await page.goto("./results/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("科研成果");
+  await page.goto("./data/");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("数据探索");
 
   await page.goto("./plots/ttz-1/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("海拔样地");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveCount(0);
   await expect(page.locator(".community-species-table")).toContainText("Pinus taiwanensis");
   await expect(page.locator(".entity-pager")).toContainText("TTZ-2");
 
   await page.goto("./species/sp-001/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种快照");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种名录");
+});
+
+test("species nav item jumps to the homepage species section", async ({ page }) => {
+  await page.goto("./data/");
+  await page.locator(".desktop-nav").getByRole("link", { name: "物种名录", exact: true }).click();
+  await expect(page).toHaveURL(/#species$/);
+  await expect(page.locator("#species .species-app")).toBeVisible();
 });
 
 test("sticky header remains fixed at viewport top when scrolling", async ({ page }) => {
-  await page.goto("./about/");
+  await page.goto("./");
   const overflowX = await page.evaluate(() => getComputedStyle(document.documentElement).overflowX);
   expect(overflowX).toBe("clip");
   await page.evaluate(() => window.scrollTo(0, 600));
@@ -31,15 +40,33 @@ test("sticky header remains fixed at viewport top when scrolling", async ({ page
   expect(Math.round(top)).toBe(0);
 });
 
-test("plot detail archives are linked from both about explorer and plots gradient page", async ({ page }) => {
-  await page.goto("./about/?plot=TTZ-4#plot-network");
+test("plot detail archives are linked from the homepage plot and results sections", async ({ page }) => {
+  await page.goto("./?plot=TTZ-4#plots");
   const archiveLink = page.locator("#plot-detail a", { hasText: "样地档案" });
   await expect(archiveLink).toBeVisible();
   await archiveLink.click();
   await expect(page).toHaveURL(/\/plots\/ttz-4\/$/);
   await expect(page.locator("main h1")).toContainText("1293米");
 
-  await page.goto("./plots/");
+  await page.goto("./#results");
   await page.locator(".vegetation-card", { hasText: "TTZ-10" }).click();
   await expect(page).toHaveURL(/\/plots\/ttz-10\/$/);
+});
+
+test("retired v1 routes redirect to the matching homepage section", async ({ page }) => {
+  const cases: [string, RegExp][] = [
+    ["./about/", /\/#location$/],
+    ["./about/?plot=TTZ-4#plot-network", /\/\?plot=TTZ-4#plots$/],
+    ["./methods/", /\/#methods$/],
+    ["./plots/", /\/#results$/],
+    ["./species/?plot=TTZ-1", /\/\?species_plot=TTZ-1#species$/],
+    ["./results/", /\/$/],
+  ];
+  for (const [from, to] of cases) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+    await expect(page.locator("main h1")).toHaveText("天马国家级自然保护区海拔梯度长期观测平台");
+  }
+  await page.goto("./about/?plot=TTZ-4#plot-network");
+  await expect(page.locator("#plot-detail h3")).toContainText("TTZ-4");
 });

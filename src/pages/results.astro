@@ -1,6 +1,4 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SourceNote from "../components/ui/SourceNote.astro";
-import findings from "../../public/data/findings.json";
+import LegacyRedirect from "../components/ui/LegacyRedirect.astro";
 ---
-<BaseLayout title="科研成果" description="阅读天马海拔梯度平台在植物群落、苔藓、树木生长和功能性状方面的阶段性成果。"><header class="page-intro"><div class="container"><div class="kicker">RESEARCH & DISCOVERY</div><h1>观测，让山林的变化有迹可循</h1><p>以下内容摘录自2023年综合研究报告，保留研究范围和调查时段。报告中的统计关联不应被解读为未经验证的因果关系。</p></div></header><section class="section"><div class="container prose">{findings.map(item=><article class="result-card" id={item.id}><span class="kicker">{item.survey_period} · 报告段落 {item.source_anchor}</span><h2>{item.title}</h2><p>{item.summary}</p></article>)}<h2>标准引用</h2><p class="citation" id="report-citation">华东师范大学、安徽天马国家级自然保护区管理局（2023）。《安徽天马国家级自然保护区海拔梯度长期观测平台生物多样性与树木生长监测研究报告》。报告版本：2023年10月。</p><SourceNote text="网站成果为报告原文的结构化展示，未加入在线生长模型或未经验证的新结论。" /></div></section></BaseLayout>
+<LegacyRedirect path="/results/" />

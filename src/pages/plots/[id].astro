@@ -37,9 +37,9 @@ const sortedSpecies = [...stand.species].sort((a, b) => b.basal_area_m2 - a.basa
   <header class="page-intro">
     <div class="container">
       <nav class="breadcrumb" aria-label="页面路径">
-        <a href={plotHref(plot.id)}>固定样地网络</a>
+        <a href={plotHref(plot.id)}>海拔样地</a>
         <span aria-hidden="true">/</span>
-        <a href={pageUrl("/plots/", base)}>海拔梯度结果</a>
+        <a href={pageUrl("/#results", base)}>监测结果</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{plot.id}</span>
       </nav>

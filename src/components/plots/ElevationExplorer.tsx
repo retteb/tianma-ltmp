@@ -20,14 +20,11 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
     if (query) setActive(query);
   }, []);
 
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("plot", active);
-    safeReplaceUrl(url);
-  }, [active]);
-
   function select(id: string) {
     setActive(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("plot", id);
+    safeReplaceUrl(url);
     if (window.innerWidth < 900) {
       window.setTimeout(() => document.getElementById("plot-detail")?.scrollIntoView({ block: "start" }), 0);
     }
@@ -61,7 +58,7 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
           {Math.round(plot.standard_elevation_m)}
           <small> m</small>
         </div>
-        <h2>{plot.id}</h2>
+        <h3>{plot.id}</h3>
         <p className="vegetation">{plot.vegetation}</p>
         <dl>
           <div>

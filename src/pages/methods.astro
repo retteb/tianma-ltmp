@@ -1,13 +1,4 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import methods from "../content/monitoring-methods.json";
-import { assetUrl } from "../config/site";
-const gallery = [
-  { file: "method-growth-band.webp", title: "树木生长环" },
-  { file: "method-air-monitor.webp", title: "空气温湿度监测设备" },
-  { file: "method-soil-monitor.webp", title: "土壤温湿度监测设备" },
-  { file: "method-soil-survey.webp", title: "土壤调查" },
-  { file: "method-lidar-flight.webp", title: "无人机激光雷达航测" },
-];
+import LegacyRedirect from "../components/ui/LegacyRedirect.astro";
 ---
-<BaseLayout title="监测内容" description="了解固定样地、树木生长环、环境传感器、红外相机和无人机激光雷达的监测方法。"><header class="page-intro"><div class="container"><div class="kicker">FIELD PROTOCOLS</div><h1>监测内容</h1><p>固定样地、植物群落调查、树木生长环、环境传感器、红外相机和激光雷达共同构成平台的监测体系。</p></div></header><section class="section"><div class="container">{methods.map(method=><article class="method-detail"><div><span class="kicker">{method.number} · {method.subtitle}</span><h2>{method.title}</h2><p class="meta">{method.frequency}<br />{method.unit}</p></div><p>{method.description}</p></article>)}<div class="method-gallery"><h2>监测现场与设备</h2><div class="method-photo-grid">{gallery.map(item=><figure class="method-photo"><img src={assetUrl(`media/${item.file}`,import.meta.env.BASE_URL)} alt={item.title} loading="lazy" /><figcaption>{item.title}</figcaption></figure>)}</div></div></div></section></BaseLayout>
+<LegacyRedirect path="/methods/" />

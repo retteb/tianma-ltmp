@@ -107,7 +107,7 @@
   font-weight: 500;
 }
 
-.species-card h2 {
+.species-card h3 {
   font-family: var(--serif);
   font-size: 25px;
   margin: 13px 0 0;
