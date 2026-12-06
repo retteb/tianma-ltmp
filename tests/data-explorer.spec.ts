@@ -1,16 +1,26 @@
 import { expect, test } from "@playwright/test";
-test("loads selected environment chunk and shows units without internal quality thresholds", async ({ page }) => {
+test("loads weekly environment means without daily records or extrema", async ({ page }) => {
   const requests = [] as string[];
-  page.on("request", request => { if (request.url().includes("/env-daily/")) requests.push(request.url()); });
+  const dailyRequests = [] as string[];
+  page.on("request", request => {
+    if (request.url().includes("/env-weekly/")) requests.push(request.url());
+    if (request.url().includes("/env-daily/")) dailyRequests.push(request.url());
+  });
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=environment&metric=air_temperature");
   await expect(page.locator(".chart-canvas")).toBeVisible();
   await expect(page.locator("main")).toContainText("℃");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /周均值/);
+  await expect(page.locator("main")).toContainText("ISO周");
+  await expect(page.locator("main")).toContainText("个周记录");
+  await expect(page.locator("main")).not.toContainText("日最小值");
+  await expect(page.locator("main")).not.toContainText("日最大值");
   await expect(page.locator("main")).not.toContainText("75%");
   await expect(page.locator(".quality-notice")).toHaveCount(0);
   await expect(page.locator(".data-table")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("日汇总摘录");
   await expect.poll(() => requests.length, { timeout: 15000 }).toBeGreaterThan(0);
   expect(requests.every(url => url.includes("TTZ-1"))).toBeTruthy();
+  expect(dailyRequests).toHaveLength(0);
 });
 test("growth defaults to species summaries and withheld soil has no internal rule notice", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=growth");
@@ -22,7 +32,7 @@ test("growth defaults to species summaries and withheld soil has no internal rul
   await expect(page.locator("main")).not.toContainText("设备和合并规则");
 });
 test("failed data fetch preserves explanatory content and retry", async ({ page }) => {
-  await page.route("**/data/env-daily/**", route => route.abort());
+  await page.route("**/data/env-weekly/**", route => route.abort());
   await page.goto("./data/?plot=TTZ-2&year=2024&topic=environment");
   await expect(page.getByRole("button", { name: "重试" })).toBeVisible();
   await expect(page.locator("main")).toContainText("指标说明");

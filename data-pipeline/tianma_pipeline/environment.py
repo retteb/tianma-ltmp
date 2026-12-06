@@ -1,6 +1,6 @@
 from __future__ import annotations
-import calendar
 import json
+import shutil
 from pathlib import Path
 import pandas as pd
 
@@ -68,30 +68,31 @@ def summarize_environment(frame: pd.DataFrame, expected_hours: int = 24) -> pd.D
         })
     return pd.DataFrame(rows)
 
-def summarize_monthly(daily: pd.DataFrame) -> pd.DataFrame:
+def summarize_weekly(daily: pd.DataFrame) -> pd.DataFrame:
+    """Aggregate valid daily means into ISO weeks; six valid days are required."""
     work = daily.copy()
     dates = pd.to_datetime(work["date"], errors="raise")
-    work["month"] = dates.dt.strftime("%Y-%m")
-    work["year"] = dates.dt.year
+    iso = dates.dt.isocalendar()
+    work["iso_year"] = iso["year"].astype(int)
+    work["iso_week"] = iso["week"].astype(int)
+    work["week_start"] = (dates - pd.to_timedelta(dates.dt.weekday, unit="D")).dt.strftime("%Y-%m-%d")
     rows = []
-    for (plot, month, metric), group in work.groupby(["plot_id", "month", "metric"], sort=True):
+    for (plot, iso_year, iso_week, week_start, metric), group in work.groupby(
+        ["plot_id", "iso_year", "iso_week", "week_start", "metric"], sort=True
+    ):
         valid = group[group["mean"].notna()]
-        year, month_number = map(int, month.split("-"))
-        expected = calendar.monthrange(year, month_number)[1]
-        sufficient = len(valid) / expected >= 0.75
-        flags = sorted({flag for items in group["quality_flags"] for flag in items})
-        if not sufficient and "low_coverage" not in flags:
-            flags.append("low_coverage")
+        valid_days = len(valid)
+        sufficient = valid_days >= 6
         rows.append({
-            "plot_id": plot, "month": month, "metric": metric,
-            "mean": float(valid["mean"].mean()) if sufficient else float("nan"),
-            "min": float(valid["min"].min()) if sufficient else float("nan"),
-            "max": float(valid["max"].max()) if sufficient else float("nan"),
-            "valid_count": len(valid), "expected_count": expected,
-            "coverage": len(valid) / expected,
-            "standard_elevation_m": float(group["standard_elevation_m"].iloc[0]),
-            "recorded_elevations_m": sorted({v for items in group["recorded_elevations_m"] for v in items}),
-            "quality_flags": flags,
+            "plot_id": plot,
+            "iso_year": int(iso_year),
+            "iso_week": int(iso_week),
+            "week_start": week_start,
+            "metric": metric,
+            "mean": round(float(valid["mean"].mean()), 4) if sufficient else float("nan"),
+            "valid_days": valid_days,
+            "expected_days": 7,
+            "coverage": valid_days / 7,
         })
     return pd.DataFrame(rows)
 
@@ -104,28 +105,21 @@ def _write_json(path: Path, value: object) -> None:
 
 def environment_chunks(frame: pd.DataFrame, output: Path) -> list[Path]:
     daily = summarize_environment(frame)
-    monthly = summarize_monthly(daily)
+    weekly = summarize_weekly(daily)
     paths = []
-    monthly_path = output / "env-monthly.json"
-    _write_json(monthly_path, _records(monthly))
-    paths.append(monthly_path)
+    shutil.rmtree(output / "env-daily", ignore_errors=True)
+    shutil.rmtree(output / "env-weekly", ignore_errors=True)
+    (output / "env-monthly.json").unlink(missing_ok=True)
     manifest = {}
-    eligible = daily[~((daily["plot_id"] == "TTZ-4") & (daily["metric"].isin(list(SOIL_METRICS.values()))))]
-    for (plot, year), group in eligible.groupby([eligible["plot_id"], eligible["date"].str[:4]]):
-        path = output / "env-daily" / plot / f"{year}.json"
-        _write_json(path, _records(group))
-        if path.stat().st_size > 200_000:
-            path.unlink()
-            for quarter in range(1, 5):
-                start = (quarter - 1) * 3 + 1
-                selected = group[group["date"].str[5:7].astype(int).between(start, start + 2)]
-                quarter_path = output / "env-daily" / plot / f"{year}-Q{quarter}.json"
-                _write_json(quarter_path, _records(selected))
-                paths.append(quarter_path)
-                manifest.setdefault(plot, {}).setdefault(year, []).append(quarter_path.relative_to(output).as_posix())
-        else:
-            paths.append(path)
-            manifest.setdefault(plot, {}).setdefault(year, []).append(path.relative_to(output).as_posix())
+    eligible = weekly[~((weekly["plot_id"] == "TTZ-4") & (weekly["metric"].isin(list(SOIL_METRICS.values()))))]
+    public_fields = ["plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"]
+    for (plot, year), group in eligible.groupby([eligible["plot_id"], eligible["iso_year"]]):
+        if not group["mean"].notna().any():
+            continue
+        path = output / "env-weekly" / plot / f"{year}.json"
+        _write_json(path, _records(group[public_fields]))
+        paths.append(path)
+        manifest.setdefault(plot, {}).setdefault(str(year), []).append(path.relative_to(output).as_posix())
     _write_json(output / "env-manifest.json", manifest)
     paths.append(output / "env-manifest.json")
     return paths

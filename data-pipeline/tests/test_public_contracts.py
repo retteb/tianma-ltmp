@@ -4,7 +4,7 @@ from jsonschema import validate
 ROOT=Path(__file__).parents[2]
 def schema(name):return json.loads((ROOT/"schemas"/name).read_text(encoding="utf-8"))
 def data(name):return json.loads((ROOT/"public/data"/name).read_text(encoding="utf-8"))
-def test_environment_contract():validate(data("env-monthly.json"),schema("environment.schema.json"))
+def test_environment_contract():validate(data("env-weekly/TTZ-1/2024.json"),schema("environment.schema.json"))
 def test_growth_contract():validate(data("growth-annual.json"),schema("growth.schema.json"))
 def test_species_contract():validate(data("species.json"),schema("species.schema.json"))
 def test_gradient_contract():validate(data("gradient.json"),schema("gradient.schema.json"))
@@ -36,3 +36,13 @@ def test_growth_release_contains_only_annual_summary_and_no_raw_directory():
     for item in data("growth-annual.json"):
         assert {"plot_id", "year", "species", "min", "q1", "median", "q3", "max", "tree_count"} <= set(item)
         assert {"tree_id", "tree_key", "dbh_cm", "date"}.isdisjoint(item)
+
+def test_environment_release_contains_only_weekly_means():
+    assert (ROOT / "public/data/env-weekly").exists()
+    assert not (ROOT / "public/data/env-daily").exists()
+    assert not (ROOT / "public/data/env-monthly.json").exists()
+    for path in (ROOT / "public/data/env-weekly").glob("TTZ-*/*.json"):
+        for item in data(path.relative_to(ROOT / "public/data")):
+            assert set(item) == {"plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"}
+            assert 1 <= item["iso_week"] <= 53
+            assert {"date", "min", "max", "coverage", "quality_flags"}.isdisjoint(item)

@@ -8,7 +8,7 @@ function fetchJSON<T>(path: string): Promise<T> {
   return cache.get(key) as Promise<T>;
 }
 function validEnvironment(record: EnvironmentRecord): boolean {
-  return typeof record.date === "string" && typeof record.metric === "string" && typeof record.coverage === "number" && (record.mean === null || typeof record.mean === "number");
+  return typeof record.week_start === "string" && Number.isInteger(record.iso_year) && Number.isInteger(record.iso_week) && typeof record.metric === "string" && (record.mean === null || typeof record.mean === "number");
 }
 export async function loadEnvironment(plotId: string, year: number): Promise<EnvironmentRecord[]> {
   manifestPromise ||= fetchJSON<Record<string, Record<string, string[]>>>("data/env-manifest.json");

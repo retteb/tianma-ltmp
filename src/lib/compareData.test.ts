@@ -7,19 +7,13 @@ import {
 import { toCsv } from "./exportUtils";
 import type { AnnualSpeciesGrowthSummary, EnvironmentRecord } from "../types";
 
-const env = (plot_id: string, date: string, mean: number | null): EnvironmentRecord => ({
+const env = (plot_id: string, week_start: string, iso_year: number, iso_week: number, mean: number | null): EnvironmentRecord => ({
   plot_id,
-  date,
+  week_start,
+  iso_year,
+  iso_week,
   metric: "air_temperature",
   mean,
-  min: mean,
-  max: mean,
-  valid_count: mean === null ? 0 : 24,
-  expected_count: 24,
-  coverage: mean === null ? 0 : 1,
-  standard_elevation_m: 1000,
-  recorded_elevations_m: [1000],
-  quality_flags: [],
 });
 
 const growth = (plot_id: string, species: string, _key: string, date: string, value: number): AnnualSpeciesGrowthSummary => ({
@@ -36,34 +30,35 @@ const growth = (plot_id: string, species: string, _key: string, date: string, va
 
 
 describe("comparison and export helpers", () => {
-  it("aligns multi-plot environment records on a shared date axis", () => {
+  it("aligns multi-plot environment records on a shared week-start axis", () => {
     const result = buildEnvPlotComparison(
       [
-        { key: "TTZ-1", name: "TTZ-1 (1587 m)", records: [env("TTZ-1", "2024-05-01", 12.1), env("TTZ-1", "2024-05-02", null)] },
-        { key: "TTZ-10", name: "TTZ-10 (630 m)", records: [env("TTZ-10", "2024-05-01", 18.4), env("TTZ-10", "2024-05-03", 19.0)] },
+        { key: "TTZ-1", name: "TTZ-1 (1587 m)", records: [env("TTZ-1", "2024-04-29", 2024, 18, 12.1), env("TTZ-1", "2024-05-06", 2024, 19, null)] },
+        { key: "TTZ-10", name: "TTZ-10 (630 m)", records: [env("TTZ-10", "2024-04-29", 2024, 18, 18.4), env("TTZ-10", "2024-05-13", 2024, 20, 19.0)] },
       ],
       "air_temperature",
       "",
     );
-    expect(result.axisLabels).toEqual(["2024-05-01", "2024-05-02", "2024-05-03"]);
+    expect(result.axisLabels).toEqual(["2024-04-29", "2024-05-06", "2024-05-13"]);
     expect(result.series[0].values).toEqual([12.1, null, null]);
-    expect(result.series[0].validDays).toBe(1);
+    expect(result.series[0].validWeeks).toBe(1);
     expect(result.series[1].values).toEqual([18.4, null, 19.0]);
-    expect(result.series[1].validDays).toBe(2);
+    expect(result.series[1].validWeeks).toBe(2);
   });
 
-  it("aligns multi-year environment records by MM-DD calendar axis", () => {
+  it("aligns multi-year environment records by ISO week instead of calendar date", () => {
     const result = buildEnvYearComparison(
       [
-        { year: 2023, records: [env("TTZ-1", "2023-06-01", 15.0)] },
-        { year: 2024, records: [env("TTZ-1", "2024-06-01", 16.2), env("TTZ-1", "2024-06-02", 16.5)] },
+        { year: 2023, records: [env("TTZ-1", "2023-05-29", 2023, 22, 15.0)] },
+        { year: 2024, records: [env("TTZ-1", "2024-05-27", 2024, 22, 16.2), env("TTZ-1", "2024-06-03", 2024, 23, 16.5)] },
       ],
       "air_temperature",
-      "06",
+      "",
     );
-    expect(result.axisLabels).toEqual(["06-01", "06-02"]);
+    expect(result.axisLabels).toEqual(["第22周", "第23周"]);
     expect(result.series[0].values).toEqual([15.0, null]);
     expect(result.series[1].values).toEqual([16.2, 16.5]);
+    expect(result.series[1].validWeeks).toBe(2);
   });
 
   it("summarizes multi-series species growth medians", () => {

@@ -38,19 +38,19 @@ export default function EnvironmentChart({
     if (mode === "single") {
       const data = records
         .filter((item) => item.metric === metric)
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .sort((a, b) => a.week_start.localeCompare(b.week_start));
       chart.setOption({
         ...BASE_OPTION,
-        color: ["#1b5e47", "#2b6cb0", "#c87d20"],
-        legend: { ...BASE_OPTION.legend, data: ["日均值", "日最小值", "日最大值"] },
+        color: ["#1b5e47"],
+        legend: { ...BASE_OPTION.legend, data: ["周均值"] },
         xAxis: categoryAxis({
-          data: data.map((item) => item.date),
+          data: data.map((item) => item.week_start),
           axisLabel: { hideOverlap: true },
         }),
-        yAxis: valueAxis({ name: `单位：${unit}`, scale: true }),
+        yAxis: valueAxis({ name: `周均值（${unit}）`, scale: true }),
         series: [
           {
-            name: "日均值",
+            name: "周均值",
             type: "line",
             showSymbol: false,
             connectNulls: false,
@@ -59,24 +59,6 @@ export default function EnvironmentChart({
             lineStyle: { width: 2.6 },
             areaStyle: { color: areaGradient("#1b5e47", 0.16, 0.01) },
             data: data.map((item) => item.mean),
-          },
-          {
-            name: "日最小值",
-            type: "line",
-            showSymbol: false,
-            connectNulls: false,
-            smooth: 0.12,
-            lineStyle: { width: 0.9, opacity: 0.38 },
-            data: data.map((item) => item.min),
-          },
-          {
-            name: "日最大值",
-            type: "line",
-            showSymbol: false,
-            connectNulls: false,
-            smooth: 0.12,
-            lineStyle: { width: 0.9, opacity: 0.38 },
-            data: data.map((item) => item.max),
           },
         ],
       });
@@ -89,7 +71,7 @@ export default function EnvironmentChart({
           data: comparison.axisLabels,
           axisLabel: { hideOverlap: true },
         }),
-        yAxis: valueAxis({ name: `日均值（${unit}）`, scale: true }),
+        yAxis: valueAxis({ name: `周均值（${unit}）`, scale: true }),
         series: comparison.series.map((s, idx) => {
           const color = CHART_COLORS[idx % CHART_COLORS.length];
           return {
@@ -121,10 +103,10 @@ export default function EnvironmentChart({
 
   const ariaLabel =
     mode === "compare-plots"
-      ? "多海拔样地环境指标日均值对比折线图，缺测区间不连线"
+      ? "多海拔样地环境指标周均值对比折线图，缺测区间不连线"
       : mode === "compare-years"
-        ? "2023至2025年环境指标跨年日均值对比折线图，缺测区间不连线"
-        : "环境指标日汇总折线图，缺测区间不连线";
+        ? "2023至2025年环境指标按ISO周对齐的跨年周均值对比折线图，缺测区间不连线"
+        : "环境指标ISO周均值折线图，缺测区间不连线";
 
   return <div className="chart-canvas" ref={ref} role="img" aria-label={ariaLabel} />;
 }

@@ -230,7 +230,7 @@ export default function DataExplorer({
   const visibleSingleEnv = useMemo(
     () =>
       singleEnvRecords.filter(
-        (item) => item.metric === metric && (!month || item.date.slice(5, 7) === month),
+        (item) => item.metric === metric && (!month || item.week_start.slice(5, 7) === month),
       ),
     [singleEnvRecords, metric, month],
   );
@@ -510,13 +510,13 @@ export default function DataExplorer({
                 />
                 {effectiveMode === "single" ? (
                   <p className="chart-caption">
-                    单位：{metricInfo.unit}；所选序列：{visibleSingleEnv.length}个日记录；有数值记录
-                    {visibleSingleEnv.filter((item) => item.mean !== null).length}天。折线中断表示缺测。
+                    单位：{metricInfo.unit}；所选序列：{visibleSingleEnv.length}个周记录；有数值记录
+                    {visibleSingleEnv.filter((item) => item.mean !== null).length}周。折线中断表示缺测。
                   </p>
                 ) : (
                   <p className="chart-caption">
-                    单位：{metricInfo.unit}；对比展示各序列日均值（
-                    {envComparison?.series.map((s) => `${s.name} 有效${s.validDays}天`).join("；")}
+                    单位：{metricInfo.unit}；对比展示各序列周均值（
+                    {envComparison?.series.map((s) => `${s.name} 有效${s.validWeeks}周`).join("；")}
                     ）。折线中断表示缺测。
                   </p>
                 )}
@@ -606,7 +606,7 @@ export default function DataExplorer({
             <h3>指标说明</h3>
             <p>
               {topic === "environment"
-                ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。单样地模式展示日汇总均值、最小值和最大值，对比模式展示各序列日均值。"
+                ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。各视图展示ISO周（周一至周日）均值；数据不足的周不显示数值，折线中断表示缺测。"
                 : "胸径单位为厘米。预计算箱线图与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
             </p>
           </aside>

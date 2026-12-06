@@ -107,7 +107,7 @@ def publish(source: Path, local_preview: bool) -> dict:
     write_json(output / "findings.json", findings)
     write_json(artifacts / "source-inventory.json", [record.as_dict() for record in build_inventory(source)])
     quality = {
-        "version": "1.0.0", "daily_coverage_rule": "至少18条有效小时记录且覆盖率不低于75%", "monthly_coverage_rule": "有效日覆盖当月不少于75%",
+        "version": "1.0.0", "daily_coverage_rule": "至少18条有效小时记录且覆盖率不低于75%", "weekly_coverage_rule": "各ISO周至少6个有效日",
         "elevation_differences": [{"plot_id": "TTZ-9", "standard_elevation_m": 676.74, "recorded_elevation_m": 692}, {"plot_id": "TTZ-10", "standard_elevation_m": 630.22, "recorded_elevation_m": 647}],
         "withheld": [{"plot_id": "TTZ-4", "metrics": ["soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture"], "reason": "记录序列较多，设备与合并规则待科研审核"}],
         "growth_records": len(growth), "tree_ids": growth.tree_key.nunique(), "identified_species": catalog.identified_count,

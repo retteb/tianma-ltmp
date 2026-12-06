@@ -1,7 +1,6 @@
 import math
 import pandas as pd
-import pytest
-from tianma_pipeline.environment import summarize_environment, summarize_monthly, environment_chunks
+from tianma_pipeline.environment import summarize_environment, summarize_weekly, environment_chunks
 
 def frame_for(hours, month=1):
     times = pd.date_range(f"2024-{month:02d}-01", periods=hours, freq="h")
@@ -10,6 +9,12 @@ def frame_for(hours, month=1):
         "value": range(hours), "recorded_elevation_m": 1587,
         "standard_elevation_m": 1586.55,
     })
+
+def daily_for_days(start, days):
+    return summarize_environment(pd.concat([
+        frame_for(24).assign(timestamp=lambda x: x.timestamp + pd.Timedelta(days=(pd.Timestamp(start) - pd.Timestamp("2024-01-01")).days + offset))
+        for offset in range(days)
+    ], ignore_index=True))
 
 def test_complete_day_has_mean_min_max():
     daily = summarize_environment(frame_for(24))
@@ -30,18 +35,39 @@ def test_nulls_do_not_become_zero():
     assert daily["valid_count"] == 18
     assert daily["min"] == 6
 
-def test_month_uses_75_percent_of_calendar_days():
-    daily = summarize_environment(frame_for(24, month=2))
-    feb = summarize_monthly(daily).iloc[0]
-    assert math.isnan(feb["mean"]) and feb["expected_count"] == 29
-    many = pd.concat([summarize_environment(frame_for(24, month=2).assign(timestamp=lambda x: x.timestamp + pd.Timedelta(days=d))) for d in range(22)])
-    result = summarize_monthly(many).iloc[0]
-    assert result["mean"] == 11.5 and result["valid_count"] == 22
+def test_week_uses_iso_calendar_and_requires_six_valid_days():
+    five = summarize_weekly(daily_for_days("2024-01-01", 5)).iloc[0]
+    six = summarize_weekly(daily_for_days("2024-01-01", 6)).iloc[0]
+    assert math.isnan(five["mean"]) and five["valid_days"] == 5
+    assert six["mean"] == 11.5 and six["valid_days"] == 6
+    assert six["iso_year"] == 2024 and six["iso_week"] == 1
+    assert six["week_start"] == "2024-01-01"
 
-def test_chunk_writer_separates_plot_year_and_withholds_unverified_ttz4_soil(tmp_path):
-    frame = frame_for(24)
+def test_cross_year_week_belongs_to_iso_week_year():
+    row = summarize_weekly(daily_for_days("2020-12-28", 7)).iloc[0]
+    assert row["iso_year"] == 2020 and row["iso_week"] == 53
+    assert row["week_start"] == "2020-12-28"
+
+def test_chunk_writer_publishes_only_weekly_means_and_withholds_unverified_ttz4_soil(tmp_path):
+    frame = pd.concat([frame_for(24).assign(timestamp=lambda x: x.timestamp + pd.Timedelta(days=offset)) for offset in range(7)])
     other = frame.assign(plot_id="TTZ-4", metric="soil_temperature")
+    legacy = tmp_path / "env-daily" / "TTZ-1"
+    legacy.mkdir(parents=True)
+    (legacy / "2024.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "env-monthly.json").write_text("[]", encoding="utf-8")
     paths = environment_chunks(pd.concat([frame, other]), tmp_path)
-    assert (tmp_path / "env-daily" / "TTZ-1" / "2024.json") in paths
-    assert not (tmp_path / "env-daily" / "TTZ-4" / "2024.json").exists()
+    weekly_path = tmp_path / "env-weekly" / "TTZ-1" / "2024.json"
+    assert weekly_path in paths
+    assert not (tmp_path / "env-weekly" / "TTZ-4" / "2024.json").exists()
+    assert not (tmp_path / "env-daily").exists()
+    assert not (tmp_path / "env-monthly.json").exists()
+    import json
+    records = json.loads(weekly_path.read_text(encoding="utf-8"))
+    assert set(records[0]) == {"plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"}
 
+def test_chunk_writer_omits_iso_year_without_valid_weekly_mean(tmp_path):
+    frame = frame_for(24).assign(timestamp=lambda x: x.timestamp + pd.Timedelta(days=-366))
+    environment_chunks(frame, tmp_path)
+    assert not (tmp_path / "env-weekly" / "TTZ-1" / "2022.json").exists()
+    import json
+    assert json.loads((tmp_path / "env-manifest.json").read_text(encoding="utf-8")) == {}

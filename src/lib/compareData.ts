@@ -4,7 +4,7 @@ export interface EnvCompareSeries {
   name: string;
   key: string;
   values: (number | null)[];
-  validDays: number;
+  validWeeks: number;
 }
 
 export interface EnvCompareResult {
@@ -34,22 +34,22 @@ export function buildEnvPlotComparison(
     const byDate = new Map<string, number | null>();
     for (const record of group.records) {
       if (record.metric !== metric) continue;
-      if (month && record.date.slice(5, 7) !== month) continue;
-      dateSet.add(record.date);
-      byDate.set(record.date, record.mean);
+      if (month && record.week_start.slice(5, 7) !== month) continue;
+      dateSet.add(record.week_start);
+      byDate.set(record.week_start, record.mean);
     }
     return { key: group.key, name: group.name, byDate };
   });
 
   const axisLabels = [...dateSet].sort((a, b) => a.localeCompare(b));
   const series = maps.map(({ key, name, byDate }) => {
-    let validDays = 0;
+    let validWeeks = 0;
     const values = axisLabels.map((date) => {
       const value = byDate.has(date) ? (byDate.get(date) ?? null) : null;
-      if (value !== null) validDays += 1;
+      if (value !== null) validWeeks += 1;
       return value;
     });
-    return { key, name, values, validDays };
+    return { key, name, values, validWeeks };
   });
 
   return { axisLabels, series };
@@ -60,31 +60,30 @@ export function buildEnvYearComparison(
   metric: string,
   month: string,
 ): EnvCompareResult {
-  const mdSet = new Set<string>();
+  const weekSet = new Set<number>();
   const maps = groups.map((group) => {
-    const byMd = new Map<string, number | null>();
+    const byWeek = new Map<number, number | null>();
     for (const record of group.records) {
       if (record.metric !== metric) continue;
-      if (month && record.date.slice(5, 7) !== month) continue;
-      const md = record.date.slice(5, 10);
-      mdSet.add(md);
-      byMd.set(md, record.mean);
+      if (month && record.week_start.slice(5, 7) !== month) continue;
+      weekSet.add(record.iso_week);
+      byWeek.set(record.iso_week, record.mean);
     }
-    return { key: String(group.year), name: `${group.year}年`, byMd };
+    return { key: String(group.year), name: `${group.year}年`, byWeek };
   });
 
-  const axisLabels = [...mdSet].sort((a, b) => a.localeCompare(b));
-  const series = maps.map(({ key, name, byMd }) => {
-    let validDays = 0;
-    const values = axisLabels.map((md) => {
-      const value = byMd.has(md) ? (byMd.get(md) ?? null) : null;
-      if (value !== null) validDays += 1;
+  const weeks = [...weekSet].sort((a, b) => a - b);
+  const series = maps.map(({ key, name, byWeek }) => {
+    let validWeeks = 0;
+    const values = weeks.map((week) => {
+      const value = byWeek.has(week) ? (byWeek.get(week) ?? null) : null;
+      if (value !== null) validWeeks += 1;
       return value;
     });
-    return { key, name, values, validDays };
+    return { key, name, values, validWeeks };
   });
 
-  return { axisLabels, series };
+  return { axisLabels: weeks.map((week) => `第${week}周`), series };
 }
 
 export function buildGrowthComparison(

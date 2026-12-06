@@ -3,78 +3,18 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": [
-      "plot_id",
-      "metric",
-      "mean",
-      "min",
-      "max",
-      "valid_count",
-      "expected_count",
-      "coverage",
-      "standard_elevation_m",
-      "recorded_elevations_m",
-      "quality_flags"
-    ],
+    "additionalProperties": false,
+    "required": ["plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"],
     "properties": {
-      "plot_id": {
-        "type": "string"
-      },
-      "date": {
-        "type": "string"
-      },
-      "month": {
-        "type": "string"
-      },
+      "plot_id": { "type": "string", "pattern": "^TTZ-[0-9]+$" },
+      "iso_year": { "type": "integer", "minimum": 2000 },
+      "iso_week": { "type": "integer", "minimum": 1, "maximum": 53 },
+      "week_start": { "type": "string", "format": "date" },
       "metric": {
-        "type": "string"
+        "type": "string",
+        "enum": ["air_temperature", "relative_humidity", "soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture"]
       },
-      "mean": {
-        "type": [
-          "number",
-          "null"
-        ]
-      },
-      "min": {
-        "type": [
-          "number",
-          "null"
-        ]
-      },
-      "max": {
-        "type": [
-          "number",
-          "null"
-        ]
-      },
-      "valid_count": {
-        "type": "integer",
-        "minimum": 0
-      },
-      "expected_count": {
-        "type": "integer",
-        "minimum": 1
-      },
-      "coverage": {
-        "type": "number",
-        "minimum": 0,
-        "maximum": 1
-      },
-      "standard_elevation_m": {
-        "type": "number"
-      },
-      "recorded_elevations_m": {
-        "type": "array",
-        "items": {
-          "type": "number"
-        }
-      },
-      "quality_flags": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
+      "mean": { "type": ["number", "null"] }
     }
   }
 }
