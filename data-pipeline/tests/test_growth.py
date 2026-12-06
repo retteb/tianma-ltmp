@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 from tianma_pipeline.models import load_plots, aliases_by_source
-from tianma_pipeline.growth import normalize_growth, growth_chunks
+from tianma_pipeline.growth import normalize_growth
 
 PLOTS = aliases_by_source(load_plots(Path(__file__).parents[2] / "config" / "plot_aliases.csv"))
 def sample():
@@ -23,12 +23,3 @@ def test_growth_rejects_unknown_plot_and_nonpositive_dbh():
         normalize_growth(sample().assign(样地="T99"), PLOTS)
     with pytest.raises(ValueError, match="positive"):
         normalize_growth(sample().assign(DBH=0), PLOTS)
-
-def test_growth_chunks_by_plot_and_year(tmp_path):
-    paths = growth_chunks(normalize_growth(sample(), PLOTS), tmp_path)
-    assert paths == [tmp_path / "growth" / "TTZ-1" / "2023.json"]
-
-def test_tree_key_is_randomized_between_publications():
-    first = normalize_growth(sample(), PLOTS).iloc[0]["tree_key"]
-    second = normalize_growth(sample(), PLOTS).iloc[0]["tree_key"]
-    assert first != second

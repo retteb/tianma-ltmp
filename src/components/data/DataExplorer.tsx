@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ECharts } from "echarts/core";
-import type { EnvironmentRecord, GrowthRecord, Plot } from "../../types";
+import type { AnnualSpeciesGrowthSummary, EnvironmentRecord, Plot } from "../../types";
 import { loadEnvironment, loadGrowth } from "../../lib/dataClient";
 import {
   buildEnvPlotComparison,
@@ -70,7 +70,7 @@ export default function DataExplorer({
   const [comparePlots, setComparePlots] = useState<string[]>([]);
 
   const [envByKey, setEnvByKey] = useState<Record<string, EnvironmentRecord[]>>({});
-  const [growthByKey, setGrowthByKey] = useState<Record<string, GrowthRecord[]>>({});
+  const [growthByKey, setGrowthByKey] = useState<Record<string, AnnualSpeciesGrowthSummary[]>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -543,10 +543,9 @@ export default function DataExplorer({
               />
               {effectiveMode === "single" ? (
                 <p className="chart-caption">
-                  本年度{singleGrowthRecords.length}条观测，涉及
-                  {new Set(singleGrowthRecords.map((item) => item.tree_key)).size}株、
+                  本年度涵盖{singleGrowthRecords.reduce((sum,item)=>sum+item.tree_count,0)}株有效个体、
                   {new Set(singleGrowthRecords.map((item) => item.species)).size}
-                  个物种名称。箱线图展示各物种年胸径生长量中位数、四分位及匿名个体抖动散点；悬停可查看观测个体数。零增长和负增长均纳入。
+                  个物种名称。箱线图展示各物种年胸径生长量的预计算最小值、四分位数、中位数和最大值；悬停可查看观测个体数。零增长和负增长均纳入。
                 </p>
               ) : (
                 <p className="chart-caption">
@@ -608,7 +607,7 @@ export default function DataExplorer({
             <p>
               {topic === "environment"
                 ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。单样地模式展示日汇总均值、最小值和最大值，对比模式展示各序列日均值。"
-                : "胸径单位为厘米。匿名散点与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
+                : "胸径单位为厘米。预计算箱线图与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
             </p>
           </aside>
         )}

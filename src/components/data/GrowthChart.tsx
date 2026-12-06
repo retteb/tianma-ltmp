@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 import type { ECharts } from "echarts/core";
-import type { GrowthRecord } from "../../types";
+import type { AnnualSpeciesGrowthSummary } from "../../types";
 import type { GrowthCompareResult } from "../../lib/compareData";
 import { BASE_OPTION, CHART_COLORS, categoryAxis, echarts, valueAxis } from "../../lib/chartTheme";
 import { summarizeSpeciesAnnualGrowthDistribution } from "../../lib/annualGrowth";
 
 interface GrowthChartProps {
-  records?: GrowthRecord[];
+  records?: AnnualSpeciesGrowthSummary[];
   comparison?: GrowthCompareResult;
   mode?: "single" | "compare-plots" | "compare-years";
   onChartReady?: (chart: ECharts | null) => void;
@@ -54,18 +54,15 @@ export default function GrowthChart({
             name: "物种分布",
             type: "boxplot",
             boxWidth: [14, 38],
-            data: groups.map((item) => item.box),
+            data: groups.filter((item) => item.tree_count > 1).map((item) => ({ name: item.species, value: item.box })),
+            markLine: {
+              silent: true, symbol: ["none", "none"],
+              label: { show: true, formatter: "0", position: "insideEndTop", color: "#9b5f45" },
+              lineStyle: { color: "#9b5f45", width: 1.1, type: "solid" },
+              data: [{ yAxis: 0 }],
+            },
             itemStyle: { color: "rgba(27, 94, 71, 0.14)", borderColor: "#1b5e47", borderWidth: 1.8 },
-          },
-          {
-            name: "匿名个体",
-            type: "scatter",
-            data: groups.flatMap((group, index) =>
-              group.points.map((point) => [index + point.jitter, point.value]),
-            ),
-            symbolSize: 7,
-            itemStyle: { color: "#c87d20", borderColor: "#ffffff", borderWidth: 1, opacity: 0.85 },
-          },
+          }
         ],
       });
     } else if (comparison) {
@@ -137,7 +134,7 @@ export default function GrowthChart({
       ? "多海拔样地各物种年胸径生长量中位数对比柱状图"
       : mode === "compare-years"
         ? "2023至2025年各物种年胸径生长量中位数跨年对比柱状图"
-        : "各物种年胸径生长量箱线图与匿名个体抖动散点";
+        : "各物种年胸径生长量预计算箱线图";
 
   return <div className="chart-canvas" ref={ref} role="img" aria-label={ariaLabel} />;
 }

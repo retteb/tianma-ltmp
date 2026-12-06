@@ -30,12 +30,3 @@ def normalize_growth(frame: pd.DataFrame, plots: dict) -> pd.DataFrame:
         "standard_elevation_m": frame["样地"].map(lambda value: plots[value].standard_elevation_m),
         "recorded_elevation_m": pd.to_numeric(frame["海拔"], errors="raise"),
     })
-
-def growth_chunks(frame: pd.DataFrame, output: Path) -> list[Path]:
-    paths = []
-    for (plot, year), group in frame.groupby([frame["plot_id"], frame["date"].str[:4]]):
-        path = output / "growth" / plot / f"{year}.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(group.to_dict(orient="records"), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        paths.append(path)
-    return paths

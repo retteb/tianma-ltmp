@@ -1,5 +1,4 @@
-import type { EnvironmentRecord, GrowthRecord } from "../types";
-import { summarizeSpeciesAnnualGrowth } from "./annualGrowth";
+import type { AnnualSpeciesGrowthSummary, EnvironmentRecord } from "../types";
 
 export interface EnvCompareSeries {
   name: string;
@@ -89,11 +88,11 @@ export function buildEnvYearComparison(
 }
 
 export function buildGrowthComparison(
-  groups: { key: string; name: string; records: GrowthRecord[] }[],
+  groups: { key: string; name: string; records: AnnualSpeciesGrowthSummary[] }[],
 ): GrowthCompareResult {
   const speciesSet = new Set<string>();
   const summaries = groups.map((group) => {
-    const list = summarizeSpeciesAnnualGrowth(group.records);
+    const list = group.records.map(item => ({ species: item.species, median_cm_year: item.median, tree_count: item.tree_count }));
     const bySpecies = new Map(list.map((item) => [item.species, item]));
     for (const item of list) speciesSet.add(item.species);
     return { key: group.key, name: group.name, bySpecies };

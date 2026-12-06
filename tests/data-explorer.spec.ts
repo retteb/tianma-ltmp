@@ -52,11 +52,14 @@ test("community shows 2019 woody species composition with basal area", async ({ 
   await expect(table).toContainText("1.361");
   await expect(page.locator("main")).not.toContainText("指标说明");
 });
-test("growth shows boxplots with jitter and no individual query", async ({ page }) => {
+test("growth shows precomputed boxplots without raw observations or individual query", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=growth");
-  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /箱线图/);
-  await expect(page.locator("main")).toContainText("年胸径生长量中位数");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /预计算箱线图/);
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /^(?!.*抖动散点).*$/);
+  await expect(page.locator("main")).toContainText("预计算");
   await expect(page.locator("main")).toContainText("观测个体数");
+  await expect(page.locator("main")).not.toContainText("匿名散点");
+  await expect(page.locator("main")).not.toContainText("抖动散点");
   await expect(page.locator("main")).not.toContainText("个体查询");
   await expect(page.locator("main")).not.toContainText("按树木编号");
 });

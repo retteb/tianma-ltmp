@@ -17,3 +17,5 @@ export interface GradientData {
   growth: GrowthGradient[];
   sources: { vegetation: string; woody: string; animals: string; environment: string; growth: string };
 }
+
+export interface AnnualSpeciesGrowthSummary { plot_id: string; year: number; species: string; min: number; q1: number; median: number; q3: number; max: number; tree_count: number; }

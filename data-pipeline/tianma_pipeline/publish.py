@@ -9,7 +9,8 @@ from jsonschema import validate
 from .models import load_plots, aliases_by_source
 from .inventory import build_inventory
 from .environment import read_air_csv, read_soil_csv, environment_chunks
-from .growth import normalize_growth, growth_chunks
+from .growth import normalize_growth
+from .annual_growth import annual_species_growth
 from .species import read_species_documents
 from .report import extract_report_findings
 from .media import publish_media
@@ -60,7 +61,7 @@ def publish(source: Path, local_preview: bool) -> dict:
     environment = pd.concat([air, soil], ignore_index=True)
     env_paths = environment_chunks(environment, output)
     growth = normalize_growth(pd.read_csv(source / "树木生长环监测数据/biweek-tree-dbh-2023-2025.csv"), lookup)
-    growth_paths = growth_chunks(growth, output)
+    write_json(output / "growth-annual.json", annual_species_growth(growth))
     catalog = read_species_documents(source / "红外相机物种名录(202406-202606)")
     media = publish_media(PROJECT / "config/media-rights.csv", source / "红外相机物种照片(202406-202606)", PROJECT / "public/media", public_release=not local_preview)
     plot_data = []
@@ -110,7 +111,7 @@ def publish(source: Path, local_preview: bool) -> dict:
         "elevation_differences": [{"plot_id": "TTZ-9", "standard_elevation_m": 676.74, "recorded_elevation_m": 692}, {"plot_id": "TTZ-10", "standard_elevation_m": 630.22, "recorded_elevation_m": 647}],
         "withheld": [{"plot_id": "TTZ-4", "metrics": ["soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture"], "reason": "记录序列较多，设备与合并规则待科研审核"}],
         "growth_records": len(growth), "tree_ids": growth.tree_key.nunique(), "identified_species": catalog.identified_count,
-        "media_in_this_build": len(media), "environment_files": len(env_paths), "growth_files": len(growth_paths),
+        "media_in_this_build": len(media), "environment_files": len(env_paths),
     }
     write_json(artifacts / "data-quality.json", quality)
     return quality

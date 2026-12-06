@@ -26,21 +26,11 @@ const gallery = [
         <div class="eyebrow">TIANMA · ELEVATION · ECOLOGY</div>
         <h1>天马国家级自然保护区海拔梯度长期观测平台</h1>
         <p class="lead">10个长期固定样地｜海拔630—1587米｜生物多样性、树木生长与环境监测</p>
+
       </div>
-      <figure class="hero-art">
-        <span class="vertical">630 — 1587 M · 十个长期固定样地</span>
-        <svg viewBox="0 0 500 300" role="img" aria-label="十个样地的海拔梯度艺术示意">
-          <defs><linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b9b82" /><stop offset="1" stop-color="#294e3e" /></linearGradient></defs>
-          <path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75V300H0Z" fill="url(#mountain)" />
-          <path d="M0 270 80 220 140 235 225 110 280 145 350 35 420 120 500 75" fill="none" stroke="#c9d8c9" stroke-width="1" />
-          {[55, 92, 130, 170, 212, 255, 297, 342, 389, 445].map((x, i) => (
-            <g>
-              <circle cx={x} cy={260 - i * 19} r="5" fill="#f0d49b" />
-              <text x={x + 10} y={264 - i * 19} fill="#edf2eb" font-size="10">{Math.round(plotData[9 - i].standard_elevation_m)} m</text>
-            </g>
-          ))}
-        </svg>
-        <figcaption>十个固定样地海拔梯度示意</figcaption>
+      <figure class="hero-art hero-photo">
+        <img src={assetUrl("/media/method-air-monitor.webp", base)} alt="固定样地空气温湿度监测设备" fetchpriority="high" />
+        <figcaption>固定样地现场 · 空气温湿度监测设备</figcaption>
       </figure>
     </div>
   </section>
@@ -87,7 +77,8 @@ const gallery = [
             <span class="number">{method.number}</span>
             <h3>{method.title}</h3>
             <div class="en">{method.subtitle}</div>
-            <p>{method.description}</p>
+            <p class="method-description">{method.description}</p>
+            <details class="method-mobile-details"><summary>查看说明</summary><p>{method.description}</p></details>
             <p class="method-meta">{method.frequency}<br />{method.unit}</p>
           </article>
         ))}

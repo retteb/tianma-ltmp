@@ -44,12 +44,16 @@ test("homepage results section hosts the gradient explorer", async ({ page }) =>
   await expect(page.locator("#results .section-heading h2")).toHaveText("监测结果");
   await page.locator(".gradient-explorer").scrollIntoViewIfNeeded();
   await expect(page.locator(".gradient-explorer")).toHaveAttribute("data-hydrated", "true");
-  for (const tab of ["植被与木本植物", "兽类与地面活动鸟类", "生长速率与物候", "气温与湿度"]) {
+  for (const tab of ["木本植物", "兽类与地面活动鸟类", "生长速率与物候", "气温与湿度"]) {
     await page.getByRole("tab", { name: tab, exact: true }).click();
     await expect(page.getByRole("tab", { name: tab, exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".gradient-panel .chart-canvas").first()).toBeVisible();
   }
-  await page.getByRole("tab", { name: "植被与木本植物", exact: true }).click();
+  await page.getByRole("tab", { name: "木本植物", exact: true }).click();
+  await expect(page.locator(".vegetation-card")).toHaveCount(0);
+  await expect(page.locator(".gradient-panel")).not.toContainText("优势种");
+  await expect(page.locator(".gradient-panel")).not.toContainText("植被类型");
+  await expect(page.locator(".gradient-explorer")).not.toContainText("胸径径向生长起止日期");
   await page.getByText("查看木本植物数据表", { exact: true }).click();
   await expect(page.locator(".gradient-data table").first()).toContainText("630");
   await expect(page.locator(".gradient-data table").first()).toContainText("23");

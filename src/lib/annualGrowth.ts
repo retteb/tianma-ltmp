@@ -1,4 +1,4 @@
-import type { GrowthRecord } from "../types";
+import type { AnnualSpeciesGrowthSummary, GrowthRecord } from "../types";
 
 export interface SpeciesAnnualGrowth {
   species: string;
@@ -7,7 +7,6 @@ export interface SpeciesAnnualGrowth {
 }
 export interface SpeciesGrowthDistribution extends SpeciesAnnualGrowth {
   box: [number, number, number, number, number];
-  points: { value: number; jitter: number }[];
 }
 
 function median(values: number[]): number {
@@ -44,23 +43,13 @@ export function summarizeSpeciesAnnualGrowth(records: GrowthRecord[]): SpeciesAn
     tree_count: values.length,
   })).sort((a, b) => a.species.localeCompare(b.species, "zh-CN"));
 }
-export function summarizeSpeciesAnnualGrowthDistribution(records: GrowthRecord[]): SpeciesGrowthDistribution[] {
-  return [...ratesBySpecies(records).entries()].map(([species, values]) => {
-    const sorted = [...values].sort((a, b) => a - b);
-    const middle = Math.floor(sorted.length / 2);
-    const lower = sorted.slice(0, middle);
-    const upper = sorted.slice(sorted.length % 2 ? middle + 1 : middle);
-    const points = sorted.map((value, index) => {
-      const text = `${species}:${index}:${value.toFixed(8)}`;
-      const hash = [...text].reduce((sum, char) => ((sum * 33) ^ char.charCodeAt(0)) >>> 0, 5381);
-      return { value: rounded(value, 4), jitter: rounded(((hash % 1000) / 999 - 0.5) * 0.55, 4) };
-    });
-    return {
-      species,
-      median_cm_year: rounded(median(sorted)),
-      tree_count: sorted.length,
-      box: [rounded(sorted[0]), rounded(median(lower)), rounded(median(sorted)), rounded(median(upper)), rounded(sorted.at(-1)!)] as [number, number, number, number, number],
-      points,
-    };
-  }).sort((a, b) => a.species.localeCompare(b.species, "zh-CN"));
+export function summarizeSpeciesAnnualGrowthDistribution(records: AnnualSpeciesGrowthSummary[]): SpeciesGrowthDistribution[] {
+  return [...records]
+    .map(item => ({
+      species: item.species,
+      median_cm_year: item.median,
+      tree_count: item.tree_count,
+      box: [item.min, item.q1, item.median, item.q3, item.max] as [number, number, number, number, number],
+    }))
+    .sort((a, b) => a.species.localeCompare(b.species, "zh-CN"));
 }

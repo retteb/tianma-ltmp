@@ -43,7 +43,7 @@ test("sticky header remains fixed at viewport top when scrolling", async ({ page
   expect(Math.round(top)).toBe(0);
 });
 
-test("plot detail archives are linked from the homepage plot and results sections", async ({ page }) => {
+test("plot detail archives are linked from the homepage plot section", async ({ page }) => {
   await page.goto("./?plot=TTZ-4#plots");
   await expect(page.locator("#plot-detail h3")).toContainText("TTZ-4");
   const archiveLink = page.locator("#plot-detail a", { hasText: "样地档案" });
@@ -51,10 +51,6 @@ test("plot detail archives are linked from the homepage plot and results section
   await archiveLink.click();
   await expect(page).toHaveURL(/\/plots\/ttz-4\/$/);
   await expect(page.locator("main h1")).toContainText("1293米");
-
-  await page.goto("./#results");
-  await page.locator(".vegetation-card", { hasText: "TTZ-10" }).click();
-  await expect(page).toHaveURL(/\/plots\/ttz-10\/$/);
 });
 
 test("retired v1 routes redirect to the matching homepage section", async ({ page }) => {

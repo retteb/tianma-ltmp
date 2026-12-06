@@ -1,0 +1,281 @@
+/* Final visual refinement layer: density, photography, and responsive composition */
+:root {
+  --forest2: #2e6b57;
+  --chart-blue: #5d7f8a;
+  --chart-amber: #b07825;
+  --chart-rust: #9b5f45;
+  --radius-card: 8px;
+}
+
+.hero-inner {
+  padding-top: 72px;
+  padding-bottom: 64px;
+  gap: 48px;
+}
+
+.hero-photo {
+  padding: 0;
+  min-height: 390px;
+  overflow: hidden;
+  border-color: #527265;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 63, 50, 0.04) 45%, rgba(21, 63, 50, 0.82) 100%);
+  pointer-events: none;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(0.88) contrast(1.03);
+}
+
+.hero-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 18px;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.hero .hero-actions .secondary {
+  color: #ffffff;
+  border-color: #a7b9ad;
+}
+
+.hero .hero-actions .secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.home-section-alt {
+  background: #eef1e9;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.method-card {
+  min-height: 210px;
+  padding: 26px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.method-card h3 {
+  margin-top: 20px;
+}
+
+.method-gallery {
+  margin-top: 36px;
+}
+
+.method-photo {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.method-photo-grid {
+  gap: 14px;
+}
+
+.data-view {
+  padding: 26px;
+}
+
+.chart-canvas {
+  height: 420px;
+  border-radius: var(--radius-card);
+}
+
+.chart-caption {
+  line-height: 1.65;
+}
+
+.species-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.species-card {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.species-card:hover {
+  border-color: #9fb4a5;
+  box-shadow: 0 8px 22px rgba(21, 63, 50, 0.07);
+}
+
+.species-card > img {
+  transition: transform 0.18s ease;
+}
+
+.species-card:hover > img {
+  transform: scale(1.015);
+}
+
+.species-card-body {
+  padding: 18px;
+}
+
+.species-card h3 {
+  font-size: 23px;
+}
+
+.plot-species-section {
+  margin-top: 28px;
+}
+
+.entity-pager {
+  margin-top: 32px;
+}
+
+@media (max-width: 960px) {
+  .hero-inner {
+    padding-top: 55px;
+    padding-bottom: 50px;
+  }
+
+  .hero-photo {
+    min-height: 310px;
+  }
+
+  .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .species-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-inner {
+    padding-top: 36px;
+    padding-bottom: 34px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-photo {
+    min-height: 230px;
+  }
+
+  .hero-photo figcaption {
+    left: 16px;
+    bottom: 13px;
+    font-size: 11px;
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+  }
+
+  .section {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .page-intro {
+    padding-top: 36px;
+    padding-bottom: 30px;
+  }
+
+  .method-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .method-card {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .method-card h3 {
+    font-size: 18px;
+    margin: 14px 0 6px;
+  }
+
+  .method-card .en {
+    font-size: 9px;
+  }
+
+  .method-card p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .method-photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .method-photo figcaption {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .method-gallery {
+    margin-top: 30px;
+  }
+
+  .species-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .species-card-body {
+    padding: 14px;
+  }
+
+  .species-card h3 {
+    font-size: 20px;
+  }
+
+  .species-tags {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .elevations {
+    min-height: 0;
+  }
+
+  .data-view {
+    padding: 18px 12px;
+  }
+
+  .chart-canvas {
+    height: 330px;
+  }
+
+  .filter-bar {
+    padding: 12px;
+  }
+}
+
+.method-mobile-details{display:none}
+@media(max-width:600px){.method-card .method-description{display:none}.method-mobile-details{display:block;margin-top:12px;color:var(--forest);font-size:12px}.method-mobile-details summary{cursor:pointer;font-weight:600}.method-mobile-details p{color:var(--muted);line-height:1.7}.public-map-shell{height:320px}.gradient-chart{height:320px}}

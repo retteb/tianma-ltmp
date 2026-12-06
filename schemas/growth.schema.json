@@ -3,41 +3,18 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": [
-      "plot_id",
-      "date",
-      "species",
-      "tree_key",
-      "dbh_cm",
-      "standard_elevation_m",
-      "recorded_elevation_m"
-    ],
+    "additionalProperties": false,
+    "required": ["plot_id", "year", "species", "min", "q1", "median", "q3", "max", "tree_count"],
     "properties": {
-      "plot_id": {
-        "type": "string"
-      },
-      "date": {
-        "type": "string",
-        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-      },
-      "species": {
-        "type": "string"
-      },
-      "tree_key": {
-        "type": "string",
-        "pattern": "^[a-f0-9]{16}$"
-      },
-      "dbh_cm": {
-        "type": "number",
-        "exclusiveMinimum": 0
-      },
-      "standard_elevation_m": {
-        "type": "number"
-      },
-      "recorded_elevation_m": {
-        "type": "number"
-      }
-    },
-    "additionalProperties": false
+      "plot_id": {"type": "string", "pattern": "^TTZ-(10|[1-9])$"},
+      "year": {"type": "integer", "minimum": 2023},
+      "species": {"type": "string", "minLength": 1},
+      "min": {"type": "number"},
+      "q1": {"type": "number"},
+      "median": {"type": "number"},
+      "q3": {"type": "number"},
+      "max": {"type": "number"},
+      "tree_count": {"type": "integer", "minimum": 1}
+    }
   }
 }

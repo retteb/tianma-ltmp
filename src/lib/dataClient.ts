@@ -1,5 +1,5 @@
 import { clientUrl } from "../config/site";
-import type { EnvironmentRecord, GrowthRecord } from "../types";
+import type { AnnualSpeciesGrowthSummary, EnvironmentRecord } from "../types";
 let manifestPromise: Promise<Record<string, Record<string, string[]>>> | undefined;
 const cache = new Map<string, Promise<unknown>>();
 function fetchJSON<T>(path: string): Promise<T> {
@@ -20,6 +20,6 @@ export async function loadEnvironment(plotId: string, year: number): Promise<Env
   if (!records.every(validEnvironment)) throw new Error("环境数据结构校验失败");
   return records;
 }
-export function loadGrowth(plotId: string, year: number): Promise<GrowthRecord[]> {
-  return fetchJSON<GrowthRecord[]>(`data/growth/${plotId}/${year}.json`);
+export function loadGrowth(plotId: string, year: number): Promise<AnnualSpeciesGrowthSummary[]> {
+  return fetchJSON<AnnualSpeciesGrowthSummary[]>(`data/growth-annual.json`).then(records => records.filter(item => item.plot_id === plotId && item.year === year));
 }

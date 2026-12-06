@@ -5,7 +5,7 @@ import {
   buildGrowthComparison,
 } from "./compareData";
 import { toCsv } from "./exportUtils";
-import type { EnvironmentRecord, GrowthRecord } from "../types";
+import type { AnnualSpeciesGrowthSummary, EnvironmentRecord } from "../types";
 
 const env = (plot_id: string, date: string, mean: number | null): EnvironmentRecord => ({
   plot_id,
@@ -22,15 +22,18 @@ const env = (plot_id: string, date: string, mean: number | null): EnvironmentRec
   quality_flags: [],
 });
 
-const growth = (plot_id: string, species: string, tree_key: string, date: string, dbh_cm: number): GrowthRecord => ({
+const growth = (plot_id: string, species: string, _key: string, date: string, value: number): AnnualSpeciesGrowthSummary => ({
   plot_id,
+  year: Number(date.slice(0, 4)),
   species,
-  tree_key,
-  date,
-  dbh_cm,
-  standard_elevation_m: 1000,
-  recorded_elevation_m: 1000,
+  min: value,
+  q1: value,
+  median: value,
+  q3: value,
+  max: value,
+  tree_count: 1,
 });
+
 
 describe("comparison and export helpers", () => {
   it("aligns multi-plot environment records on a shared date axis", () => {
