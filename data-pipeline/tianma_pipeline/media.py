@@ -27,7 +27,13 @@ def assert_no_location_metadata(path: Path) -> None:
 
 def sanitize_image(source: Path, destination: Path, max_width: int = 1600) -> MediaRecord:
     with Image.open(source) as original:
-        image = ImageOps.exif_transpose(original).convert("RGB")
+        image = ImageOps.exif_transpose(original)
+        if image.mode in ("RGBA", "LA") or "transparency" in image.info:
+            rgba = image.convert("RGBA")
+            background = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+            image = Image.alpha_composite(background, rgba).convert("RGB")
+        else:
+            image = image.convert("RGB")
         if image.width > max_width:
             height = round(image.height * max_width / image.width)
             image = image.resize((max_width, height), Image.Resampling.LANCZOS)

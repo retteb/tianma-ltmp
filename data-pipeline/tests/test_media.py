@@ -24,6 +24,20 @@ def test_sanitize_removes_gps_without_changing_original(tmp_path):
         assert image.format == "WEBP"
         assert not image.getexif()
 
+
+def test_sanitize_composites_transparent_pixels_on_white(tmp_path):
+    source = tmp_path / "transparent.png"
+    target = tmp_path / "public.webp"
+    image = Image.new("RGBA", (2, 1))
+    image.putdata([(0, 0, 0, 0), (20, 30, 40, 255)])
+    image.save(source)
+    sanitize_image(source, target)
+    with Image.open(target) as published:
+        background = published.getpixel((0, 0))
+        foreground = published.getpixel((1, 0))
+        assert all(channel >= 240 for channel in background)
+        assert all(channel <= 60 for channel in foreground)
+
 def test_residual_gps_blocks_publication(tmp_path):
     source = tmp_path / "unsafe.jpg"
     gps_jpeg(source)
