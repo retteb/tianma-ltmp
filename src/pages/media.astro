@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { assetUrl } from "../config/site";
+
+const base = import.meta.env.BASE_URL;
+const photos = [
+  { file: "field-plot-1084.webp", title: "1084米样地外貌", width: 1043, height: 783 },
+  { file: "field-plot-1587.webp", title: "1587米样地外貌", width: 1069, height: 802 },
+  { file: "field-winter-climb.webp", title: "海拔样地复查 · 登山", width: 1600, height: 2133 },
+  { file: "field-sampling-1.webp", title: "野外取样（一）", width: 1706, height: 1280 },
+  { file: "field-sampling-2.webp", title: "野外取样（二）", width: 1706, height: 1280 },
+  { file: "field-rain-climb.webp", title: "雨中上山", width: 1600, height: 1200 },
+];
+---
+<BaseLayout title="影音记录" description="天马海拔梯度长期观测平台的样地景观、野外调查与季节影像。">
+  <header class="page-intro">
+    <div class="container">
+      <div class="kicker">FIELD NOTES · PHOTOS & VIDEO</div>
+      <h1>影音记录</h1>
+      <p>记录固定样地、野外调查与山林季节变化。</p>
+    </div>
+  </header>
+
+  <section class="section media-section" aria-labelledby="field-video-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">WINTER FIELDWORK</div><h2 id="field-video-title">寒冬来临</h2></div>
+        <p>冬季山林影像，时长约11秒。</p>
+      </div>
+      <figure class="media-video-frame">
+        <video class="media-video" controls preload="metadata" playsinline poster={assetUrl("/media/winter-field-poster.webp", base)}>
+          <source src={assetUrl("/media/winter-field.mp4", base)} type="video/mp4" />
+          您的浏览器不支持视频播放，请使用支持HTML5视频的浏览器。
+        </video>
+        <figcaption>冬季野外记录 · 冰雪覆盖的山林</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section media-section media-section-alt" aria-labelledby="field-photos-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="kicker">FIELD PHOTOGRAPHS</div><h2 id="field-photos-title">样地与野外工作</h2></div>
+        <p>点击照片可放大查看。</p>
+      </div>
+      <div class="media-grid">
+        {photos.map((photo) => (
+          <figure class="media-photo">
+            <button class="media-photo-button" type="button" aria-label={`放大查看：${photo.title}`}>
+              <img src={assetUrl(`/media/${photo.file}`, base)} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" />
+            </button>
+            <figcaption>{photo.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="media-lightbox" aria-label="放大照片">
+    <button class="media-lightbox-close" type="button" aria-label="关闭">关闭</button>
+    <img src={assetUrl(`/media/${photos[0].file}`, base)} alt={photos[0].title} />
+    <p class="media-lightbox-caption"></p>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".media-lightbox");
+  const dialogImage = dialog?.querySelector("img");
+  const dialogCaption = dialog?.querySelector(".media-lightbox-caption");
+  document.querySelectorAll<HTMLButtonElement>(".media-photo-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      if (!dialog || !dialogImage || !image) return;
+      dialogImage.src = image.currentSrc || image.src;
+      dialogImage.alt = image.alt;
+      if (dialogCaption) dialogCaption.textContent = image.alt;
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector(".media-lightbox-close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

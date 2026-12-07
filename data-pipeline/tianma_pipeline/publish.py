@@ -14,6 +14,7 @@ from .annual_growth import annual_species_growth
 from .species import read_species_documents
 from .report import extract_report_findings
 from .media import publish_media
+from .field_media import publish_field_media
 from .gradient import publish_map_image, project_plot_locations, environment_gradient, animal_gradient, woody_diversity_from_rows, summarize_growth
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -64,6 +65,7 @@ def publish(source: Path, local_preview: bool) -> dict:
     write_json(output / "growth-annual.json", annual_species_growth(growth))
     catalog = read_species_documents(source / "红外相机物种名录(202406-202606)")
     media = publish_media(PROJECT / "config/media-rights.csv", source / "红外相机物种照片(202406-202606)", PROJECT / "public/media", public_release=not local_preview)
+    publish_field_media(source / "picture", PROJECT / "public/media")
     plot_data = []
     for plot in plots:
         dominant, vegetation = PROFILES[plot.id]

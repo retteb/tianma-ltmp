@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("home uses a real monitoring photo without hero action links", async ({ page }) => {
+test("home uses the field cover photo without hero action links", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".hero-photo img")).toBeVisible();
-  await expect(page.locator(".hero-photo img")).toHaveAttribute("alt", /监测/);
+  await expect(page.locator(".hero-photo img")).toHaveAttribute("alt", /冰瀑/);
   await expect(page.locator(".hero-art svg")).toHaveCount(0);
   await expect(page.locator(".hero-actions")).toHaveCount(0);
   await expect(page.locator("section.hero a")).toHaveCount(0);

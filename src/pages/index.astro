@@ -17,6 +17,8 @@ const gallery = [
   { file: "method-soil-monitor.webp", title: "土壤温湿度监测设备" },
   { file: "method-soil-survey.webp", title: "土壤调查" },
   { file: "method-lidar-flight.webp", title: "无人机激光雷达航测" },
+  { file: "method-malaise-trap.webp", title: "马氏网昆虫调查", className: "method-photo-original" },
+  { file: "method-xylem-anatomy.webp", title: "木质部解剖图", className: "method-photo-wide" },
 ];
 ---
 <BaseLayout>
@@ -29,8 +31,8 @@ const gallery = [
 
       </div>
       <figure class="hero-art hero-photo">
-        <img src={assetUrl("/media/method-air-monitor.webp", base)} alt="固定样地空气温湿度监测设备" fetchpriority="high" />
-        <figcaption>固定样地现场 · 空气温湿度监测设备</figcaption>
+        <img src={assetUrl("/media/home-cover.webp", base)} alt="天马保护区石碑、冰瀑与野外调查人员" width="1500" height="843" fetchpriority="high" />
+        <figcaption>天马保护区冬季调查 · 石碑与冰瀑</figcaption>
       </figure>
     </div>
   </section>
@@ -84,10 +86,10 @@ const gallery = [
         ))}
       </div>
       <div class="method-gallery">
-        <h3>监测现场与设备</h3>
+        <h3>监测设备</h3>
         <div class="method-photo-grid">
           {gallery.map((item) => (
-            <figure class="method-photo">
+            <figure class={`method-photo ${item.className ?? ""}`}>
               <img src={assetUrl(`media/${item.file}`, base)} alt={item.title} loading="lazy" />
               <figcaption>{item.title}</figcaption>
             </figure>

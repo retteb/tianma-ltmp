@@ -17,6 +17,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "首页", href: "/" },
   { label: "数据探索", href: "/data/" },
+  { label: "影音记录", href: "/media/" },
   { label: "物种快照", href: "/species/" },
 ];
 

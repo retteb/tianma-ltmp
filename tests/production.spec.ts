@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-for (const path of ["./", "./plots/ttz-1/", "./data/", "./species/", "./species/sp-001/"]) test(`${path} has no mobile horizontal overflow`, async ({ page }) => {
+for (const path of ["./", "./plots/ttz-1/", "./data/", "./species/", "./media/", "./species/sp-001/"]) test(`${path} has no mobile horizontal overflow`, async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(path);
   const sizes = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: window.innerWidth }));

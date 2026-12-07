@@ -1,8 +1,8 @@
 # 部署说明
 
-## GitHub Pages预览
+## GitHub Pages正式发布
 
-创建名为`tianma-ltmp`的GitHub仓库后，将代码推送到`main`，在Settings → Pages选择GitHub Actions。工作流生成`https://<账号>.github.io/tianma-ltmp/`。公开前必须完成科研内容、公开数据和素材授权审核。GitHub Pages在中国大陆的访问体验需在正式使用前实测。
+代码推送到`main`后，GitHub Actions执行完整测试、公开文件校验并部署到`https://retteb.github.io/tianma-ltmp/`。仓库Pages来源必须设为GitHub Actions。公开版本以Git提交和GitHub Release为回滚锚点。GitHub Pages在中国大陆的访问体验需在正式使用前实测。
 
 ## 国内静态托管
 

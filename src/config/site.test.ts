@@ -33,7 +33,7 @@ describe("site paths", () => {
     }
   });
   it("has a compact navigation without research results", () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "物种快照"]);
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "影音记录", "物种快照"]);
   });
   it("orders homepage sections as specified", () => {
     expect(HOME_SECTIONS.map((item) => item.label)).toEqual([
@@ -61,6 +61,7 @@ describe("site paths", () => {
     expect(isActiveNav("/species/", "/species/sp-001/", "/")).toBe(true);
     expect(isActiveNav("/species/", "/", "/")).toBe(false);
     expect(isActiveNav("/data/", "/tianma-ltmp/data/", "/tianma-ltmp/")).toBe(true);
+    expect(isActiveNav("/media/", "/media/", "/")).toBe(true);
     expect(isActiveNav("/", "/tianma-ltmp/", "/tianma-ltmp/")).toBe(true);
     expect(isActiveNav("/", "/tianma-ltmp/data/", "/tianma-ltmp/")).toBe(false);
   });
