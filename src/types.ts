@@ -36,3 +36,27 @@ export interface FunctionalTraitData {
     explained_variance: number[];
   };
 }
+
+export type SpeciesElevationGroupId = "woody" | "bryophytes" | "birds" | "mammals";
+
+export interface SpeciesElevationPlotRecord {
+  plot_id: string;
+  elevation: number;
+}
+
+export interface SpeciesElevationRecord {
+  id: string;
+  name: string;
+  latin_name: string;
+  records: SpeciesElevationPlotRecord[];
+}
+
+export interface SpeciesElevationGroup {
+  label: string;
+  period: string;
+  species: SpeciesElevationRecord[];
+}
+
+export interface SpeciesElevationData {
+  groups: Record<SpeciesElevationGroupId, SpeciesElevationGroup>;
+}
