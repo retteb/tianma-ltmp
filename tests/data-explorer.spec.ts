@@ -107,7 +107,7 @@ test("supports cross-plot and cross-year comparison modes and chart export only"
 });
 
 test.describe("species elevation explorer", () => {
-  test("species elevation starts empty and summarizes a single-record species", async ({ page }) => {
+  test("species elevation starts empty and shows a single-record species", async ({ page }) => {
     await page.goto("./data/?topic=species&group=bryophytes");
 
     await expect(page.getByLabel("主题")).toHaveValue("species");
@@ -122,11 +122,8 @@ test.describe("species elevation explorer", () => {
     await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /苔藓植物/);
     await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /卷叶丛本藓/);
     await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /纵轴/);
-    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
-    const row = page.locator(".species-elevation-summary tbody tr").first();
-    await expect(row).toContainText("917.89");
-    await expect(row).toContainText("0");
-    await expect(row).toContainText("1 / 10");
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
+    await expect(page.locator(".species-summary-scroll")).toHaveCount(0);
     await expect(page.locator(".selected-species-chip")).toHaveCount(1);
 
     const url = new URL(page.url());
@@ -173,21 +170,17 @@ test.describe("species elevation explorer", () => {
     await expect(listbox.getByRole("option").first()).toContainText("猪獾");
   });
 
-  test("species elevation supports Latin search, range summaries, removal, and clearing", async ({ page }) => {
+  test("species elevation supports Latin search, removal, and clearing", async ({ page }) => {
     await page.goto("./data/?topic=species&group=bryophytes&taxa=bryophytes%3AAnoectangium%20thomsonii");
     await addSpecies(page, "Anomodon tristis");
 
-    const rows = page.locator(".species-elevation-summary tbody tr");
-    await expect(rows).toHaveCount(2);
-    await expect(rows.nth(1)).toContainText("暗绿多枝藓");
-    await expect(rows.nth(1)).toContainText("630.22");
-    await expect(rows.nth(1)).toContainText("1586.55");
-    await expect(rows.nth(1)).toContainText("956.33");
-    await expect(rows.nth(1)).toContainText("10 / 10");
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
+    await expect(page.locator(".selected-species-chip")).toHaveCount(2);
+    await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /暗绿多枝藓/);
 
     await page.getByRole("button", { name: "移除卷叶丛本藓" }).click();
-    await expect(rows).toHaveCount(1);
-    await expect(rows.first()).toContainText("暗绿多枝藓");
+    await expect(page.locator(".selected-species-chip")).toHaveCount(1);
+    await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /^(?!.*卷叶丛本藓).*暗绿多枝藓.*$/);
     await page.getByRole("button", { name: "清空全部物种" }).click();
     await expect(page.locator(".selected-species-chip")).toHaveCount(0);
     await expect(page.getByText("请选择1—10个物种", { exact: true })).toBeVisible();
@@ -199,11 +192,11 @@ test.describe("species elevation explorer", () => {
     const otherGroup = "birds:sp-014";
     await page.goto(`./data/?topic=species&group=bryophytes&taxa=${encodeURIComponent(`missing,${valid},${otherGroup},${valid}`)}`);
 
-    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
     await expect(page.locator(".selected-species-chip")).toContainText("卷叶丛本藓");
     expect(new URL(page.url()).searchParams.get("taxa")).toBe(valid);
     await page.reload();
-    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
 
     await page.getByRole("tab", { name: "鸟类", exact: true }).click();
     await expect(page.locator(".selected-species-chip")).toHaveCount(0);
@@ -230,7 +223,7 @@ test.describe("species elevation explorer", () => {
     await expect(page.locator(".selected-species-chip")).toHaveCount(9);
     await addSpecies(page, species[0].latin_name);
     await expect(page.locator(".selected-species-chip")).toHaveCount(10);
-    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(10);
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
   });
 
   test("species elevation isolates requests and query state and fits a 390px viewport", async ({ page }) => {
@@ -240,8 +233,8 @@ test.describe("species elevation explorer", () => {
     await page.goto("./data/?topic=species&group=bryophytes&taxa=bryophytes%3AAnoectangium%20thomsonii&plot=TTZ-1&year=2024&metric=air_temperature&month=01&mode=compare-plots&compare=TTZ-2");
 
     await expect(page.locator(".data-app")).toHaveAttribute("data-hydrated", "true");
-    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
-    await expect(page.locator(".species-elevation-summary")).toHaveAttribute("aria-label", /卷叶丛本藓/);
+    await expect(page.locator(".selected-species-chip")).toHaveCount(1);
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
     expect(requests.some(url => url.includes("/env-weekly/") || url.includes("growth-annual"))).toBe(false);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     const url = new URL(page.url());

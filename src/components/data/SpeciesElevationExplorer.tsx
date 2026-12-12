@@ -13,7 +13,7 @@ import {
   safeReplaceUrl,
   SPECIES_ELEVATION_GROUP_IDS,
 } from "../../lib/queryState";
-import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES } from "../../lib/speciesElevation";
+import { speciesRange, SPECIES_ELEVATION_AXES } from "../../lib/speciesElevation";
 
 echarts.use([CustomChart]);
 
@@ -214,8 +214,6 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
     tabRefs.current[next]?.focus();
   }
 
-  const accessibleNames = selectedSpecies.map(item => item.name).join("、");
-
   return (
     <div className="species-elevation-explorer">
       <div className="species-group-tabs" role="tablist" aria-label="选择物种类群">
@@ -344,23 +342,6 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           <div className="species-chart-key" aria-label="图例">
             <span><i className="record-point" aria-hidden="true" />真实样地记录</span>
             <span><i className="record-range" aria-hidden="true" />最低—最高记录范围</span>
-          </div>
-          <div className="table-scroll species-summary-scroll" tabIndex={0} aria-label="物种海拔摘要表，可横向滚动">
-            <table className="data-table species-elevation-summary" aria-label={`${currentGroup.label}海拔记录摘要：${accessibleNames}`}>
-              <caption>已选物种的固定样地记录摘要（海拔单位：m）</caption>
-              <thead><tr><th scope="col">物种</th><th scope="col">最低海拔</th><th scope="col">最高海拔</th><th scope="col">记录跨度</th><th scope="col">记录样地数</th></tr></thead>
-              <tbody>
-                {selectedSpecies.map(item => {
-                  const summary = summarizeSpecies(item.records);
-                  return (
-                    <tr key={item.id}>
-                      <th scope="row"><span>{item.name}</span><small>{item.latin_name}</small></th>
-                      <td>{summary.min.toFixed(2)}</td><td>{summary.max.toFixed(2)}</td><td>{summary.span.toFixed(2)}</td><td>{summary.count} / 10</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
           </div>
         </>
       )}

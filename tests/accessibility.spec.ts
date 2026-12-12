@@ -24,7 +24,8 @@ for (const path of pages) {
 test("WCAG AA scan species elevation selection at mobile width", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./data/?topic=species&group=bryophytes&taxa=bryophytes%3AAnoectangium%20thomsonii");
-  await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+  await expect(page.locator(".species-elevation-chart")).toBeVisible();
+  await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

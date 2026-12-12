@@ -436,29 +436,6 @@
   background: #b7c9bb;
 }
 
-.species-summary-scroll {
-  margin-top: 14px;
-}
-
-.species-elevation-summary {
-  min-width: 640px;
-  margin-top: 0;
-}
-
-.species-elevation-summary tbody th span,
-.species-elevation-summary tbody th small {
-  display: block;
-}
-
-.species-elevation-summary tbody th small {
-  max-width: 280px;
-  margin-top: 3px;
-  color: var(--muted);
-  font-weight: 400;
-  font-style: italic;
-  overflow-wrap: anywhere;
-}
-
 .community-species-table {
   min-width: 620px;
 }
