@@ -13,7 +13,7 @@ import {
   safeReplaceUrl,
   SPECIES_ELEVATION_GROUP_IDS,
 } from "../../lib/queryState";
-import { speciesRange, summarizeSpecies } from "../../lib/speciesElevation";
+import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES } from "../../lib/speciesElevation";
 
 echarts.use([CustomChart]);
 
@@ -35,8 +35,8 @@ function SpeciesElevationChart({
       const item = species[params.dataIndex];
       const range = speciesRange(item.records);
       if (!range) return null;
-      const start = api.coord([range.min, params.dataIndex]);
-      const end = api.coord([range.max, params.dataIndex]);
+      const start = api.coord([params.dataIndex, range.min]);
+      const end = api.coord([params.dataIndex, range.max]);
       return {
         type: "line",
         shape: { x1: start[0], y1: start[1], x2: end[0], y2: end[1] },
@@ -55,23 +55,23 @@ function SpeciesElevationChart({
         formatter: (params: unknown) => {
           const item = params as { seriesType: string; value?: [number, number, string] };
           if (item.seriesType !== "scatter" || !item.value) return "";
-          const [elevation, index, plotId] = item.value;
+          const [index, elevation, plotId] = item.value;
           const selected = species[index];
           return `<i>${selected.latin_name}</i><br/>${selected.name}<br/>样地 ${plotId}<br/>标准海拔 <b>${elevation.toFixed(2)} m</b>`;
         },
       },
-      xAxis: valueAxis({
-        name: "固定样地标准海拔（m）",
-        nameLocation: "middle",
-        nameGap: 38,
-        min: 600,
-        max: 1620,
-      }),
-      yAxis: categoryAxis({
+      xAxis: categoryAxis({
+        ...SPECIES_ELEVATION_AXES.x,
         data: species.map(item => item.name),
-        inverse: true,
-        axisLabel: { width: 150, overflow: "truncate", fontSize: 12 },
+        axisLabel: {
+          fontSize: 12,
+          rotate: species.length > 5 ? 30 : 0,
+          width: 110,
+          overflow: "truncate",
+          hideOverlap: true,
+        },
       }),
+      yAxis: valueAxis(SPECIES_ELEVATION_AXES.y),
       series: [
         {
           name: "最低—最高记录范围",
@@ -86,7 +86,7 @@ function SpeciesElevationChart({
           symbolSize: 11,
           itemStyle: { color: "#1b5e47", borderColor: "#ffffff", borderWidth: 1.5 },
           data: species.flatMap((item, index) =>
-            item.records.map(record => [record.elevation, index, record.plot_id]),
+            item.records.map(record => [index, record.elevation, record.plot_id]),
           ),
           z: 2,
         },
@@ -113,7 +113,7 @@ function SpeciesElevationChart({
         className="species-elevation-chart"
         style={{ height }}
         role="img"
-        aria-label={`${groupLabel}固定样地海拔记录图，已选物种：${names}`}
+        aria-label={`${groupLabel}固定样地海拔记录图，纵轴为固定样地标准海拔，已选物种：${names}`}
       />
     </div>
   );
@@ -257,6 +257,10 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           aria-activedescendant={showOptions && matches[activeOption] ? `species-option-${activeOption}` : undefined}
           autoComplete="off"
           onFocus={() => {
+            setDropdownOpen(true);
+            setActiveOption(0);
+          }}
+          onClick={() => {
             setDropdownOpen(true);
             setActiveOption(0);
           }}

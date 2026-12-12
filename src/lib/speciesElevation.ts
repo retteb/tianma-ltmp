@@ -1,5 +1,17 @@
 import type { SpeciesElevationPlotRecord } from "../types";
 
+export const SPECIES_ELEVATION_AXES = {
+  x: { type: "category", name: "物种", nameLocation: "middle", nameGap: 32 },
+  y: {
+    type: "value",
+    name: "固定样地标准海拔（m）",
+    nameLocation: "middle",
+    nameGap: 38,
+    min: 600,
+    max: 1620,
+  },
+} as const;
+
 export function summarizeSpecies(records: SpeciesElevationPlotRecord[]) {
   if (records.length === 0) throw new Error("Species has no elevation records");
 

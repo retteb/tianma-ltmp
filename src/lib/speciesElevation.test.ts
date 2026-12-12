@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import data from "../../public/data/species-elevations.json";
 import type { SpeciesElevationData, SpeciesElevationGroupId, SpeciesElevationPlotRecord } from "../types";
-import { speciesRange, summarizeSpecies } from "./speciesElevation";
+import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES } from "./speciesElevation";
 
 const singleRecord: SpeciesElevationPlotRecord[] = [
   { plot_id: "TTZ-8", elevation: 917.89 },
@@ -62,5 +62,15 @@ describe("speciesRange", () => {
 
   it("throws a clear error for empty records", () => {
     expect(() => speciesRange([])).toThrow("Species has no elevation records");
+  });
+});
+
+describe("species elevation chart axes", () => {
+  it("places species on the horizontal axis and elevation on the vertical axis", () => {
+    expect(SPECIES_ELEVATION_AXES.x.type).toBe("category");
+    expect(SPECIES_ELEVATION_AXES.y.type).toBe("value");
+    expect(SPECIES_ELEVATION_AXES.y.name).toBe("固定样地标准海拔（m）");
+    expect(SPECIES_ELEVATION_AXES.y.min).toBe(600);
+    expect(SPECIES_ELEVATION_AXES.y.max).toBe(1620);
   });
 });

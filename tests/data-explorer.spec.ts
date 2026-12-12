@@ -121,6 +121,7 @@ test.describe("species elevation explorer", () => {
 
     await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /苔藓植物/);
     await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /卷叶丛本藓/);
+    await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /纵轴/);
     await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
     const row = page.locator(".species-elevation-summary tbody tr").first();
     await expect(row).toContainText("917.89");
@@ -159,6 +160,17 @@ test.describe("species elevation explorer", () => {
     for (let index = 0; index < 18; index += 1) await search.press("ArrowDown");
     await expect(search).toHaveAttribute("aria-activedescendant", "species-option-19");
     await expect.poll(() => page.getByRole("listbox", { name: "物种搜索结果" }).evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  });
+
+  test("species elevation reopens the dropdown when clicked after selecting a species", async ({ page }) => {
+    await page.goto("./data/?topic=species&group=mammals");
+    const search = page.getByLabel("搜索物种");
+    await addSpecies(page, "猪獾");
+    await expect(page.getByRole("listbox", { name: "物种搜索结果" })).toHaveCount(0);
+    await search.click();
+    const listbox = page.getByRole("listbox", { name: "物种搜索结果" });
+    await expect(listbox).toBeVisible();
+    await expect(listbox.getByRole("option").first()).toContainText("猪獾");
   });
 
   test("species elevation supports Latin search, range summaries, removal, and clearing", async ({ page }) => {
