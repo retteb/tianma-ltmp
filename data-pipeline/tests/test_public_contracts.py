@@ -122,3 +122,41 @@ def test_species_elevation_publish_reuses_generated_datasets():
         "catalog.public_dict()['taxa']",
         "appendix_output['catalogs']",
     ]
+
+
+def test_validate_species_elevations_accepts_current_release():
+    from tianma_pipeline.publish import validate_species_elevations
+
+    assert validate_species_elevations(
+        data("species-elevations.json"), schema("species-elevations.schema.json"),
+    ) is None
+
+
+def test_validate_species_elevations_rejects_schema_failure():
+    import copy
+    from tianma_pipeline.publish import validate_species_elevations
+
+    invalid = copy.deepcopy(data("species-elevations.json"))
+    invalid["groups"]["woody"]["species"][0]["records"] = []
+
+    with pytest.raises(ValidationError):
+        validate_species_elevations(invalid, schema("species-elevations.schema.json"))
+
+
+@pytest.mark.parametrize("group,expected", [
+    ("woody", 110), ("bryophytes", 171), ("birds", 23), ("mammals", 13),
+])
+def test_validate_species_elevations_rejects_count_failure(group, expected):
+    import copy
+    from tianma_pipeline.publish import validate_species_elevations
+
+    invalid = copy.deepcopy(data("species-elevations.json"))
+    invalid["groups"][group]["species"].pop()
+
+    with pytest.raises(ValueError) as error:
+        validate_species_elevations(invalid, schema("species-elevations.schema.json"))
+
+    message = str(error.value)
+    assert group in message
+    assert f"expected {expected}" in message
+    assert f"got {expected - 1}" in message

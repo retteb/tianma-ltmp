@@ -91,22 +91,36 @@ def test_rejects_duplicate_plot_records_for_one_species():
         )
 
 
-def test_omits_species_without_real_records():
-    result = build_species_elevations(
-        community=[],
-        plots=_plots(),
-        bryophytes={
-            "elevations": [{"plot_id": "TTZ-1"}, {"plot_id": "TTZ-10"}],
-            "species": [{"name": "无记录苔", "latin_name": "Testia absent", "presence": [0, 0]}],
-        },
-        taxa=[
-            {"id": "sp-001", "name": "未鉴定", "latin_name": "", "group": "兽类", "identified": False, "recorded_elevations_m": [1587]},
-            {"id": "sp-002", "name": "无匹配样地", "latin_name": "Testia animal", "group": "鸟类", "identified": True, "recorded_elevations_m": [1]},
-        ],
-        plant_catalogs={"woody": [{"name": "未出现", "latin_name": "Pinus taiwanensis"}]},
-    )
+def test_rejects_identified_animal_without_matching_plot_elevation():
+    with pytest.raises(ValueError) as error:
+        build_species_elevations(
+            community=[],
+            plots=_plots(),
+            bryophytes={"elevations": [], "species": []},
+            taxa=[{
+                "id": "sp-002", "name": "无匹配样地", "latin_name": "Testia animal",
+                "group": "鸟类", "identified": True, "recorded_elevations_m": [1],
+            }],
+            plant_catalogs={"woody": []},
+        )
 
-    assert all(not group["species"] for group in result["groups"].values())
+    assert "无匹配样地" in str(error.value)
+    assert "1 m" in str(error.value)
+
+
+def test_rejects_animal_with_partially_unmatched_recorded_elevations():
+    with pytest.raises(ValueError) as error:
+        build_species_elevations(
+            [], _plots(), {"elevations": [], "species": []},
+            [{
+                "id": "sp-001", "name": "东北刺猬", "latin_name": "Erinaceus amurensis",
+                "group": "兽类", "identified": True, "recorded_elevations_m": [1587, 1],
+            }],
+            {"woody": []},
+        )
+
+    assert "东北刺猬" in str(error.value)
+    assert "1 m" in str(error.value)
 
 
 def test_rejects_duplicate_species_ids_within_a_group():

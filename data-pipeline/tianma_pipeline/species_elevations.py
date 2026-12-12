@@ -113,11 +113,15 @@ def build_species_elevations(community, plots, bryophytes, taxa, plant_catalogs)
             group = "birds"
         else:
             continue
-        records = [
-            _record(plot_by_rounded_elevation[elevation])
-            for elevation in taxon.get("recorded_elevations_m", [])
-            if elevation in plot_by_rounded_elevation
-        ]
+        records = []
+        for elevation in taxon.get("recorded_elevations_m", []):
+            plot = plot_by_rounded_elevation.get(elevation)
+            if plot is None:
+                raise ValueError(
+                    f"Unmatched recorded elevation for {taxon['name']} "
+                    f"({group}:{taxon['id']}): {elevation} m"
+                )
+            records.append(_record(plot))
         if records:
             groups[group]["species"].append({
                 "id": f"{group}:{taxon['id']}",

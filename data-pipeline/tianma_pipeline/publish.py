@@ -41,6 +41,18 @@ def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
+
+def validate_species_elevations(data: dict, schema: dict) -> None:
+    validate(data, schema)
+    expected_counts = {"woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13}
+    for group, expected in expected_counts.items():
+        actual = len(data["groups"][group]["species"])
+        if actual != expected:
+            raise ValueError(
+                f"Species elevation count mismatch for {group}: expected {expected}, got {actual}"
+            )
+
+
 def community(source: Path) -> list[dict]:
     frame = pd.read_excel(source / "海拔梯度样地基础信息/plantComm_composition.xlsx")
     results = []
@@ -166,6 +178,10 @@ def publish(source: Path, local_preview: bool) -> dict:
         community_data, plots, gradient_data["bryophytes"],
         catalog.public_dict()["taxa"], appendix_output["catalogs"],
     )
+    elevation_schema = json.loads(
+        (PROJECT / "schemas/species-elevations.schema.json").read_text(encoding="utf-8")
+    )
+    validate_species_elevations(elevation_data, elevation_schema)
     write_json(output / "species-elevations.json", elevation_data)
     findings = extract_report_findings(report_path)
     write_json(output / "findings.json", findings)
