@@ -126,6 +126,8 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
   const [activeOption, setActiveOption] = useState(0);
   const [ready, setReady] = useState(false);
   const tabRefs = useRef<Partial<Record<SpeciesElevationGroupId, HTMLButtonElement | null>>>({});
+  const optionRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const keyboardNavigation = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -165,6 +167,12 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
       .slice(0, 20);
   }, [currentGroup, normalizedQuery]);
   const atLimit = selected.length >= MAX_SPECIES;
+
+  useEffect(() => {
+    if (!keyboardNavigation.current || !normalizedQuery || matches.length === 0) return;
+    optionRefs.current[activeOption]?.scrollIntoView({ block: "nearest" });
+    keyboardNavigation.current = false;
+  }, [activeOption, normalizedQuery, matches.length]);
 
   function addSpecies(id: string) {
     if (selected.includes(id) || selected.length >= MAX_SPECIES) return;
@@ -230,7 +238,9 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           placeholder={atLimit ? "已达到选择上限" : "输入中文名或拉丁名"}
           role="combobox"
           aria-autocomplete="list"
-          aria-controls="species-search-options"
+          aria-controls={normalizedQuery && !atLimit
+            ? matches.length > 0 ? "species-search-options" : "species-no-results"
+            : undefined}
           aria-expanded={Boolean(normalizedQuery) && !atLimit}
           aria-activedescendant={normalizedQuery && matches[activeOption] ? `species-option-${activeOption}` : undefined}
           autoComplete="off"
@@ -241,9 +251,11 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           onKeyDown={event => {
             if (event.key === "ArrowDown" && matches.length > 0) {
               event.preventDefault();
+              keyboardNavigation.current = true;
               setActiveOption(current => (current + 1) % matches.length);
             } else if (event.key === "ArrowUp" && matches.length > 0) {
               event.preventDefault();
+              keyboardNavigation.current = true;
               setActiveOption(current => (current - 1 + matches.length) % matches.length);
             } else if (event.key === "Enter" && matches[activeOption]) {
               event.preventDefault();
@@ -253,16 +265,20 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
             }
           }}
         />
-        {normalizedQuery && !atLimit && (
+        {normalizedQuery && !atLimit && (matches.length > 0 ? (
           <ul id="species-search-options" className="species-search-options" role="listbox" aria-label="物种搜索结果">
-            {matches.length > 0 ? matches.map((item, index) => (
+            {matches.map((item, index) => (
               <li
+                ref={node => { optionRefs.current[index] = node; }}
                 id={`species-option-${index}`}
                 key={item.id}
                 role="option"
                 aria-selected={selected.includes(item.id)}
                 className={activeOption === index ? "active" : undefined}
-                onMouseEnter={() => setActiveOption(index)}
+                onMouseEnter={() => {
+                  keyboardNavigation.current = false;
+                  setActiveOption(index);
+                }}
                 onMouseDown={event => event.preventDefault()}
                 onClick={() => addSpecies(item.id)}
               >
@@ -270,9 +286,13 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
                 <span>{item.latin_name}</span>
                 {selected.includes(item.id) && <small>已选择</small>}
               </li>
-            )) : <li className="species-no-results">未找到匹配物种</li>}
+            ))}
           </ul>
-        )}
+        ) : (
+          <div id="species-no-results" className="species-search-options species-no-results" role="status">
+            未找到匹配物种
+          </div>
+        ))}
       </div>
 
       {atLimit && <p className="species-limit-note" role="status">最多选择10个物种</p>}

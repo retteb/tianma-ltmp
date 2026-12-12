@@ -211,5 +211,47 @@ test.describe("species elevation explorer", () => {
       expect(url.searchParams.has(key)).toBe(false);
     }
   });
+
+  test("species elevation keyboard navigation scrolls active options and supports selection and dismissal", async ({ page }) => {
+    await page.goto("./data/?topic=species&group=bryophytes");
+    const search = page.getByLabel("搜索物种");
+    await search.fill("藓");
+    const listbox = page.getByRole("listbox", { name: "物种搜索结果" });
+    await expect(listbox.getByRole("option")).toHaveCount(20);
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-0");
+    expect(await listbox.evaluate(element => element.scrollTop)).toBe(0);
+    expect(await listbox.evaluate(element => {
+      const listRect = element.getBoundingClientRect();
+      const optionRect = document.getElementById("species-option-12")!.getBoundingClientRect();
+      return optionRect.bottom > listRect.bottom;
+    })).toBe(true);
+
+    for (let index = 0; index < 12; index += 1) await search.press("ArrowDown");
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-12");
+    await expect.poll(() => listbox.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+    await expect.poll(() => listbox.evaluate(element => {
+      const listRect = element.getBoundingClientRect();
+      const active = document.getElementById("species-option-12")!;
+      const optionRect = active.getBoundingClientRect();
+      return optionRect.top >= listRect.top && optionRect.bottom <= listRect.bottom;
+    })).toBe(true);
+
+    await search.press("ArrowUp");
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-11");
+    const activeName = await listbox.locator(".active strong").textContent();
+    await search.press("Enter");
+    await expect(search).toHaveValue("");
+    await expect(listbox).toHaveCount(0);
+    await expect(page.locator(".selected-species-chip")).toHaveCount(1);
+    await expect(page.locator(".selected-species-chip")).toContainText(activeName!);
+
+    await search.fill("藓");
+    await search.press("ArrowDown");
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-1");
+    await search.press("Escape");
+    await expect(search).toHaveValue("");
+    await expect(page.getByRole("listbox", { name: "物种搜索结果" })).toHaveCount(0);
+    await expect(page.locator(".selected-species-chip")).toHaveCount(1);
+  });
 });
 
