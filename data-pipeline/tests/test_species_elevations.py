@@ -25,6 +25,7 @@ def test_builds_only_real_records_and_preserves_single_record_species():
     assert result["groups"]["woody"]["species"][0]["name"] == "台湾松"
     assert result["groups"]["woody"]["species"][0]["records"] == [{"plot_id": "TTZ-1", "elevation": 1586.55}]
     assert result["groups"]["bryophytes"]["species"][0]["records"] == [{"plot_id": "TTZ-10", "elevation": 630.22}]
+    assert result["groups"]["bryophytes"]["period"] == "2021年苔藓专项调查结果"
     assert result["groups"]["mammals"]["species"][0]["id"] == "mammals:sp-001"
     assert result["groups"]["birds"]["species"] == []
 

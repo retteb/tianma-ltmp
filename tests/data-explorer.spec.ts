@@ -111,6 +111,7 @@ test.describe("species elevation explorer", () => {
     await page.goto("./data/?topic=species&group=bryophytes");
 
     await expect(page.getByLabel("主题")).toHaveValue("species");
+    await expect(page.locator(".species-group-period")).toContainText("2021年苔藓专项调查结果");
     await expect(page.getByText("请选择1—10个物种", { exact: true })).toBeVisible();
     await expect(page.locator(".species-elevation-chart")).toHaveCount(0);
     await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
@@ -133,6 +134,31 @@ test.describe("species elevation explorer", () => {
     for (const key of ["plot", "year", "metric", "month", "mode", "compare"]) {
       expect(url.searchParams.has(key)).toBe(false);
     }
+  });
+
+  test("species elevation dropdown opens on focus and sorts options by record count", async ({ page }) => {
+    await page.goto("./data/?topic=species&group=bryophytes");
+    const search = page.getByLabel("搜索物种");
+    await search.focus();
+    const options = page.getByRole("listbox", { name: "物种搜索结果" }).getByRole("option");
+    await expect(options).toHaveCount(20);
+    await expect(options.nth(0)).toContainText("暗绿多枝藓");
+    await expect(options.nth(0)).toContainText("10 / 10样地");
+    await expect(options.nth(1)).toContainText("短叶毛锦藓");
+    await expect(options.nth(1)).toContainText("10 / 10样地");
+    await expect(options.nth(2)).toContainText("八齿碎米藓");
+    await expect(options.nth(2)).toContainText("8 / 10样地");
+
+    await search.fill("青藓");
+    await expect(options.first()).toContainText("毛尖青藓");
+    await expect(options.first()).toContainText("7 / 10样地");
+
+    await search.fill("");
+    await search.press("ArrowDown");
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-1");
+    for (let index = 0; index < 18; index += 1) await search.press("ArrowDown");
+    await expect(search).toHaveAttribute("aria-activedescendant", "species-option-19");
+    await expect.poll(() => page.getByRole("listbox", { name: "物种搜索结果" }).evaluate(element => element.scrollTop)).toBeGreaterThan(0);
   });
 
   test("species elevation supports Latin search, range summaries, removal, and clearing", async ({ page }) => {

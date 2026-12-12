@@ -124,6 +124,7 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [activeOption, setActiveOption] = useState(0);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const tabRefs = useRef<Partial<Record<SpeciesElevationGroupId, HTMLButtonElement | null>>>({});
   const optionRefs = useRef<Array<HTMLLIElement | null>>([]);
@@ -158,27 +159,37 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
     [selected, speciesById],
   );
   const normalizedQuery = query.trim().toLocaleLowerCase();
+  const sortedSpecies = useMemo(
+    () => currentGroup.species
+      .map((item, index) => ({ item, index }))
+      .sort((a, b) => b.item.records.length - a.item.records.length || a.index - b.index)
+      .map(({ item }) => item),
+    [currentGroup],
+  );
   const matches = useMemo(() => {
-    if (!normalizedQuery) return [];
-    return currentGroup.species
+    const filtered = normalizedQuery
+      ? sortedSpecies
       .filter(item =>
         `${item.name} ${item.latin_name}`.toLocaleLowerCase().includes(normalizedQuery),
       )
-      .slice(0, 20);
-  }, [currentGroup, normalizedQuery]);
+      : sortedSpecies;
+    return filtered.slice(0, 20);
+  }, [sortedSpecies, normalizedQuery]);
   const atLimit = selected.length >= MAX_SPECIES;
+  const showOptions = dropdownOpen && !atLimit;
 
   useEffect(() => {
-    if (!keyboardNavigation.current || !normalizedQuery || matches.length === 0) return;
+    if (!keyboardNavigation.current || !dropdownOpen || matches.length === 0) return;
     optionRefs.current[activeOption]?.scrollIntoView({ block: "nearest" });
     keyboardNavigation.current = false;
-  }, [activeOption, normalizedQuery, matches.length]);
+  }, [activeOption, dropdownOpen, matches.length]);
 
   function addSpecies(id: string) {
     if (selected.includes(id) || selected.length >= MAX_SPECIES) return;
     setSelected(current => [...current, id]);
     setQuery("");
     setActiveOption(0);
+    setDropdownOpen(false);
   }
 
   function changeGroup(next: SpeciesElevationGroupId) {
@@ -187,6 +198,7 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
     setSelected([]);
     setQuery("");
     setActiveOption(0);
+    setDropdownOpen(false);
   }
 
   function handleGroupKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -238,34 +250,43 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           placeholder={atLimit ? "已达到选择上限" : "输入中文名或拉丁名"}
           role="combobox"
           aria-autocomplete="list"
-          aria-controls={normalizedQuery && !atLimit
+          aria-controls={showOptions
             ? matches.length > 0 ? "species-search-options" : "species-no-results"
             : undefined}
-          aria-expanded={Boolean(normalizedQuery) && !atLimit}
-          aria-activedescendant={normalizedQuery && matches[activeOption] ? `species-option-${activeOption}` : undefined}
+          aria-expanded={showOptions}
+          aria-activedescendant={showOptions && matches[activeOption] ? `species-option-${activeOption}` : undefined}
           autoComplete="off"
+          onFocus={() => {
+            setDropdownOpen(true);
+            setActiveOption(0);
+          }}
+          onBlur={() => window.setTimeout(() => setDropdownOpen(false), 120)}
           onChange={event => {
             setQuery(event.target.value);
             setActiveOption(0);
+            setDropdownOpen(true);
           }}
           onKeyDown={event => {
             if (event.key === "ArrowDown" && matches.length > 0) {
               event.preventDefault();
               keyboardNavigation.current = true;
-              setActiveOption(current => (current + 1) % matches.length);
+              if (dropdownOpen) setActiveOption(current => (current + 1) % matches.length);
+              else setDropdownOpen(true);
             } else if (event.key === "ArrowUp" && matches.length > 0) {
               event.preventDefault();
               keyboardNavigation.current = true;
-              setActiveOption(current => (current - 1 + matches.length) % matches.length);
+              if (dropdownOpen) setActiveOption(current => (current - 1 + matches.length) % matches.length);
+              else setDropdownOpen(true);
             } else if (event.key === "Enter" && matches[activeOption]) {
               event.preventDefault();
               addSpecies(matches[activeOption].id);
             } else if (event.key === "Escape") {
               setQuery("");
+              setDropdownOpen(false);
             }
           }}
         />
-        {normalizedQuery && !atLimit && (matches.length > 0 ? (
+        {showOptions && (matches.length > 0 ? (
           <ul id="species-search-options" className="species-search-options" role="listbox" aria-label="物种搜索结果">
             {matches.map((item, index) => (
               <li
@@ -284,7 +305,7 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
               >
                 <strong>{item.name}</strong>
                 <span>{item.latin_name}</span>
-                {selected.includes(item.id) && <small>已选择</small>}
+                <small>{selected.includes(item.id) ? "已选择 · " : ""}{item.records.length} / 10样地</small>
               </li>
             ))}
           </ul>

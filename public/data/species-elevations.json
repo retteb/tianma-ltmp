@@ -1898,7 +1898,7 @@
     },
     "bryophytes": {
       "label": "苔藓植物",
-      "period": "固定样地海拔梯度0/1分布矩阵",
+      "period": "2021年苔藓专项调查结果",
       "species": [
         {
           "id": "bryophytes:Acrolejeunea sandvicensis",
