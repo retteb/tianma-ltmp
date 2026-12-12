@@ -38,9 +38,29 @@ def _sorted_records(records: list[dict]) -> list[dict]:
 
 
 def build_species_elevations(community, plots, bryophytes, taxa, plant_catalogs) -> dict:
-    groups = _empty_groups()
     plot_by_id = {plot.id: plot for plot in plots}
-    plot_by_rounded_elevation = {round(plot.standard_elevation_m): plot for plot in plots}
+    plot_by_rounded_elevation = {}
+    for plot in plots:
+        rounded_elevation = round(plot.standard_elevation_m)
+        conflicting_plot = plot_by_rounded_elevation.get(rounded_elevation)
+        if conflicting_plot is not None:
+            raise ValueError(
+                f"Rounded plot elevation conflict at {rounded_elevation} m: "
+                f"{conflicting_plot.id}, {plot.id}"
+            )
+        plot_by_rounded_elevation[rounded_elevation] = plot
+
+    elevations = bryophytes.get("elevations", [])
+    bryophyte_species = bryophytes.get("species", [])
+    for observed in bryophyte_species:
+        presence_length = len(observed.get("presence", []))
+        if presence_length != len(elevations):
+            raise ValueError(
+                f"Bryophyte presence length {presence_length} does not match "
+                f"elevations length {len(elevations)} for {observed['latin_name']}"
+            )
+
+    groups = _empty_groups()
     woody_catalog = {
         canonical_scientific_name(item["latin_name"]): item
         for item in plant_catalogs.get("woody", [])
@@ -69,8 +89,7 @@ def build_species_elevations(community, plots, bryophytes, taxa, plant_catalogs)
         if item["records"]
     ]
 
-    elevations = bryophytes.get("elevations", [])
-    for observed in bryophytes.get("species", []):
+    for observed in bryophyte_species:
         latin_name = observed["latin_name"]
         records = [
             _record(_require_plot(plot_by_id, elevations[position]["plot_id"]))

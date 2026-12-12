@@ -122,3 +122,40 @@ def test_rejects_duplicate_species_ids_within_a_group():
             },
             [], {"woody": []},
         )
+
+
+def test_rejects_conflicting_rounded_plot_elevations():
+    plots = [
+        Plot("TTZ-1", 1000.2, "T1", (1000,)),
+        Plot("TTZ-2", 1000.4, "T2", (1000,)),
+    ]
+
+    with pytest.raises(ValueError, match="Rounded plot elevation conflict.*1000.*TTZ-1.*TTZ-2"):
+        build_species_elevations(
+            [], plots, {"elevations": [], "species": []}, [], {"woody": []},
+        )
+
+
+@pytest.mark.parametrize("presence", [[1], [1, 0, 1]], ids=["short", "long"])
+def test_rejects_bryophyte_presence_length_mismatch(presence):
+    with pytest.raises(ValueError, match="Bryophyte presence length.*elevations length"):
+        build_species_elevations(
+            [], _plots(),
+            {
+                "elevations": [{"plot_id": "TTZ-1"}, {"plot_id": "TTZ-10"}],
+                "species": [{"name": "测试苔", "latin_name": "Testia example", "presence": presence}],
+            },
+            [], {"woody": []},
+        )
+
+
+def test_rejects_duplicate_animal_elevations_for_one_species():
+    with pytest.raises(ValueError, match="Duplicate record.*mammals:sp-001"):
+        build_species_elevations(
+            [], _plots(), {"elevations": [], "species": []},
+            [{
+                "id": "sp-001", "name": "东北刺猬", "latin_name": "Erinaceus amurensis",
+                "group": "兽类", "identified": True, "recorded_elevations_m": [1587, 1587],
+            }],
+            {"woody": []},
+        )
