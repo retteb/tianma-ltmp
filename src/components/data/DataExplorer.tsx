@@ -34,16 +34,7 @@ const WITHHELD_SOIL_METRICS = new Set([
   "soil_moisture",
 ]);
 
-type Topic = "environment" | "growth" | "community";
-
-interface CommunityRecord {
-  plot_id: string;
-  richness: number;
-  woody_individuals: number;
-  dominant_species: string[];
-  census_year: number;
-  species: { name: string; individuals: number; basal_area_m2: number }[];
-}
+type Topic = "environment" | "growth";
 
 function isWithheld(plotId: string, metric: string): boolean {
   return plotId === "TTZ-4" && WITHHELD_SOIL_METRICS.has(metric);
@@ -56,10 +47,8 @@ function defaultComparePlot(primary: string): string {
 
 export default function DataExplorer({
   plots,
-  community,
 }: {
   plots: Plot[];
-  community: CommunityRecord[];
 }) {
   const [plot, setPlot] = useState("TTZ-1");
   const [year, setYear] = useState(2024);
@@ -100,7 +89,7 @@ export default function DataExplorer({
     if (YEARS.includes(Number(query.get("year")) as (typeof YEARS)[number])) {
       setYear(Number(query.get("year")));
     }
-    if (["environment", "growth", "community"].includes(query.get("topic") || "")) {
+    if (["environment", "growth"].includes(query.get("topic") || "")) {
       setTopic(query.get("topic") as Topic);
     }
     if (METRICS.some((item) => item.id === query.get("metric"))) {
@@ -129,7 +118,7 @@ export default function DataExplorer({
     return filtered;
   }, [comparePlots, plot, mode]);
 
-  const effectiveMode: ExploreMode = topic === "community" ? "single" : mode;
+  const effectiveMode: ExploreMode = mode;
 
   // Sync state back to URL query string
   useEffect(() => {
@@ -137,7 +126,7 @@ export default function DataExplorer({
     const url = new URL(window.location.href);
     const entries: Record<string, string> = {
       plot,
-      year: topic === "community" || effectiveMode === "compare-years" ? "" : String(year),
+      year: effectiveMode === "compare-years" ? "" : String(year),
       topic,
       metric: topic === "environment" ? metric : "",
       month: topic === "environment" ? month : "",
@@ -153,7 +142,7 @@ export default function DataExplorer({
 
   // Fetch required chunks lazily based on active mode
   useEffect(() => {
-    if (!loaded || topic === "community") return;
+    if (!loaded) return;
     const controller = new AbortController();
     setError("");
 
@@ -280,7 +269,6 @@ export default function DataExplorer({
     );
   }, [topic, effectiveMode, plot, activeComparePlots, year, growthByKey, formatPlotLabel]);
 
-  const stand = community.find((item) => item.plot_id === plot);
   const singleWithheld = effectiveMode !== "compare-plots" && isWithheld(plot, metric);
   const compareWithheldNote =
     effectiveMode === "compare-plots" &&
@@ -320,14 +308,11 @@ export default function DataExplorer({
     downloadPngDataUrl(name, dataUrl);
   }
 
-  const kickerText =
-    topic === "community"
-      ? `${plot} · ${stand?.census_year}`
-      : effectiveMode === "compare-plots"
-        ? `${[plot, ...activeComparePlots].join(" / ")} · ${year}`
-        : effectiveMode === "compare-years"
-          ? `${plot} · 2023—2025`
-          : `${plot} · ${year}`;
+  const kickerText = effectiveMode === "compare-plots"
+    ? `${[plot, ...activeComparePlots].join(" / ")} · ${year}`
+    : effectiveMode === "compare-years"
+      ? `${plot} · 2023—2025`
+      : `${plot} · ${year}`;
 
   const headingText =
     topic === "environment"
@@ -336,15 +321,13 @@ export default function DataExplorer({
         : effectiveMode === "compare-years"
           ? `${metricInfo.label}（跨年份对比）`
           : metricInfo.label
-      : topic === "growth"
-        ? effectiveMode === "compare-plots"
-          ? "物种年胸径生长量（跨样地对比）"
-          : effectiveMode === "compare-years"
-            ? "物种年胸径生长量（跨年份对比）"
-            : "物种年胸径生长量"
-        : "植物群落组成";
+      : effectiveMode === "compare-plots"
+        ? "物种年胸径生长量（跨样地对比）"
+        : effectiveMode === "compare-years"
+          ? "物种年胸径生长量（跨年份对比）"
+          : "物种年胸径生长量";
 
-  const canExportPng = topic !== "community" && !singleWithheld && !error;
+  const canExportPng = !singleWithheld && !error;
 
   return (
     <div className="data-app" data-hydrated={loaded ? "true" : undefined}>
@@ -354,28 +337,25 @@ export default function DataExplorer({
           <select value={topic} onChange={(e) => setTopic(e.target.value as Topic)}>
             <option value="environment">环境监测</option>
             <option value="growth">树木生长</option>
-            <option value="community">植物群落</option>
           </select>
         </label>
-        {topic !== "community" && (
-          <label>
-            视图模式
-            <select
-              value={mode}
-              onChange={(e) => {
-                const next = e.target.value as ExploreMode;
-                setMode(next);
-                if (next === "compare-plots" && comparePlots.filter((id) => id !== plot).length === 0) {
-                  setComparePlots([defaultComparePlot(plot)]);
-                }
-              }}
-            >
-              <option value="single">单样地详情</option>
-              <option value="compare-plots">跨样地对比</option>
-              <option value="compare-years">跨年份对比</option>
-            </select>
-          </label>
-        )}
+        <label>
+          视图模式
+          <select
+            value={mode}
+            onChange={(e) => {
+              const next = e.target.value as ExploreMode;
+              setMode(next);
+              if (next === "compare-plots" && comparePlots.filter((id) => id !== plot).length === 0) {
+                setComparePlots([defaultComparePlot(plot)]);
+              }
+            }}
+          >
+            <option value="single">单样地详情</option>
+            <option value="compare-plots">跨样地对比</option>
+            <option value="compare-years">跨年份对比</option>
+          </select>
+        </label>
         <label>
           {effectiveMode === "compare-plots" ? "基准样地" : "样地"}
           <select value={plot} onChange={(e) => setPlot(e.target.value)}>
@@ -386,12 +366,7 @@ export default function DataExplorer({
             ))}
           </select>
         </label>
-        {topic === "community" ? (
-          <label>
-            资料年份
-            <input value="2019" readOnly aria-label="资料年份" />
-          </label>
-        ) : effectiveMode === "compare-years" ? (
+        {effectiveMode === "compare-years" ? (
           <label>
             对比年份
             <input value="2023—2025" readOnly aria-label="对比年份" />
@@ -556,61 +531,14 @@ export default function DataExplorer({
             </>
           ))}
 
-        {topic === "community" && stand && (
-          <section className="community-composition">
-            <div className="community-summary">
-              <div>
-                <strong>{stand.richness}</strong>
-                <span>种木本植物</span>
-              </div>
-              <div>
-                <strong>{stand.woody_individuals}</strong>
-                <span>株木本植物个体</span>
-              </div>
-              <p>
-                优势种拉丁名：
-                {stand.dominant_species.map((name) => (
-                  <i key={name}>{name}</i>
-                ))}
-              </p>
-              <p>{stand.census_year}年固定样地群落清查。</p>
-            </div>
-            <div className="table-scroll">
-              <table className="data-table community-species-table">
-                <caption>{stand.census_year}年木本植物物种组成（按胸高断面积排序）</caption>
-                <thead>
-                  <tr>
-                    <th>物种名</th>
-                    <th>个体数（株）</th>
-                    <th>胸高断面积（m²）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...stand.species]
-                    .sort((a, b) => b.basal_area_m2 - a.basal_area_m2)
-                    .map((item) => (
-                      <tr key={item.name}>
-                        <td>{item.name}</td>
-                        <td>{item.individuals}</td>
-                        <td>{item.basal_area_m2.toFixed(6)}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
-
-        {topic !== "community" && (
-          <aside className="metric-help">
-            <h3>指标说明</h3>
-            <p>
-              {topic === "environment"
-                ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。各视图展示ISO周（周一至周日）均值；数据不足的周不显示数值，折线中断表示缺测。"
-                : "胸径单位为厘米。预计算箱线图与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
-            </p>
-          </aside>
-        )}
+        <aside className="metric-help">
+          <h3>指标说明</h3>
+          <p>
+            {topic === "environment"
+              ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。各视图展示ISO周（周一至周日）均值；数据不足的周不显示数值，折线中断表示缺测。"
+              : "胸径单位为厘米。预计算箱线图与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
+          </p>
+        </aside>
       </section>
     </div>
   );

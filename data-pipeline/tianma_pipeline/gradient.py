@@ -45,6 +45,24 @@ def environment_gradient(frame: pd.DataFrame) -> list[dict]:
     ]
 
 
+def soil_gradient(frame: pd.DataFrame) -> list[dict]:
+    columns = ["海拔", "pH_mean", "TN_mean", "TP_mean", "OC_mean", "TK_mean", "NH4_N_mean", "NO3_N_mean"]
+    data = frame[columns].dropna().sort_values("海拔")
+    results = []
+    for row in data.itertuples(index=False, name=None):
+        results.append({
+            "elevation": round(float(row[0]), 2),
+            "ph": float(row[1]),
+            "total_nitrogen": float(row[2]),
+            "total_phosphorus": float(row[3]),
+            "organic_carbon": float(row[4]),
+            "total_potassium": float(row[5]),
+            "ammonium_nitrogen": float(row[6]),
+            "nitrate_nitrogen": float(row[7]),
+        })
+    return results
+
+
 def _ground_activity_bird(taxon: dict) -> bool:
     return taxon.get("group") in {"鸟类", "地栖鸟类"}
 

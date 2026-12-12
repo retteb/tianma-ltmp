@@ -16,11 +16,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        900,
-        1400,
-        1600
-      ]
+        630,
+        918,
+        1423,
+        1587
+      ],
+      "family_latin": "Erinaceidae",
+      "genus": "刺猬属",
+      "genus_latin": "Erinaceus",
+      "accepted_latin_name": "Erinaceus amurensis",
+      "original_latin_name": "Erinaceus amurensis",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/edb8bc45bc644133a8de4fb81f126b89",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-002",
@@ -35,14 +45,24 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1400
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1423
+      ],
+      "family_latin": "Sciuridae",
+      "genus": "丽松鼠属",
+      "genus_latin": "Callosciurus",
+      "accepted_latin_name": "Callosciurus erythraeus",
+      "original_latin_name": "Callosciurus erythraeus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/b455b86d825e49469cf9c123e16dea4d",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-003",
@@ -57,11 +77,21 @@
       "endemic": true,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1100,
-        1200,
-        1500
-      ]
+        918,
+        1084,
+        1166,
+        1514
+      ],
+      "family_latin": "Sciuridae",
+      "genus": "岩松鼠属",
+      "genus_latin": "Sciurotamias",
+      "accepted_latin_name": "Sciurotamias davidianus",
+      "original_latin_name": "Sciurotamias davidianus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/73004154e46c417dbcc1fa262e5031dc",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-004",
@@ -76,10 +106,20 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        1000,
-        1600
-      ]
+        630,
+        991,
+        1587
+      ],
+      "family_latin": "Leporidae",
+      "genus": "兔属",
+      "genus_latin": "Lepus",
+      "accepted_latin_name": "Lepus tolai",
+      "original_latin_name": "Lepus tolai",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/706d1d0b589347db80ea493aac537725",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-005",
@@ -94,17 +134,27 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Mustelidae",
+      "genus": "猪獾属",
+      "genus_latin": "Arctonyx",
+      "accepted_latin_name": "Arctonyx collaris",
+      "original_latin_name": "Arctonyx collaris",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/ffa5f3f9eb3f4d868efe27413e8f21f9",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-006",
@@ -119,16 +169,26 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1587
+      ],
+      "family_latin": "Mustelidae",
+      "genus": "狗獾属",
+      "genus_latin": "Meles",
+      "accepted_latin_name": "Meles leucurus",
+      "original_latin_name": "Meles leucurus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/5d084c4a998943d1988bb5e1c9782216",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-007",
@@ -143,12 +203,22 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        700,
-        900,
-        1000,
-        1100,
-        1200
-      ]
+        677,
+        918,
+        991,
+        1084,
+        1166
+      ],
+      "family_latin": "Mustelidae",
+      "genus": "鼬獾属",
+      "genus_latin": "Melogale",
+      "accepted_latin_name": "Melogale moschata",
+      "original_latin_name": "Melogale moschata",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/29fd467e09494a368f61a51762a25851",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-008",
@@ -163,17 +233,27 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Mustelidae",
+      "genus": "鼬属",
+      "genus_latin": "Mustela",
+      "accepted_latin_name": "Mustela sibirica",
+      "original_latin_name": "Mustela sibirica",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/1b8340f25d9e477d8d0aac6de82fb719",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-009",
@@ -188,17 +268,27 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Viverridae",
+      "genus": "花面狸属",
+      "genus_latin": "Paguma",
+      "accepted_latin_name": "Paguma larvata",
+      "original_latin_name": "Paguma larvata",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/621f68c53a2d407292e74f407843efda",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-010",
@@ -213,9 +303,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700
-      ]
+        630,
+        677
+      ],
+      "family_latin": "Canidae",
+      "genus": "貉属",
+      "genus_latin": "Nyctereutes",
+      "accepted_latin_name": "Nyctereutes procyonoides",
+      "original_latin_name": "Nyctereutes procyonoides",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/702e70b362864f59a52124e32d1394f1",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-011",
@@ -230,17 +330,27 @@
       "endemic": true,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Cervidae",
+      "genus": "麂属",
+      "genus_latin": "Muntiacus",
+      "accepted_latin_name": "Muntiacus reevesi",
+      "original_latin_name": "Muntiacus reevesi",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/2ae4ca2714d142319cc7b2b6c1f60c9b",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-012",
@@ -255,12 +365,22 @@
       "endemic": true,
       "identified": true,
       "recorded_elevations_m": [
-        1000,
-        1100,
-        1200,
-        1300,
-        1500
-      ]
+        991,
+        1084,
+        1166,
+        1293,
+        1514
+      ],
+      "family_latin": "Moschidae",
+      "genus": "麝属",
+      "genus_latin": "Moschus",
+      "accepted_latin_name": "Moschus anhuiensis",
+      "original_latin_name": "Moschus anhuiensis",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/842d32a3631d4d07a7f964ae7cb6c884",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-013",
@@ -275,17 +395,27 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Suidae",
+      "genus": "猪属",
+      "genus_latin": "Sus",
+      "accepted_latin_name": "Sus scrofa",
+      "original_latin_name": "Sus scrofa",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/82caa9a5900149508e70eb238db636dd",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-014",
@@ -300,11 +430,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1200,
-        1400,
-        1500,
-        1600
-      ]
+        1166,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Phasianidae",
+      "genus": "勺鸡属",
+      "genus_latin": "Pucrasia",
+      "accepted_latin_name": "Pucrasia macrolopha",
+      "original_latin_name": "Pucrasia macrolopha",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/a4d278b2181246e49631b7f0affbcc1f",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-015",
@@ -319,11 +459,21 @@
       "endemic": true,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        700,
-        1000,
-        1400
-      ]
+        630,
+        677,
+        991,
+        1423
+      ],
+      "family_latin": "Phasianidae",
+      "genus": "长尾雉属",
+      "genus_latin": "Syrmaticus",
+      "accepted_latin_name": "Syrmaticus reevesii",
+      "original_latin_name": "Syrmaticus reevesii",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/9ff3772fc2a54d3989f8b3ff9a9ef5f1",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-016",
@@ -338,11 +488,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        900,
-        1500,
-        1600
-      ]
+        630,
+        918,
+        1514,
+        1587
+      ],
+      "family_latin": "Columbidae",
+      "genus": "斑鸠属",
+      "genus_latin": "Streptopelia",
+      "accepted_latin_name": "Streptopelia orientalis",
+      "original_latin_name": "Streptopelia orientalis",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/f6617a41437c4536808be9ff311f6ca9",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-017",
@@ -357,8 +517,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1100
-      ]
+        1084
+      ],
+      "family_latin": "Picidae",
+      "genus": "绿啄木鸟属",
+      "genus_latin": "Picus",
+      "accepted_latin_name": "Picus canus",
+      "original_latin_name": "Picus canus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/f96e5c3c50734507a146298e6991ce87",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-018",
@@ -373,8 +543,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1300
-      ]
+        1293
+      ],
+      "family_latin": "Picidae",
+      "genus": "啄木鸟属",
+      "genus_latin": "Dendrocopos",
+      "accepted_latin_name": "Dendrocopos major",
+      "original_latin_name": "Dendrocopos major",
+      "taxonomy_source": "Species 2000 China Node；中国动物主题数据库",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/2950ac256ae649569a3dacef5c2278a9",
+      "taxonomy_secondary_source_url": "http://zoology.especies.cn/search/ynbirds/list?search=Dendrocopos+major&sort=id&order=asc&limit=10&offset=0",
+      "taxonomy_match_status": "exact+genus-crosscheck",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-019",
@@ -389,11 +569,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1000,
-        1100,
-        1600
-      ]
+        918,
+        991,
+        1084,
+        1587
+      ],
+      "family_latin": "Muscicapidae",
+      "genus": "啸鸫属",
+      "genus_latin": "Myophonus",
+      "accepted_latin_name": "Myophonus caeruleus",
+      "original_latin_name": "Myophonus caeruleus",
+      "taxonomy_source": "Species 2000 China Node；中国动物主题数据库",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/6f879851758c4669992f9cdffd40b07c",
+      "taxonomy_secondary_source_url": "http://zoology.especies.cn/search/ynbirds/list?search=%E7%B4%AB%E5%95%B8%E9%B8%AB&sort=id&order=asc&limit=10&offset=0",
+      "taxonomy_match_status": "exact+genus-crosscheck",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-020",
@@ -408,9 +598,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1500,
-        1600
-      ]
+        1514,
+        1587
+      ],
+      "family_latin": "Muscicapidae",
+      "genus": "鸲属",
+      "genus_latin": "Tarsiger",
+      "accepted_latin_name": "Tarsiger cyanurus",
+      "original_latin_name": "Tarsiger cyanurus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/621857a78be64e9e8f8ba3057cd05c29",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-021",
@@ -425,11 +625,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        1000,
-        1400,
-        1600
-      ]
+        630,
+        991,
+        1423,
+        1587
+      ],
+      "family_latin": "Turdidae",
+      "genus": "地鸫属",
+      "genus_latin": "Zoothera",
+      "accepted_latin_name": "Zoothera aurea",
+      "original_latin_name": "Zoothera aurea",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/dbdeecd846ba4f6fb1465e0a2fb72d46",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-022",
@@ -444,9 +654,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        1100
-      ]
+        630,
+        1084
+      ],
+      "family_latin": "Turdidae",
+      "genus": "鸫属",
+      "genus_latin": "Turdus",
+      "accepted_latin_name": "Turdus hortulorum",
+      "original_latin_name": "Turdus hortulorum",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/e0ab65a0900c4c18b2319699ae3013b5",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-023",
@@ -461,8 +681,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Turdidae",
+      "genus": "鸫属",
+      "genus_latin": "Turdus",
+      "accepted_latin_name": "Turdus pallidus",
+      "original_latin_name": "Turdus pallidus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/f7fdc2beba5d41028454fdf82eade4a7",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-024",
@@ -477,8 +707,18 @@
       "endemic": true,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Turdidae",
+      "genus": "鸫属",
+      "genus_latin": "Turdus",
+      "accepted_latin_name": "Turdus mandarinus",
+      "original_latin_name": "Turdus mandarinus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/1639e026dc8444be99bc3a156a47a340",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-025",
@@ -493,8 +733,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Turdidae",
+      "genus": "鸫属",
+      "genus_latin": "Turdus",
+      "accepted_latin_name": "Turdus eunomus",
+      "original_latin_name": "Turdus eunomus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/36d24a6eefd245cdb52530787a8a3c37",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-026",
@@ -509,13 +759,23 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1000,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        918,
+        991,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "Corvidae",
+      "genus": "鸦属",
+      "genus_latin": "Corvus",
+      "accepted_latin_name": "Corvus macrorhynchos",
+      "original_latin_name": "Corvus macrorhynchos",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/3474bebc9a1c42f3a9c5849f5d83f342",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-027",
@@ -530,9 +790,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1100
-      ]
+        918,
+        1084
+      ],
+      "family_latin": "Corvidae",
+      "genus": "鸦属",
+      "genus_latin": "Corvus",
+      "accepted_latin_name": "Corvus corone",
+      "original_latin_name": "Corvus corone",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/40797c65432f4896ae8347aebc405c8c",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-028",
@@ -547,8 +817,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900
-      ]
+        918
+      ],
+      "family_latin": "Corvidae",
+      "genus": "蓝鹊属",
+      "genus_latin": "Urocissa",
+      "accepted_latin_name": "Urocissa erythroryncha",
+      "original_latin_name": "Urocissa erythroryncha",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/64141314ee3b4824844308fd220380eb",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-029",
@@ -563,11 +843,21 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1300,
-        1400,
-        1500
-      ]
+        918,
+        1293,
+        1423,
+        1514
+      ],
+      "family_latin": "Corvidae",
+      "genus": "松鸦属",
+      "genus_latin": "Garrulus",
+      "accepted_latin_name": "Garrulus glandarius",
+      "original_latin_name": "Garrulus glandarius",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/143bba0c34a24a00bf7ad9dc94c19444",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-030",
@@ -582,10 +872,20 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        900,
-        1500,
-        1600
-      ]
+        918,
+        1514,
+        1587
+      ],
+      "family_latin": "Leiothrichidae",
+      "genus": "噪鹛属",
+      "genus_latin": "Garrulax",
+      "accepted_latin_name": "Garrulax canorus",
+      "original_latin_name": "Garrulax canorus",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/deca8b203c614ffcb0b1c07b50b2711b",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-031",
@@ -600,9 +900,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        600,
-        1600
-      ]
+        630,
+        1587
+      ],
+      "family_latin": "Leiothrichidae",
+      "genus": "噪鹛属",
+      "genus_latin": "Pterorhinus",
+      "accepted_latin_name": "Pterorhinus pectoralis",
+      "original_latin_name": "Pterorhinus pectoralis",
+      "taxonomy_source": "Species 2000 China Node；中国动物主题数据库",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/b3e3bd3ca568478081fcf709f226f1ee",
+      "taxonomy_secondary_source_url": "http://zoology.especies.cn/search/ynbirds/list?search=%E9%BB%91%E9%A2%86%E5%99%AA%E9%B9%9B&sort=id&order=asc&limit=10&offset=0",
+      "taxonomy_match_status": "exact+genus-crosscheck",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-032",
@@ -617,8 +927,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Leiothrichidae",
+      "genus": "相思鸟属",
+      "genus_latin": "Leiothrix",
+      "accepted_latin_name": "Leiothrix lutea",
+      "original_latin_name": "Leiothrix lutea",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/374dad7f7b424d3eb9a282375ebb0007",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-033",
@@ -633,8 +953,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Timaliidae",
+      "genus": "钩嘴鹛属",
+      "genus_latin": "Pomatorhinus",
+      "accepted_latin_name": "Pomatorhinus ruficollis",
+      "original_latin_name": "Pomatorhinus ruficollis",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/5e61d7de1be64926bec831db52a22908",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-034",
@@ -649,12 +979,22 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        700,
-        900,
-        1100,
-        1300,
-        1600
-      ]
+        677,
+        918,
+        1084,
+        1293,
+        1587
+      ],
+      "family_latin": "Paridae",
+      "genus": "山雀属",
+      "genus_latin": "Parus",
+      "accepted_latin_name": "Parus minor",
+      "original_latin_name": "Parus minor",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/74230f2a9a1445379cbc5e6caec1246b",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-035",
@@ -669,9 +1009,19 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1500,
-        1600
-      ]
+        1514,
+        1587
+      ],
+      "family_latin": "Fringillidae",
+      "genus": "燕雀属",
+      "genus_latin": "Fringilla",
+      "accepted_latin_name": "Fringilla montifringilla",
+      "original_latin_name": "Fringilla montifringilla",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/cf4e53f6e00a4d2ab462a5920f072e60",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-036",
@@ -686,8 +1036,18 @@
       "endemic": false,
       "identified": true,
       "recorded_elevations_m": [
-        1600
-      ]
+        1587
+      ],
+      "family_latin": "Motacillidae",
+      "genus": "鹨属",
+      "genus_latin": "Anthus",
+      "accepted_latin_name": "Anthus hodgsoni",
+      "original_latin_name": "Anthus hodgsoni",
+      "taxonomy_source": "Species 2000 China Node",
+      "taxonomy_source_url": "http://www.sp2000.org.cn/species/show_species_details/cb8449241bd04585a24ff56e66a218ec",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "exact",
+      "taxonomy_query_date": "2026-12-09"
     },
     {
       "id": "sp-037",
@@ -702,17 +1062,27 @@
       "endemic": false,
       "identified": false,
       "recorded_elevations_m": [
-        600,
-        700,
-        900,
-        1000,
-        1100,
-        1200,
-        1300,
-        1400,
-        1500,
-        1600
-      ]
+        630,
+        677,
+        918,
+        991,
+        1084,
+        1166,
+        1293,
+        1423,
+        1514,
+        1587
+      ],
+      "family_latin": "",
+      "genus": "",
+      "genus_latin": "",
+      "accepted_latin_name": "",
+      "original_latin_name": "",
+      "taxonomy_source": "",
+      "taxonomy_source_url": "",
+      "taxonomy_secondary_source_url": "",
+      "taxonomy_match_status": "unmatched",
+      "taxonomy_query_date": ""
     }
   ]
 }

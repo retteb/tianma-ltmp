@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("compact navigation has 物种快照 without research results or footer", async ({ page }) => {
+test("compact navigation has 物种名录 without research results or footer", async ({ page }) => {
   await page.goto("./");
-  for (const label of ["首页", "数据探索", "影音记录", "物种快照"]) {
+  for (const label of ["首页", "数据探索", "影音记录", "物种名录"]) {
     await expect(page.locator(".desktop-nav").getByRole("link", { name: label, exact: true })).toBeVisible();
   }
   await expect(page.locator(".desktop-nav a")).toHaveCount(4);
@@ -24,17 +24,17 @@ test("active navigation highlights current and nested routes", async ({ page }) 
   await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("影音记录");
 
   await page.goto("./species/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种快照");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种名录");
 
   await page.goto("./species/sp-001/");
-  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种快照");
+  await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("物种名录");
 });
 
 test("species nav item opens the standalone species snapshot page", async ({ page }) => {
   await page.goto("./data/");
-  await page.locator(".desktop-nav").getByRole("link", { name: "物种快照", exact: true }).click();
+  await page.locator(".desktop-nav").getByRole("link", { name: "物种名录", exact: true }).click();
   await expect(page).toHaveURL(/\/species\/$/);
-  await expect(page.locator(".species-app")).toBeVisible();
+  await expect(page.locator(".species-catalog")).toBeVisible();
 });
 
 test("sticky header remains fixed at viewport top when scrolling", async ({ page }) => {
@@ -54,6 +54,13 @@ test("plot detail archives are linked from the homepage plot section", async ({ 
   await archiveLink.click();
   await expect(page).toHaveURL(/\/plots\/ttz-4\/$/);
   await expect(page.locator("main h1")).toContainText("1293米");
+});
+
+test("plot cards and archives omit associated species links", async ({ page }) => {
+  await page.goto("./#plots");
+  await expect(page.getByRole("link", { name: "查看关联物种", exact: true })).toHaveCount(0);
+  await page.goto("./plots/ttz-1/");
+  await expect(page.getByRole("link", { name: "查看关联物种", exact: true })).toHaveCount(0);
 });
 
 test("retired v1 routes redirect to the matching homepage section", async ({ page }) => {

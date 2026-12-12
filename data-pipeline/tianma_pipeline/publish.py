@@ -11,11 +11,15 @@ from .inventory import build_inventory
 from .environment import read_air_csv, read_soil_csv, environment_chunks
 from .growth import normalize_growth
 from .annual_growth import annual_species_growth
-from .species import read_species_documents
+from .species import align_recorded_elevations_to_plots, read_species_documents
+from .animal_taxonomy import enrich_animal_taxonomy, load_taxonomy_records
+from .bryophyte_taxonomy import enrich_bryophyte_taxonomy
+from .bryophyte_gradient import build_bryophyte_dataset, gbif_name_aliases, reconcile_bryophyte_taxonomy
+from .report_appendices import build_appendix_output, extract_appendices
 from .report import extract_report_findings
 from .media import publish_media
 from .field_media import publish_field_media
-from .gradient import publish_map_image, project_plot_locations, environment_gradient, animal_gradient, woody_diversity_from_rows, summarize_growth
+from .gradient import publish_map_image, project_plot_locations, environment_gradient, soil_gradient, animal_gradient, woody_diversity_from_rows, summarize_growth
 
 PROJECT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = PROJECT.parent
@@ -63,7 +67,12 @@ def publish(source: Path, local_preview: bool) -> dict:
     env_paths = environment_chunks(environment, output)
     growth = normalize_growth(pd.read_csv(source / "树木生长环监测数据/biweek-tree-dbh-2023-2025.csv"), lookup)
     write_json(output / "growth-annual.json", annual_species_growth(growth))
-    catalog = read_species_documents(source / "红外相机物种名录(202406-202606)")
+    catalog = align_recorded_elevations_to_plots(read_species_documents(source / "红外相机物种名录(202406-202606)"), plots)
+    taxonomy_records = load_taxonomy_records(
+        PROJECT / "sources/animal-taxonomy-sp2000.json",
+        PROJECT / "config/animal-taxonomy-overrides.csv",
+    )
+    catalog = enrich_animal_taxonomy(catalog, taxonomy_records)
     media = publish_media(PROJECT / "config/media-rights.csv", source / "红外相机物种照片(202406-202606)", PROJECT / "public/media", public_release=not local_preview)
     publish_field_media(source / "picture", PROJECT / "public/media")
     plot_data = []
@@ -76,6 +85,50 @@ def publish(source: Path, local_preview: bool) -> dict:
     write_json(output / "community.json", community(source))
     report_path = source / "天马国家级自然保护区海拔梯度长期观测平台生物多样性与树木生长监测研究报报告-20231127.docx"
     report_document = Document(report_path)
+    appendix_output = build_appendix_output(extract_appendices(report_document))
+    bryophyte_records = load_taxonomy_records(
+        PROJECT / "sources/bryophyte-taxonomy-sp2000.json",
+        PROJECT / "config/bryophyte-taxonomy-overrides.csv",
+    )
+    appendix_output["catalogs"]["bryophytes"] = enrich_bryophyte_taxonomy(
+        appendix_output["catalogs"]["bryophytes"], bryophyte_records,
+    )
+    bryophyte_records += json.loads((PROJECT / "sources/bryophyte-xlsx-taxonomy-sp2000.json").read_text(encoding="utf-8"))
+    bryophyte_aliases = gbif_name_aliases(
+        PROJECT / "sources/bryophyte-xlsx-gbif-matches.json",
+        appendix_output["catalogs"]["bryophytes"],
+    )
+    manual_aliases = pd.read_csv(PROJECT / "config/bryophyte-name-aliases.csv")
+    bryophyte_aliases.update(dict(zip(manual_aliases["xlsx_name"], manual_aliases["report_latin_name"])))
+    bryophyte_dataset = build_bryophyte_dataset(
+        pd.read_excel(source / "海拔梯度样地基础信息/bryophytes.xlsx", sheet_name="Mt. Dabie"),
+        plots,
+        appendix_output["catalogs"]["bryophytes"],
+        bryophyte_records,
+        bryophyte_aliases,
+    )
+    appendix_output["catalogs"]["bryophytes"] = bryophyte_dataset["catalog"]
+    appendix_output["catalogs"]["bryophytes"] = reconcile_bryophyte_taxonomy(
+        appendix_output["catalogs"]["bryophytes"],
+        PROJECT / "sources/bryophyte-xlsx-gbif-matches.json",
+        PROJECT / "sources/bryophyte-xlsx-iplant-genera.json",
+    )
+    write_json(output / "plant-catalogs.json", appendix_output["catalogs"])
+    write_json(output / "functional-traits.json", appendix_output["functional_traits"])
+    extraction_report = {
+        **appendix_output["report"],
+        "animal_taxonomy_review": [
+            {"id": taxon.id, "name": taxon.name, "status": taxon.taxonomy_match_status}
+            for taxon in catalog.taxa
+            if taxon.taxonomy_match_status not in {"exact", "exact+genus-crosscheck"}
+        ],
+        "bryophyte_taxonomy_review": [
+            {"name": record["name"], "latin_name": record["latin_name"], "status": record["taxonomy_match_status"]}
+            for record in appendix_output["catalogs"]["bryophytes"]
+            if record["taxonomy_match_status"] in {"partial", "unmatched"}
+        ],
+    }
+    write_json(artifacts / "appendix-extraction-report.json", extraction_report)
     woody_rows = [[cell.text.strip() for cell in row.cells] for row in report_document.tables[1].rows]
     map_blip = report_document.paragraphs[46]._p.xpath(".//a:blip")[0]
     map_part = report_document.part.related_parts[map_blip.get(qn("r:embed"))]
@@ -101,8 +154,10 @@ def publish(source: Path, local_preview: bool) -> dict:
         "woody_diversity": woody_diversity_from_rows(woody_rows),
         "animals": animal_gradient(catalog.public_dict()["taxa"]),
         "environment": environment_gradient(environment_frame),
+        "soil": soil_gradient(environment_frame),
+        "bryophytes": bryophyte_dataset["gradient"],
         "growth": summarize_growth(growth),
-        "sources": {"vegetation": "2019年固定样地档案及2023年研究报告", "woody": "2023年研究报告表2", "animals": "按资料目录标注：2024年6月—2026年6月；地面活动鸟类按地面红外相机拍摄记录统计", "environment": "ENV_info.xlsx与2023年研究报告附录5（报告汇总期）", "growth": "2023—2025年双周胸径实测记录；速率纳入所有至少两次测量个体；物候仅对年增量>0.05cm的个体采用Richards Logistic拟合并提取5%和95%日期"}
+        "sources": {"vegetation": "2019年固定样地档案及2023年研究报告", "woody": "2023年研究报告表2", "animals": "按资料目录标注：2024年6月—2026年6月；地面活动鸟类按地面红外相机拍摄记录统计", "environment": "ENV_info.xlsx与2023年研究报告附录5（报告汇总期）", "soil": "ENV_info.xlsx与2023年研究报告土壤理化指标汇总", "bryophytes": "bryophytes.xlsx物种名及10个海拔梯度的0/1分布矩阵", "growth": "2023—2025年双周胸径实测记录；速率纳入所有至少两次测量个体；物候仅对年增量>0.05cm的个体采用Richards Logistic拟合并提取5%和95%日期"}
     }
     write_json(output / "gradient.json", gradient_data)
     findings = extract_report_findings(report_path)

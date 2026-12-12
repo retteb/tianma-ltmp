@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL;
   <section class="section">
     <div class="container">
       <nav class="breadcrumb" aria-label="页面路径">
-        <a href={pageUrl("/species/", base)}>← 返回物种快照</a>
+        <a href={pageUrl("/media/#camera-species", base)}>← 返回红外相机物种快照</a>
       </nav>
 
       <div class="species-detail">
@@ -45,7 +45,15 @@ const base = import.meta.env.BASE_URL;
           <dl>
             <div>
               <dt>类群</dt>
-              <dd>{taxon.group} · {taxon.order} · {taxon.family}</dd>
+              <dd>{taxon.group} · {taxon.order}</dd>
+            </div>
+            <div class="species-detail-taxonomy">
+              <dt>科</dt>
+              <dd>{taxon.family} / <i>{taxon.family_latin}</i></dd>
+            </div>
+            <div class="species-detail-taxonomy">
+              <dt>属</dt>
+              <dd>{taxon.genus} / <i>{taxon.genus_latin}</i></dd>
             </div>
             <div>
               <dt>国家保护等级</dt>
@@ -71,6 +79,7 @@ const base = import.meta.env.BASE_URL;
             </div>
           </dl>
           <p class="species-disclaimer">本页说明红外相机名录中的记录，不表示个体数量、种群密度或精确活动位置。</p>
+          <p class="taxonomy-source"><a href={taxon.taxonomy_source_url} target="_blank" rel="noreferrer">分类信息来源：{taxon.taxonomy_source}</a>{taxon.taxonomy_secondary_source_url && <>；<a href={taxon.taxonomy_secondary_source_url} target="_blank" rel="noreferrer">属名交叉核对来源</a></>}</p>
           <div class="actions">
             <a class="button secondary" href={pageUrl("/#results", base)}>查看海拔梯度动物分布</a>
           </div>

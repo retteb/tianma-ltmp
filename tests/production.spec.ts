@@ -6,7 +6,7 @@ for (const path of ["./", "./plots/ttz-1/", "./data/", "./species/", "./media/",
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
 });
 test("published species images load and have alternative text", async ({ page }) => {
-  await page.goto("./species/");
+  await page.goto("./media/#camera-species");
   const images = page.locator(".species-card img");
   expect(await images.count()).toBe(34);
   for (let index = 0; index < await images.count(); index++) {

@@ -6,8 +6,10 @@
     "vegetation",
     "map_points",
     "woody_diversity",
+    "bryophytes",
     "animals",
     "environment",
+    "soil",
     "growth",
     "sources"
   ],
@@ -122,6 +124,85 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1
+          }
+        }
+      }
+    },
+    "bryophytes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elevations",
+        "species"
+      ],
+      "properties": {
+        "elevations": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "plot_id",
+              "elevation",
+              "recorded_elevation_m",
+              "richness"
+            ],
+            "properties": {
+              "plot_id": {
+                "type": "string",
+                "pattern": "^TTZ-(10|[1-9])$"
+              },
+              "elevation": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "recorded_elevation_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "richness": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "species": {
+          "type": "array",
+          "minItems": 171,
+          "maxItems": 171,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "latin_name",
+              "presence"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "latin_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "presence": {
+                "type": "array",
+                "minItems": 10,
+                "maxItems": 10,
+                "items": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
           }
         }
       }
@@ -265,6 +346,8 @@
         "woody",
         "animals",
         "environment",
+        "soil",
+        "bryophytes",
         "growth"
       ],
       "properties": {
@@ -287,6 +370,68 @@
         "growth": {
           "type": "string",
           "minLength": 1
+        },
+        "soil": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bryophytes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "soil": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elevation",
+          "ph",
+          "total_nitrogen",
+          "total_phosphorus",
+          "organic_carbon",
+          "total_potassium",
+          "ammonium_nitrogen",
+          "nitrate_nitrogen"
+        ],
+        "properties": {
+          "elevation": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "ph": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 14
+          },
+          "total_nitrogen": {
+            "type": "number",
+            "minimum": 0
+          },
+          "total_phosphorus": {
+            "type": "number",
+            "minimum": 0
+          },
+          "organic_carbon": {
+            "type": "number",
+            "minimum": 0
+          },
+          "total_potassium": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ammonium_nitrogen": {
+            "type": "number",
+            "minimum": 0
+          },
+          "nitrate_nitrogen": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     }

@@ -30,6 +30,13 @@ def test_growth_schema_rejects_additional_raw_identifiers():
     with pytest.raises(ValidationError):
         validate([{**record, "Tree_ID": "T1-1"}], schema("growth.schema.json"))
 
+
+def test_species_schema_requires_taxonomy_provenance_fields():
+    record = data("species.json")["taxa"][0]
+    record.pop("taxonomy_source_url")
+    with pytest.raises(ValidationError):
+        validate(record, schema("species.schema.json")["properties"]["taxa"]["items"])
+
 def test_growth_release_contains_only_annual_summary_and_no_raw_directory():
     assert (ROOT / "public/data/growth-annual.json").exists()
     assert not (ROOT / "public/data/growth").exists()

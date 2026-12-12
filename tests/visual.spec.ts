@@ -25,7 +25,7 @@ test("mobile monitoring cards and photos use compact two-column grids", async ({
 
 test("species gallery uses four columns on desktop and two on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("./species/");
+  await page.goto("./media/#camera-species");
   expect(await page.locator(".species-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.locator(".species-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);

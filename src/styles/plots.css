@@ -578,3 +578,11 @@
     font-size: 22px;
   }
 }
+
+
+.functional-trait-explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.trait-section { min-width: 0; }
+.trait-pca-summary { color: var(--muted); font-size: 13px; }
+.trait-table-details { width: 100%; }
+.trait-table { min-width: 1050px; }
+.trait-table td:first-child { color: var(--forest); font-weight: 600; }

@@ -7,10 +7,12 @@ export default function SpeciesFilter({
   taxa,
   media,
   plots,
+  lockedGroup,
 }: {
   taxa: Taxon[];
   media: MediaRecord[];
   plots: Plot[];
+  lockedGroup?: "鸟类" | "兽类";
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [grade, setGrade] = useState("");
@@ -44,7 +46,8 @@ export default function SpeciesFilter({
     safeReplaceUrl(url);
   }, [plot, grade, group, query]);
 
-  const identifiedTaxa = taxa.filter((taxon) => taxon.identified);
+  const effectiveGroup = lockedGroup ?? group;
+  const identifiedTaxa = taxa.filter((taxon) => taxon.identified && (!lockedGroup || taxon.group === lockedGroup));
   const activePlot = plots.find((item) => item.id === plot);
   const hasFilters = Boolean(query || group || grade || plot);
 
@@ -52,10 +55,10 @@ export default function SpeciesFilter({
     return (
       taxon.identified &&
       (!grade || taxon.national_grade === grade) &&
-      (!group || taxon.group === group) &&
-      (!query || `${taxon.name} ${taxon.latin_name}`.toLowerCase().includes(query.toLowerCase())) &&
+      (!effectiveGroup || taxon.group === effectiveGroup) &&
+      (!query || `${taxon.name} ${taxon.latin_name} ${taxon.family} ${taxon.family_latin} ${taxon.genus} ${taxon.genus_latin}`.toLowerCase().includes(query.toLowerCase())) &&
       (!activePlot ||
-        taxon.recorded_elevations_m.includes(Math.round(activePlot.standard_elevation_m / 100) * 100))
+        taxon.recorded_elevations_m.includes(Math.round(activePlot.standard_elevation_m)))
     );
   }
 
@@ -79,14 +82,14 @@ export default function SpeciesFilter({
             placeholder="中文名或拉丁名"
           />
         </label>
-        <label>
+        {!lockedGroup && <label>
           类群
           <select value={group} onChange={(e) => setGroup(e.target.value)}>
             <option value="">全部类群</option>
             <option>兽类</option>
             <option>鸟类</option>
           </select>
-        </label>
+        </label>}
         <label>
           保护等级
           <select value={grade} onChange={(e) => setGrade(e.target.value)}>
@@ -121,9 +124,7 @@ export default function SpeciesFilter({
 
       {activePlot && (
         <p className="chart-caption">
-          正在显示与{activePlot.id}近似海拔层级（样地{Math.round(activePlot.standard_elevation_m)}
-          米／相机约{Math.round(activePlot.standard_elevation_m / 100) * 100}
-          米）有关的相机记录；不表示同一地理位置。
+          正在显示{activePlot.id}样地（海拔{Math.round(activePlot.standard_elevation_m)}米）内的相机记录。
         </p>
       )}
 
@@ -150,6 +151,7 @@ export default function SpeciesFilter({
                 </div>
                 <h3>{taxon.name}</h3>
                 <p className="latin">{taxon.latin_name || "分类鉴定待完善"}</p>
+                <p className="taxonomy">科：{taxon.family} / <i>{taxon.family_latin}</i><br />属：{taxon.genus} / <i>{taxon.genus_latin}</i></p>
                 <p className="elevations">
                   {taxon.recorded_elevations_m.length
                     ? `记录海拔：${taxon.recorded_elevations_m.join("、")} m`

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MapPoint, Plot } from "../../types";
 import PlotMap from "./PlotMap";
-import { dataHref, parsePlotQuery, plotDetailHref, safeReplaceUrl, speciesHref } from "../../lib/queryState";
+import { dataHref, parsePlotQuery, plotDetailHref, safeReplaceUrl } from "../../lib/queryState";
 
 export default function ElevationExplorer({ plots, points }: { plots: Plot[]; points: MapPoint[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -60,9 +60,6 @@ export default function ElevationExplorer({ plots, points }: { plots: Plot[]; po
           </a>
           <a className="button secondary" href={plotDetailHref(plot.id)}>
             样地档案
-          </a>
-          <a className="button secondary" href={speciesHref(plot.id)}>
-            查看关联物种
           </a>
         </div>
       </article>

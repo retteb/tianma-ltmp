@@ -54,3 +54,17 @@ test("media page uses two columns on mobile without horizontal overflow", async 
     expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
   }
 });
+
+test("media page hosts the original camera species snapshot with filters", async ({ page }) => {
+  await page.goto("./media/#camera-species");
+  await expect(page.locator(".species-app")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.getByRole("heading", { name: "红外相机物种快照", exact: true })).toBeVisible();
+  await expect(page.locator(".species-card:visible")).toHaveCount(36);
+  await page.getByLabel("类群").selectOption("兽类");
+  await expect(page.locator(".species-card:visible")).toHaveCount(13);
+  await page.getByLabel("保护等级").selectOption("一级");
+  await expect(page.locator(".species-card:visible")).toHaveCount(1);
+  await page.getByRole("button", { name: "重置筛选" }).click();
+  await page.getByLabel("类群").selectOption("鸟类");
+  await expect(page.locator(".species-card:visible")).toHaveCount(23);
+});

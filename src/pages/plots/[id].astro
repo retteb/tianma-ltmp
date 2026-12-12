@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { pageUrl } from "../../config/site";
-import { dataHref, plotDetailHref, plotHref, speciesHref } from "../../lib/queryState";
+import { dataHref, plotDetailHref, plotHref } from "../../lib/queryState";
 import type { Plot } from "../../types";
 import plots from "../../../public/data/plots.json";
 import community from "../../../public/data/community.json";
@@ -64,7 +64,6 @@ const sortedSpecies = [...stand.species].sort((a, b) => b.basal_area_m2 - a.basa
         </p>
         <div class="actions">
           <a class="button" href={dataHref(plot.id)}>查看监测数据</a>
-          <a class="button secondary" href={speciesHref(plot.id)}>查看关联物种</a>
           <a class="button secondary" href={plotHref(plot.id)}>在地图中定位</a>
         </div>
       </div>

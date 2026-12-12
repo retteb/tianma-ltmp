@@ -48,10 +48,6 @@ export function dataHref(id: string): string {
   return `${clientUrl("/data/", base())}?plot=${encodeURIComponent(id)}`;
 }
 
-export function speciesHref(id: string): string {
-  return `${clientUrl("/species/", base())}?plot=${encodeURIComponent(id)}`;
-}
-
 export function safeReplaceUrl(url: URL): void {
   try {
     window.history.replaceState({}, "", url);

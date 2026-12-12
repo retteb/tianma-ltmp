@@ -30,7 +30,17 @@
           "group",
           "national_grade",
           "identified",
-          "recorded_elevations_m"
+          "recorded_elevations_m",
+          "family_latin",
+          "genus",
+          "genus_latin",
+          "accepted_latin_name",
+          "original_latin_name",
+          "taxonomy_source",
+          "taxonomy_source_url",
+          "taxonomy_secondary_source_url",
+          "taxonomy_match_status",
+          "taxonomy_query_date"
         ],
         "properties": {
           "id": {
@@ -56,6 +66,36 @@
             "items": {
               "type": "integer"
             }
+          },
+          "family_latin": {
+            "type": "string"
+          },
+          "genus": {
+            "type": "string"
+          },
+          "genus_latin": {
+            "type": "string"
+          },
+          "accepted_latin_name": {
+            "type": "string"
+          },
+          "original_latin_name": {
+            "type": "string"
+          },
+          "taxonomy_source": {
+            "type": "string"
+          },
+          "taxonomy_source_url": {
+            "type": "string"
+          },
+          "taxonomy_secondary_source_url": {
+            "type": "string"
+          },
+          "taxonomy_match_status": {
+            "type": "string"
+          },
+          "taxonomy_query_date": {
+            "type": "string"
           }
         }
       }

@@ -217,52 +217,52 @@
   ],
   "animals": [
     {
-      "elevation": 600,
+      "elevation": 630,
       "mammals": 10,
       "terrestrial_birds": 5
     },
     {
-      "elevation": 700,
+      "elevation": 677,
       "mammals": 9,
       "terrestrial_birds": 2
     },
     {
-      "elevation": 900,
+      "elevation": 918,
       "mammals": 10,
       "terrestrial_birds": 8
     },
     {
-      "elevation": 1000,
+      "elevation": 991,
       "mammals": 10,
       "terrestrial_birds": 4
     },
     {
-      "elevation": 1100,
+      "elevation": 1084,
       "mammals": 10,
       "terrestrial_birds": 5
     },
     {
-      "elevation": 1200,
+      "elevation": 1166,
       "mammals": 10,
       "terrestrial_birds": 1
     },
     {
-      "elevation": 1300,
+      "elevation": 1293,
       "mammals": 7,
       "terrestrial_birds": 4
     },
     {
-      "elevation": 1400,
+      "elevation": 1423,
       "mammals": 8,
       "terrestrial_birds": 5
     },
     {
-      "elevation": 1500,
+      "elevation": 1514,
       "mammals": 7,
       "terrestrial_birds": 7
     },
     {
-      "elevation": 1600,
+      "elevation": 1587,
       "mammals": 8,
       "terrestrial_birds": 16
     }
@@ -319,6 +319,2910 @@
       "relative_humidity": 84.0
     }
   ],
+  "soil": [
+    {
+      "elevation": 630.0,
+      "ph": 4.1875,
+      "total_nitrogen": 0.2675,
+      "total_phosphorus": 0.37175,
+      "organic_carbon": 3.3675,
+      "total_potassium": 2.305,
+      "ammonium_nitrogen": 4.579149461,
+      "nitrate_nitrogen": 8.49504409525
+    },
+    {
+      "elevation": 677.0,
+      "ph": 4.8175,
+      "total_nitrogen": 0.165,
+      "total_phosphorus": 0.3915,
+      "organic_carbon": 2.0325,
+      "total_potassium": 2.85,
+      "ammonium_nitrogen": 2.1732782455,
+      "nitrate_nitrogen": 7.110909336
+    },
+    {
+      "elevation": 918.0,
+      "ph": 4.6425,
+      "total_nitrogen": 0.2075,
+      "total_phosphorus": 0.4775,
+      "organic_carbon": 3.3675,
+      "total_potassium": 2.39,
+      "ammonium_nitrogen": 6.853639271,
+      "nitrate_nitrogen": 2.4388418245
+    },
+    {
+      "elevation": 991.0,
+      "ph": 3.875,
+      "total_nitrogen": 0.5275,
+      "total_phosphorus": 0.7905,
+      "organic_carbon": 6.9875,
+      "total_potassium": 1.9475,
+      "ammonium_nitrogen": 4.41758565325,
+      "nitrate_nitrogen": 9.116462432
+    },
+    {
+      "elevation": 1084.0,
+      "ph": 4.42,
+      "total_nitrogen": 0.4475,
+      "total_phosphorus": 0.45875,
+      "organic_carbon": 7.7375,
+      "total_potassium": 2.2825,
+      "ammonium_nitrogen": 9.89277159025,
+      "nitrate_nitrogen": 4.21800259825
+    },
+    {
+      "elevation": 1166.0,
+      "ph": 4.135,
+      "total_nitrogen": 0.5225,
+      "total_phosphorus": 0.54625,
+      "organic_carbon": 7.72,
+      "total_potassium": 2.4975,
+      "ammonium_nitrogen": 7.074903726,
+      "nitrate_nitrogen": 8.241149238
+    },
+    {
+      "elevation": 1293.0,
+      "ph": 4.5625,
+      "total_nitrogen": 0.6775,
+      "total_phosphorus": 0.60675,
+      "organic_carbon": 11.1175,
+      "total_potassium": 1.8175,
+      "ammonium_nitrogen": 13.106686035,
+      "nitrate_nitrogen": 5.17257214625
+    },
+    {
+      "elevation": 1423.0,
+      "ph": 4.53,
+      "total_nitrogen": 0.295,
+      "total_phosphorus": 0.2995,
+      "organic_carbon": 4.37,
+      "total_potassium": 2.58,
+      "ammonium_nitrogen": 4.65363230525,
+      "nitrate_nitrogen": 4.02449065175
+    },
+    {
+      "elevation": 1514.0,
+      "ph": 4.0275,
+      "total_nitrogen": 0.5675,
+      "total_phosphorus": 0.5715,
+      "organic_carbon": 10.3225,
+      "total_potassium": 2.3375,
+      "ammonium_nitrogen": 10.37013936525,
+      "nitrate_nitrogen": 6.132426917
+    },
+    {
+      "elevation": 1587.0,
+      "ph": 4.07,
+      "total_nitrogen": 0.425,
+      "total_phosphorus": 0.7405,
+      "organic_carbon": 6.255,
+      "total_potassium": 2.41,
+      "ammonium_nitrogen": 6.07966730875,
+      "nitrate_nitrogen": 5.04047673
+    }
+  ],
+  "bryophytes": {
+    "elevations": [
+      {
+        "plot_id": "TTZ-10",
+        "elevation": 630.22,
+        "recorded_elevation_m": 647,
+        "richness": 14
+      },
+      {
+        "plot_id": "TTZ-9",
+        "elevation": 676.74,
+        "recorded_elevation_m": 692,
+        "richness": 41
+      },
+      {
+        "plot_id": "TTZ-8",
+        "elevation": 917.89,
+        "recorded_elevation_m": 922,
+        "richness": 41
+      },
+      {
+        "plot_id": "TTZ-7",
+        "elevation": 990.52,
+        "recorded_elevation_m": 1016,
+        "richness": 48
+      },
+      {
+        "plot_id": "TTZ-6",
+        "elevation": 1084.2,
+        "recorded_elevation_m": 1100,
+        "richness": 54
+      },
+      {
+        "plot_id": "TTZ-5",
+        "elevation": 1165.9,
+        "recorded_elevation_m": 1200,
+        "richness": 30
+      },
+      {
+        "plot_id": "TTZ-4",
+        "elevation": 1293.34,
+        "recorded_elevation_m": 1300,
+        "richness": 44
+      },
+      {
+        "plot_id": "TTZ-3",
+        "elevation": 1422.56,
+        "recorded_elevation_m": 1420,
+        "richness": 32
+      },
+      {
+        "plot_id": "TTZ-2",
+        "elevation": 1513.84,
+        "recorded_elevation_m": 1510,
+        "richness": 35
+      },
+      {
+        "plot_id": "TTZ-1",
+        "elevation": 1586.55,
+        "recorded_elevation_m": 1586,
+        "richness": 34
+      }
+    ],
+    "species": [
+      {
+        "name": "南亚顶鳞苔",
+        "latin_name": "Acrolejeunea sandvicensis (Gottsche) Steph.",
+        "presence": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "卷叶丛本藓",
+        "latin_name": "Anoectangium thomsonii Mitt.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "暗绿多枝藓",
+        "latin_name": "Anomodon tristis (Ces.) Sull. & Lesq.",
+        "presence": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "狭叶仙鹤藓",
+        "latin_name": "Atrichum angustatum (Brid.) Bruch & Schimp.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "睫毛苔",
+        "latin_name": "Blepharostoma trichophyllum (L.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "短月藓",
+        "latin_name": "Brachymenium nepalense Hook.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "多褶青藓",
+        "latin_name": "Brachythecium buchananii (Hook.) A. Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "尖叶青藓",
+        "latin_name": "Brachythecium coreanum Cardot",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "毛尖青藓",
+        "latin_name": "Brachythecium piligerum Cardot",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "卵叶青藓",
+        "latin_name": "Brachythecium rutabulum (Hedw.) Schimp.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "曲背藓",
+        "latin_name": "Brideliella wahlenbergii (Brid.) Fedosov, M. Stech & Ignatov",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "锦藓",
+        "latin_name": "Brittonodoxa subpinnata (Brid.) W.R. Buck, P.E.A.S. Câmara & Carv.-Silva",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "白氏藓",
+        "latin_name": "Brothera leana (Sull.) Müll. Hal.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "赤茎小锦藓",
+        "latin_name": "Brotherella erythrocaulis (Mitt.) M. Fleisch.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "多毛细羽藓",
+        "latin_name": "Bryochenea vestitissima (Besch.) Touw",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "直叶灰藓",
+        "latin_name": "Buckia vaucheri (Lesq.) D. Ríos, M. T. Gallego & J. Guerra",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "刺茎拟大萼苔",
+        "latin_name": "Cephaloziella spinicaulis Douin",
+        "presence": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "波边毛口藓",
+        "latin_name": "Chionoloma tenuirostre (Hook. & Taylor) M. Alonso, M.J. Cano & J.A. Jiménez",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "拟疣鳞苔",
+        "latin_name": "Cololejeunea raduliloba Steph.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "暗色蛇苔",
+        "latin_name": "Conocephalum salebrosum Szweyk., Buczk. & Odrzyk.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Cryptolophocolea",
+        "latin_name": "Cryptolophocolea compacta (Mitt.) L. Söderstr.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "平叶梳藓",
+        "latin_name": "Ctenidium homalophyllum Broth. & Yasuda ex Ihsiba",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "梳藓",
+        "latin_name": "Ctenidium molluscum (Hedw.) Mitt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "小曲尾藓",
+        "latin_name": "Dicranella amplexans (Mitt.) A. Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "多形小曲尾藓",
+        "latin_name": "Dicranella heteromalla (Hedw.) Schimp.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "粗叶青毛藓",
+        "latin_name": "Dicranodontium asperulum (Mitt.) Broth.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "棕色曲尾藓",
+        "latin_name": "Dicranum fuscescens Turner",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "钩叶曲尾藓",
+        "latin_name": "Dicranum hamulosum Mitt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "曲尾藓",
+        "latin_name": "Dicranum scoparium Hedw.",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "黄丛枝藓",
+        "latin_name": "Dilutineuron canaliculatum (Mitt. ex Cardot) Bednarek-Ochyra & Ochyra",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "对叶藓",
+        "latin_name": "Distichium capillaceum (Hedw.) Bruch & Schimp.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "牛毛藓",
+        "latin_name": "Ditrichum heteromallum (Hedw.) E. Britton",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "镰刀藓直叶变种",
+        "latin_name": "Drepanocladus polycarpos (Blandow ex Voit) Warnst.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "淡叶偏蒴藓",
+        "latin_name": "Ectropothecium dealbatum (Reinw. & Hornsch.) A. Jaeger",
+        "presence": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "柱蒴绢藓",
+        "latin_name": "Entodon challengeri (Paris) Cardot",
+        "presence": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "绢藓",
+        "latin_name": "Entodon cladorrhizans (Hedw.) Müll. Hal.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "螺叶藓",
+        "latin_name": "Entodon conchophyllus Cardot",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "贡山绢藓",
+        "latin_name": "Entodon kungshanensis R. L. Hu",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "长叶绢藓",
+        "latin_name": "Entodon longifolius (Müll. Hal.) A. Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "深绿绢藓",
+        "latin_name": "Entodon luridus (Griff.) A. Jaeger",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "长柄绢藓",
+        "latin_name": "Entodon macropodus (Hedw.) Müll. Hal.",
+        "presence": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短柄绢藓",
+        "latin_name": "Entodon prorepens (Mitt.) A.Jaeger",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "薄叶绢藓",
+        "latin_name": "Entodon scariosus Renauld & Cardot",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "亚美绢藓",
+        "latin_name": "Entodon sullivantii (Müll. Hal.) Lindb.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "八齿碎米藓",
+        "latin_name": "Fabronia ciliaris (Brid.) Brid.",
+        "presence": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "小粗疣藓",
+        "latin_name": "Fauriella tenerrima Broth.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "卷叶凤尾藓",
+        "latin_name": "Fissidens dubius P. Beauv.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "裸萼凤尾藓",
+        "latin_name": "Fissidens gymnogynus Besch.",
+        "presence": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "内卷凤尾藓",
+        "latin_name": "Fissidens involutus Wilson ex Mitt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "网孔凤尾藓",
+        "latin_name": "Fissidens polypodioides Hedw.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "鳞叶凤尾藓",
+        "latin_name": "Fissidens taxifolius Hedw.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "曲枝平藓",
+        "latin_name": "Forsstroemia flexiramea (Cardot) Enroth",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短肋残齿藓",
+        "latin_name": "Forsstroemia goughiana (Mitt.) S. Olsson, Enroth & D. Quandt",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短齿残齿藓",
+        "latin_name": "Forsstroemia yezoana (Besch.) S. Olsson, Enroth & D. Quandt",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "青山耳叶苔",
+        "latin_name": "Frullania aoshimensis Horik.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "细茎耳叶苔",
+        "latin_name": "Frullania bolanderi Austin",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "达呼里耳叶苔",
+        "latin_name": "Frullania davurica Hampe ex Gottsche, Lindenb. & Nees",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "钩瓣耳叶苔",
+        "latin_name": "Frullania hamatiloba Steph.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "石生耳叶苔",
+        "latin_name": "Frullania inflata Gottsche",
+        "presence": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "羊角耳叶苔",
+        "latin_name": "Frullania monocera (Hook. f. & Taylor) Gottsche, Lindenb. & Nees",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "盔瓣耳叶苔",
+        "latin_name": "Frullania muscicola Steph.",
+        "presence": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "欧叶耳叶苔",
+        "latin_name": "Frullania tamarisci (L.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "硬叶耳叶苔",
+        "latin_name": "Frullania valida Steph.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东亚高领藓",
+        "latin_name": "Glyphomitrium warburgii (Broth.) Cardot",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "平肋粗枝藓",
+        "latin_name": "Gollania neckerella (Müll. Hal.) Broth.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "皱叶粗枝藓",
+        "latin_name": "Gollania ruginosa (Mitt.) Broth.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "卷叶紫萼藓",
+        "latin_name": "Grimmia incurva Schwägr.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "毛尖紫萼藓",
+        "latin_name": "Grimmia pilifera P. Beauv.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "厚壁紫萼藓",
+        "latin_name": "Grimmia reflexidens Müll. Hal.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "叶小羽藓",
+        "latin_name": "Haplocladium angustifolium (Hampe & Müll. Hal.) Broth.",
+        "presence": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "细叶小羽藓",
+        "latin_name": "Haplocladium microphyllum (Sw. ex Hedw.) Müll. Hal.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "羊角藓",
+        "latin_name": "Herpetineuron toccoae (Sull. & Lesq.) Cardot",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "双齿异萼苔",
+        "latin_name": "Heteroscyphus coalitus (Hook.) Schiffn.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "叉齿异萼苔",
+        "latin_name": "Heteroscyphus lophocoleoides S. Hatt.",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "斜蒴藓",
+        "latin_name": "Homalothecium lutescens (Hedw.) H. Rob.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东亚毛灰藓",
+        "latin_name": "Homomallium connexum (Cardot) Broth.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "毛灰藓",
+        "latin_name": "Homomallium incurvatum (Schrad. ex Brid.) Loeske",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "华中毛灰藓",
+        "latin_name": "Homomallium plagiangium (Müll. Hal.) Broth.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尖叶油藓",
+        "latin_name": "Hookeria acutifolia Hook. & Grev.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "灰藓",
+        "latin_name": "Hypnum cupressiforme Hedw.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "钝头鳞叶藓",
+        "latin_name": "Isodrepanium arcuatum (Besch. & Sande Lac) J.J.Wang et Y.Jia",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "淡色同叶藓",
+        "latin_name": "Isopterygium albescens (Hook.) A.Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "拟无毛藓",
+        "latin_name": "Juratzkaeella sinensis (M. Fleisch. ex Broth.) W. R. Buck",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "日本细鳞苔",
+        "latin_name": "Lejeunea japonica Mitt.",
+        "presence": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "暗绿细鳞苔",
+        "latin_name": "Lejeunea obscura Mitt.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "小叶细鳞苔",
+        "latin_name": "Lejeunea parva (S. Hatt.) Mizut.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "多毛藓",
+        "latin_name": "Lescuraea mutabilis (Brid.) Lindb. ex I. Hagen",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "白发藓",
+        "latin_name": "Leucobryum glaucum (Hedw.) Ångstr.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "细枝藓",
+        "latin_name": "Lindbergia brachyptera (Mitt.) Kindb.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Lophocolea bidentata",
+        "latin_name": "Lophocolea bidentata (L.) Dumort.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "异叶齿萼苔",
+        "latin_name": "Lophocolea heterophylla (Schrad.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "芽胞齿萼苔",
+        "latin_name": "Lophocolea minor Nees",
+        "presence": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "狭尖叉苔",
+        "latin_name": "Metzgeria consanguinea Schiffn.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "叉苔",
+        "latin_name": "Metzgeria furcata (L.) Corda",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "林氏叉苔",
+        "latin_name": "Metzgeria lindbergii Schiffn.",
+        "presence": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "斑叶细鳞苔",
+        "latin_name": "Microlejeunea punctiformis (Taylor) Steph.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "瓦叶藓",
+        "latin_name": "Miyabea fruticella (Mitt.) Broth.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "提灯藓",
+        "latin_name": "Mnium hornum Hedw.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "平肋提灯藓",
+        "latin_name": "Mnium lycopodioides Schwägr.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "具缘提灯藓",
+        "latin_name": "Mnium marginatum (Dicks.) P. Beauv.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "鼠尾藓",
+        "latin_name": "Myuroclada maximowiczii (G. G. Borshch.) Steere & W. B. Schofield",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "平藓",
+        "latin_name": "Neckera pennata Hedw.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "翠平藓",
+        "latin_name": "Neckera perpinnata Cardot & Thér.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "合叶裂齿苔",
+        "latin_name": "Odontoschisma denudatum (Mart.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短枝褶藓",
+        "latin_name": "Okamuraea brachydictyon (Cardot) Nog.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "长枝褶藓",
+        "latin_name": "Okamuraea hakoniensis (Mitt.) Broth.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "丛生木灵藓",
+        "latin_name": "Orthotrichum consobrinum Cardot",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "无疣同蒴藓",
+        "latin_name": "Oticodium laevisetum (Sande Lac.) Huttunen, Hedenäs & Ignatov",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "褶叶藓",
+        "latin_name": "Palamocladium leskeoides (Hook.) E. Britton",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "立碗藓",
+        "latin_name": "Physcomitrium sphaericum (C. Ludw.) Brid.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "齿萼羽苔",
+        "latin_name": "Plagiochila hakkodensis Steph.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "卵叶羽苔",
+        "latin_name": "Plagiochila ovalifolia Mitt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "刺叶羽苔",
+        "latin_name": "Plagiochila sciophila Nees ex Lindenb.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "全缘匐灯藓",
+        "latin_name": "Plagiomnium integrum (Bosch & Sande Lac.) T.J. Kop.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "侧枝匐灯藓",
+        "latin_name": "Plagiomnium maximoviczii (Lindb.) T. J. Kop.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "钝叶匐灯藓",
+        "latin_name": "Plagiomnium rostratum (Schrad.) T.J. Kop.",
+        "presence": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "圆条棉藓",
+        "latin_name": "Plagiothecium cavifolium (Brid.) Z. Iwats.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "直叶棉藓",
+        "latin_name": "Plagiothecium euryphyllum (Cardot & Thér.) Z. Iwats.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "扁平棉藓",
+        "latin_name": "Plagiothecium neckeroideum Schimp.",
+        "presence": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "垂蒴棉藓",
+        "latin_name": "Plagiothecium nemorale (Mitt.) A. Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "卷叶牛毛藓",
+        "latin_name": "Pleuridium strictum (Sw. ex F. Weber & D. Mohr) Jan Kučera, Brinda & Fedosov",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东亚小金发藓",
+        "latin_name": "Pogonatum inflexum (Lindb.) Sande Lac.",
+        "presence": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东北小金发藓",
+        "latin_name": "Pogonatum japonicum Sull. & Lesq.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "硬叶小金发藓",
+        "latin_name": "Pogonatum neesii (Müll. Hal.) Dozy",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "丛生光萼苔",
+        "latin_name": "Porella caespitans (Steph.) S. Hatt.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "中华光萼苔",
+        "latin_name": "Porella chinensis (Steph.) S. Hatt.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短瓣光萼苔",
+        "latin_name": "Porella grandiloba Lindb.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尾尖光萼苔",
+        "latin_name": "Porella handelii S. Hatt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "亮叶光萼苔",
+        "latin_name": "Porella nitens (Steph.) S. Hatt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "毛边光萼苔",
+        "latin_name": "Porella perrottetiana (Mont.) Trevis.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "多瓣苔",
+        "latin_name": "Porella ulophylla (Steph.) S.Hatt.",
+        "presence": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尖叶牛舌藓",
+        "latin_name": "Pseudanomodon giraldii (Müll. Hal.) Ignatov & Fedosov",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东亚灰藓",
+        "latin_name": "Pseudohygrohypnum fauriei (Cardot) Jan Kučera & Ignatov",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "假细罗藓",
+        "latin_name": "Pseudoleskeella catenulata (Brid. ex Schrad.) Kindb.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "细罗藓",
+        "latin_name": "Pseudoleskeella nervosa (Brid.) Nyholm",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东亚拟鳞叶藓",
+        "latin_name": "Pseudotaxiphyllum pohliicarpum (Sull. & Lesq.) Z. Iwats.",
+        "presence": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "台湾缩叶藓",
+        "latin_name": "Ptychomitrium formosicum Broth. & Yasuda",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "狭叶缩叶藓",
+        "latin_name": "Ptychomitrium linearifolium Reimers",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "金灰藓",
+        "latin_name": "Pylaisia polyantha (Hedw.) Schimp.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "弯叶毛锦藓",
+        "latin_name": "Pylaisiadelpha tenuirostris (Bruch & Schimp. ex Sull.) W. R. Buck",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "短叶毛锦藓",
+        "latin_name": "Pylaisiadelpha yokohamae (Broth.) W. R. Buck",
+        "presence": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "扁萼苔",
+        "latin_name": "Radula complanata (L.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "日本扁萼苔",
+        "latin_name": "Radula japonica Gottsche ex Steph.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东京扁萼苔",
+        "latin_name": "Radula tokiensis Steph.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "阔边大叶藓",
+        "latin_name": "Rhodobryum laxelimbatum (Hampe ex Ochi) Z. Iwats. & T.J. Kop.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "缩叶长喙藓",
+        "latin_name": "Rhynchostegium contractum Cardot",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "狭叶长喙藓",
+        "latin_name": "Rhynchostegium fauriei Cardot",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "匐枝长喙藓",
+        "latin_name": "Rhynchostegium pallidifolium (Mitt.) A.Jaeger",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "光柄细喙藓",
+        "latin_name": "Rhynchostegium psilopodium Ignatov & Huttunen",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "美丽长喙藓",
+        "latin_name": "Rhynchostegium subspeciosum (Müll. Hal.) Müll. Hal.",
+        "presence": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "拟垂枝藓",
+        "latin_name": "Rhytidiadelphus squarrosus (Hedw.) Warnst.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "多齿舌叶合叶苔",
+        "latin_name": "Scapania ligulata subsp. stephanii (Müll. Frib.) Potemkin, Piippo & T. J. Kop.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "合叶苔",
+        "latin_name": "Scapania undulata (L.) Dumort.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "东亚附干藓",
+        "latin_name": "Schwetschkea laxa (Wilson) A. Jaeger",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "拟附干藓",
+        "latin_name": "Schwetschkeopsis fabronia (Schwägr.) Broth.",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "弯叶灰藓",
+        "latin_name": "Stereodon hamulosus (Schimp.) Lindb.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "圆叶苔",
+        "latin_name": "Syzygiella autumnalis (DC.) K.Feldberg, Váňa, Hentschel & Heinrichs",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "凸尖鳞叶藓",
+        "latin_name": "Taxiphyllum cuspidifolium (Cardot) Z. Iwats.",
+        "presence": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "鳞叶藓",
+        "latin_name": "Taxiphyllum taxirameum (Mitt.) M. Fleisch.",
+        "presence": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "大羽藓",
+        "latin_name": "Thuidium cymbifolium (Dozy & Molk.) Dozy & Molk.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "短肋羽藓",
+        "latin_name": "Thuidium kanedae Sakurai",
+        "presence": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "灰羽藓",
+        "latin_name": "Thuidium pristocalyx (Müll. Hal.) A. Jaeger var. pristocalyx",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "疣灯藓",
+        "latin_name": "Trachycystis microphylla (Dozy & Molk.) Lindb.",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "毛口藓",
+        "latin_name": "Trichostomum brachydontium Bruch",
+        "presence": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "芒尖毛口藓",
+        "latin_name": "Trichostomum zanderi Redf. & B. C. Tan",
+        "presence": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "卷叶藓",
+        "latin_name": "Ulota crispa (Hedw.) Brid.",
+        "presence": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "小墙藓",
+        "latin_name": "Weisiopsis plicata (Mitt.) Broth.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "小口小石藓",
+        "latin_name": "Weissia brachycarpa (Nees & Hornsch.) Jur.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "小石藓",
+        "latin_name": "Weissia controversa Hedw.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "缺齿小石藓",
+        "latin_name": "Weissia edentula Mitt.",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "角状刺枝藓",
+        "latin_name": "Wijkia hornschuchii (Dozy & Molk.) H.A. Crum",
+        "presence": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
   "growth": [
     {
       "plot_id": "TTZ-10",
@@ -686,6 +3590,8 @@
     "woody": "2023年研究报告表2",
     "animals": "按资料目录标注：2024年6月—2026年6月；地面活动鸟类按地面红外相机拍摄记录统计",
     "environment": "ENV_info.xlsx与2023年研究报告附录5（报告汇总期）",
+    "soil": "ENV_info.xlsx与2023年研究报告土壤理化指标汇总",
+    "bryophytes": "bryophytes.xlsx物种名及10个海拔梯度的0/1分布矩阵",
     "growth": "2023—2025年双周胸径实测记录；速率纳入所有至少两次测量个体；物候仅对年增量>0.05cm的个体采用Richards Logistic拟合并提取5%和95%日期"
   }
 }

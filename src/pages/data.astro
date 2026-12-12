@@ -2,6 +2,5 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DataExplorer from "../components/data/DataExplorer";
 import plots from "../../public/data/plots.json";
-import community from "../../public/data/community.json";
 ---
-<BaseLayout title="数据探索" description="按样地、年份和指标查看历史植物群落、环境监测和树木生长资料。"><header class="page-intro"><div class="container"><div class="kicker">MONITORING DATA · 2023—2025</div><h1>监测数据探索</h1><p>按样地、年份和指标查看历史植物群落、环境监测和树木生长资料。</p></div></header><section class="section"><div class="container"><DataExplorer plots={plots} community={community} client:load /></div></section></BaseLayout>
+<BaseLayout title="数据探索" description="按样地、年份和指标查看环境监测和树木生长资料。"><header class="page-intro"><div class="container"><div class="kicker">MONITORING DATA · 2023—2025</div><h1>监测数据探索</h1><p>按样地、年份和指标查看环境监测和树木生长资料。</p></div></header><section class="section"><div class="container"><DataExplorer plots={plots} client:load /></div></section></BaseLayout>

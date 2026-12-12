@@ -1,24 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SpeciesFilter from "../../components/species/SpeciesFilter";
-import type { Plot } from "../../types";
+import SpeciesCatalog from "../../components/species/SpeciesCatalog";
+import plants from "../../../public/data/plant-catalogs.json";
 import catalog from "../../../public/data/species.json";
-import media from "../../../public/data/media.json";
-import plots from "../../../public/data/plots.json";
-
-const plotData = plots as Plot[];
 ---
-<BaseLayout title="物种快照" description="检索红外相机记录的兽类、鸟类、保护等级和海拔分布。">
+<BaseLayout title="物种名录" description="检索木本植物、草本植物、苔藓植物以及红外相机记录的鸟类和兽类。">
   <header class="page-intro">
     <div class="container">
       <div class="kicker">BIODIVERSITY CATALOG</div>
-      <h1>物种快照</h1>
-      <p>红外相机记录的兽类与鸟类，可按类群、保护等级、样地海拔和名称筛选。照片未经授权不得使用。</p>
+      <h1>物种名录</h1>
     </div>
   </header>
   <section class="section">
     <div class="container">
-      <SpeciesFilter taxa={catalog.taxa} media={media} plots={plotData} client:load />
+      <SpeciesCatalog plants={plants} taxa={catalog.taxa} client:load />
     </div>
   </section>
 </BaseLayout>

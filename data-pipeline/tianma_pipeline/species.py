@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from docx import Document
+from .models import Plot
 
 MAMMAL_ORDERS = {"劳亚食虫目", "啮齿目", "兔形目", "食肉目", "鲸偶蹄目"}
 @dataclass
@@ -19,6 +20,16 @@ class Taxon:
     endemic: bool
     identified: bool
     recorded_elevations_m: list[int]
+    family_latin: str = ""
+    genus: str = ""
+    genus_latin: str = ""
+    accepted_latin_name: str = ""
+    original_latin_name: str = ""
+    taxonomy_source: str = ""
+    taxonomy_source_url: str = ""
+    taxonomy_secondary_source_url: str = ""
+    taxonomy_match_status: str = ""
+    taxonomy_query_date: str = ""
     def public_dict(self) -> dict:
         return self.__dict__.copy()
 @dataclass
@@ -64,3 +75,12 @@ def read_species_documents(directory: Path) -> SpeciesCatalog:
     for taxon in taxa:
         taxon.recorded_elevations_m.sort()
     return SpeciesCatalog(taxa)
+
+def align_recorded_elevations_to_plots(catalog: SpeciesCatalog, plots: list[Plot]) -> SpeciesCatalog:
+    plot_elevations = sorted({round(plot.standard_elevation_m) for plot in plots})
+    for taxon in catalog.taxa:
+        taxon.recorded_elevations_m = sorted({
+            min(plot_elevations, key=lambda plot_elevation: abs(plot_elevation - elevation))
+            for elevation in taxon.recorded_elevations_m
+        })
+    return catalog

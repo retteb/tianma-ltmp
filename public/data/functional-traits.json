@@ -1,0 +1,633 @@
+{
+  "traits": [
+    {
+      "name": "白檀",
+      "latin_name": "Symplocos tanakana",
+      "leaf_area_cm2": 27.4,
+      "specific_leaf_area_cm2_g": 249.56,
+      "leaf_nitrogen_percent": 2.37,
+      "leaf_phosphorus_g_kg": 0.96,
+      "vessel_diameter_um": 80.42,
+      "parenchyma_percent": 30.3
+    },
+    {
+      "name": "枹栎",
+      "latin_name": "Quercus serrata",
+      "leaf_area_cm2": 20.82,
+      "specific_leaf_area_cm2_g": 150.64,
+      "leaf_nitrogen_percent": 2.15,
+      "leaf_phosphorus_g_kg": 0.93,
+      "vessel_diameter_um": 69.44,
+      "parenchyma_percent": 25.2
+    },
+    {
+      "name": "大柄冬青",
+      "latin_name": "Ilex macropoda",
+      "leaf_area_cm2": 22.65,
+      "specific_leaf_area_cm2_g": 221.3,
+      "leaf_nitrogen_percent": 2.15,
+      "leaf_phosphorus_g_kg": 0.71,
+      "vessel_diameter_um": 58.62,
+      "parenchyma_percent": 31.4
+    },
+    {
+      "name": "大果山胡椒",
+      "latin_name": "Lindera praecox",
+      "leaf_area_cm2": 18.21,
+      "specific_leaf_area_cm2_g": 101.57,
+      "leaf_nitrogen_percent": 2.84,
+      "leaf_phosphorus_g_kg": 1.08,
+      "vessel_diameter_um": 77.44,
+      "parenchyma_percent": 30.8
+    },
+    {
+      "name": "大叶石楠",
+      "latin_name": "Photinia megaphylla",
+      "leaf_area_cm2": 18.8,
+      "specific_leaf_area_cm2_g": 195.19,
+      "leaf_nitrogen_percent": 1.77,
+      "leaf_phosphorus_g_kg": 0.94,
+      "vessel_diameter_um": 49.05,
+      "parenchyma_percent": 34.2
+    },
+    {
+      "name": "灯台树",
+      "latin_name": "Cornus controversa",
+      "leaf_area_cm2": 38.75,
+      "specific_leaf_area_cm2_g": 224.42,
+      "leaf_nitrogen_percent": 2.38,
+      "leaf_phosphorus_g_kg": 1.29,
+      "vessel_diameter_um": 79.01,
+      "parenchyma_percent": 17.0
+    },
+    {
+      "name": "鹅耳枥",
+      "latin_name": "Carpinus turczaninowii",
+      "leaf_area_cm2": 15.58,
+      "specific_leaf_area_cm2_g": 219.49,
+      "leaf_nitrogen_percent": 2.31,
+      "leaf_phosphorus_g_kg": 1.03,
+      "vessel_diameter_um": 68.88,
+      "parenchyma_percent": 25.1
+    },
+    {
+      "name": "枫杨",
+      "latin_name": "Pterocarya stenoptera",
+      "leaf_area_cm2": 18.4,
+      "specific_leaf_area_cm2_g": 158.12,
+      "leaf_nitrogen_percent": 2.45,
+      "leaf_phosphorus_g_kg": 1.19,
+      "vessel_diameter_um": 189.96,
+      "parenchyma_percent": 15.9
+    },
+    {
+      "name": "葛萝槭",
+      "latin_name": "Acer davidii subsp. grosseri",
+      "leaf_area_cm2": 49.12,
+      "specific_leaf_area_cm2_g": 197.81,
+      "leaf_nitrogen_percent": 1.88,
+      "leaf_phosphorus_g_kg": 1.27,
+      "vessel_diameter_um": 55.38,
+      "parenchyma_percent": 15.9
+    },
+    {
+      "name": "合轴荚蒾",
+      "latin_name": "Viburnum sympodiale",
+      "leaf_area_cm2": 58.48,
+      "specific_leaf_area_cm2_g": 212.16,
+      "leaf_nitrogen_percent": 1.94,
+      "leaf_phosphorus_g_kg": 0.68,
+      "vessel_diameter_um": 44.37,
+      "parenchyma_percent": 23.4
+    },
+    {
+      "name": "华东椴",
+      "latin_name": "Tilia japonica",
+      "leaf_area_cm2": 58.74,
+      "specific_leaf_area_cm2_g": 237.49,
+      "leaf_nitrogen_percent": 3.1,
+      "leaf_phosphorus_g_kg": 1.21,
+      "vessel_diameter_um": 80.92,
+      "parenchyma_percent": 19.1
+    },
+    {
+      "name": "化香树",
+      "latin_name": "Platycarya strobilacea",
+      "leaf_area_cm2": 36.54,
+      "specific_leaf_area_cm2_g": 230.09,
+      "leaf_nitrogen_percent": 2.32,
+      "leaf_phosphorus_g_kg": 0.96,
+      "vessel_diameter_um": 95.23,
+      "parenchyma_percent": 27.5
+    },
+    {
+      "name": "鸡爪槭",
+      "latin_name": "Acer palmatum",
+      "leaf_area_cm2": 20.89,
+      "specific_leaf_area_cm2_g": 194.06,
+      "leaf_nitrogen_percent": 1.81,
+      "leaf_phosphorus_g_kg": 0.91,
+      "vessel_diameter_um": 74.66,
+      "parenchyma_percent": 11.5
+    },
+    {
+      "name": "交让木",
+      "latin_name": "Daphniphyllum macropodum",
+      "leaf_area_cm2": 25.21,
+      "specific_leaf_area_cm2_g": 126.49,
+      "leaf_nitrogen_percent": 1.89,
+      "leaf_phosphorus_g_kg": 0.97,
+      "vessel_diameter_um": 46.9,
+      "parenchyma_percent": 21.3
+    },
+    {
+      "name": "金缕梅",
+      "latin_name": "Hamamelis mollis",
+      "leaf_area_cm2": 51.71,
+      "specific_leaf_area_cm2_g": 181.75,
+      "leaf_nitrogen_percent": 2.02,
+      "leaf_phosphorus_g_kg": 0.88,
+      "vessel_diameter_um": 41.73,
+      "parenchyma_percent": 22.8
+    },
+    {
+      "name": "君迁子",
+      "latin_name": "Diospyros lotus",
+      "leaf_area_cm2": 51.19,
+      "specific_leaf_area_cm2_g": 219.09,
+      "leaf_nitrogen_percent": 2.71,
+      "leaf_phosphorus_g_kg": 1.31,
+      "vessel_diameter_um": 135.88,
+      "parenchyma_percent": 33.7
+    },
+    {
+      "name": "蜡瓣花",
+      "latin_name": "Corylopsis sinensis",
+      "leaf_area_cm2": 27.84,
+      "specific_leaf_area_cm2_g": 255.14,
+      "leaf_nitrogen_percent": 2.23,
+      "leaf_phosphorus_g_kg": 1.13,
+      "vessel_diameter_um": 43.08,
+      "parenchyma_percent": 23.9
+    },
+    {
+      "name": "雷公鹅耳枥",
+      "latin_name": "Carpinus viminea",
+      "leaf_area_cm2": 15.42,
+      "specific_leaf_area_cm2_g": 233.61,
+      "leaf_nitrogen_percent": 2.2,
+      "leaf_phosphorus_g_kg": 1.08,
+      "vessel_diameter_um": 71.93,
+      "parenchyma_percent": 26.2
+    },
+    {
+      "name": "马鞍树",
+      "latin_name": "Maackia hupehensis",
+      "leaf_area_cm2": 20.97,
+      "specific_leaf_area_cm2_g": 173.76,
+      "leaf_nitrogen_percent": 3.21,
+      "leaf_phosphorus_g_kg": 1.33,
+      "vessel_diameter_um": 36.06,
+      "parenchyma_percent": 27.8
+    },
+    {
+      "name": "茅栗",
+      "latin_name": "Castanea seguinii",
+      "leaf_area_cm2": 46.16,
+      "specific_leaf_area_cm2_g": 202.36,
+      "leaf_nitrogen_percent": 2.34,
+      "leaf_phosphorus_g_kg": 1.16,
+      "vessel_diameter_um": 84.03,
+      "parenchyma_percent": 24.4
+    },
+    {
+      "name": "暖木",
+      "latin_name": "Meliosma veitchiorum",
+      "leaf_area_cm2": 53.12,
+      "specific_leaf_area_cm2_g": 287.54,
+      "leaf_nitrogen_percent": 2.22,
+      "leaf_phosphorus_g_kg": 1.15,
+      "vessel_diameter_um": 79.53,
+      "parenchyma_percent": 21.3
+    },
+    {
+      "name": "千金榆",
+      "latin_name": "Carpinus cordata",
+      "leaf_area_cm2": 59.52,
+      "specific_leaf_area_cm2_g": 287.99,
+      "leaf_nitrogen_percent": 2.64,
+      "leaf_phosphorus_g_kg": 1.54,
+      "vessel_diameter_um": 58.95,
+      "parenchyma_percent": 30.2
+    },
+    {
+      "name": "青冈",
+      "latin_name": "Quercus glauca",
+      "leaf_area_cm2": 33.99,
+      "specific_leaf_area_cm2_g": 39.85,
+      "leaf_nitrogen_percent": 1.86,
+      "leaf_phosphorus_g_kg": 1.27,
+      "vessel_diameter_um": 125.32,
+      "parenchyma_percent": 41.5
+    },
+    {
+      "name": "青榨槭",
+      "latin_name": "Acer davidii",
+      "leaf_area_cm2": 49.0,
+      "specific_leaf_area_cm2_g": 223.08,
+      "leaf_nitrogen_percent": 1.95,
+      "leaf_phosphorus_g_kg": 1.11,
+      "vessel_diameter_um": 70.24,
+      "parenchyma_percent": 7.5
+    },
+    {
+      "name": "锐齿槲栎",
+      "latin_name": "Quercus aliena var. acutiserrata",
+      "leaf_area_cm2": 76.85,
+      "specific_leaf_area_cm2_g": 167.54,
+      "leaf_nitrogen_percent": 2.55,
+      "leaf_phosphorus_g_kg": 1.4,
+      "vessel_diameter_um": 68.76,
+      "parenchyma_percent": 24.0
+    },
+    {
+      "name": "山胡椒",
+      "latin_name": "Lindera glauca",
+      "leaf_area_cm2": 29.84,
+      "specific_leaf_area_cm2_g": 180.11,
+      "leaf_nitrogen_percent": 2.68,
+      "leaf_phosphorus_g_kg": 1.17,
+      "vessel_diameter_um": 71.02,
+      "parenchyma_percent": 27.6
+    },
+    {
+      "name": "石灰花楸",
+      "latin_name": "Sorbus folgneri",
+      "leaf_area_cm2": 27.22,
+      "specific_leaf_area_cm2_g": 195.37,
+      "leaf_nitrogen_percent": 1.97,
+      "leaf_phosphorus_g_kg": 0.9,
+      "vessel_diameter_um": 52.59,
+      "parenchyma_percent": 36.9
+    },
+    {
+      "name": "水榆花楸",
+      "latin_name": "Sorbus alnifolia",
+      "leaf_area_cm2": 30.26,
+      "specific_leaf_area_cm2_g": 218.32,
+      "leaf_nitrogen_percent": 2.09,
+      "leaf_phosphorus_g_kg": 1.02,
+      "vessel_diameter_um": 51.71,
+      "parenchyma_percent": 14.8
+    },
+    {
+      "name": "四照花",
+      "latin_name": "Cornus kousa subsp. chinensis",
+      "leaf_area_cm2": 27.32,
+      "specific_leaf_area_cm2_g": 253.78,
+      "leaf_nitrogen_percent": 2.02,
+      "leaf_phosphorus_g_kg": 0.83,
+      "vessel_diameter_um": 69.14,
+      "parenchyma_percent": 32.2
+    },
+    {
+      "name": "细齿稠李",
+      "latin_name": "Prunus obtusata",
+      "leaf_area_cm2": 15.14,
+      "specific_leaf_area_cm2_g": 69.65,
+      "leaf_nitrogen_percent": 3.06,
+      "leaf_phosphorus_g_kg": 1.18,
+      "vessel_diameter_um": 71.74,
+      "parenchyma_percent": 14.4
+    },
+    {
+      "name": "小叶白辛树",
+      "latin_name": "Pterostyrax corymbosus",
+      "leaf_area_cm2": 53.01,
+      "specific_leaf_area_cm2_g": 240.26,
+      "leaf_nitrogen_percent": 2.74,
+      "leaf_phosphorus_g_kg": 1.17,
+      "vessel_diameter_um": 79.53,
+      "parenchyma_percent": 14.7
+    },
+    {
+      "name": "小叶青冈",
+      "latin_name": "Quercus shennongii",
+      "leaf_area_cm2": 21.44,
+      "specific_leaf_area_cm2_g": 140.69,
+      "leaf_nitrogen_percent": 1.92,
+      "leaf_phosphorus_g_kg": 1.02,
+      "vessel_diameter_um": 124.45,
+      "parenchyma_percent": 35.6
+    },
+    {
+      "name": "小叶石楠",
+      "latin_name": "Photinia parvifolia",
+      "leaf_area_cm2": 26.85,
+      "specific_leaf_area_cm2_g": 259.97,
+      "leaf_nitrogen_percent": 2.05,
+      "leaf_phosphorus_g_kg": 0.96,
+      "vessel_diameter_um": 47.89,
+      "parenchyma_percent": 29.8
+    },
+    {
+      "name": "野茉莉",
+      "latin_name": "Styrax japonicus",
+      "leaf_area_cm2": 21.1,
+      "specific_leaf_area_cm2_g": 224.52,
+      "leaf_nitrogen_percent": 2.63,
+      "leaf_phosphorus_g_kg": 1.18,
+      "vessel_diameter_um": 66.18,
+      "parenchyma_percent": 31.7
+    },
+    {
+      "name": "樱桃",
+      "latin_name": "Prunus pseudocerasus",
+      "leaf_area_cm2": 31.62,
+      "specific_leaf_area_cm2_g": 170.1,
+      "leaf_nitrogen_percent": 2.12,
+      "leaf_phosphorus_g_kg": 1.18,
+      "vessel_diameter_um": 65.82,
+      "parenchyma_percent": 21.6
+    },
+    {
+      "name": "油茶",
+      "latin_name": "Camellia oleifera",
+      "leaf_area_cm2": 13.13,
+      "specific_leaf_area_cm2_g": 23.39,
+      "leaf_nitrogen_percent": 1.28,
+      "leaf_phosphorus_g_kg": 0.59,
+      "vessel_diameter_um": 43.57,
+      "parenchyma_percent": 36.2
+    },
+    {
+      "name": "玉铃花",
+      "latin_name": "Styrax obassia",
+      "leaf_area_cm2": 30.55,
+      "specific_leaf_area_cm2_g": 220.1,
+      "leaf_nitrogen_percent": 2.21,
+      "leaf_phosphorus_g_kg": 0.83,
+      "vessel_diameter_um": 71.71,
+      "parenchyma_percent": 35.2
+    },
+    {
+      "name": "中华石楠",
+      "latin_name": "Photinia beauverdiana",
+      "leaf_area_cm2": 30.95,
+      "specific_leaf_area_cm2_g": 192.77,
+      "leaf_nitrogen_percent": 2.03,
+      "leaf_phosphorus_g_kg": 0.82,
+      "vessel_diameter_um": 52.46,
+      "parenchyma_percent": 34.3
+    },
+    {
+      "name": "紫茎",
+      "latin_name": "Stewartia sinensis",
+      "leaf_area_cm2": 11.29,
+      "specific_leaf_area_cm2_g": 229.19,
+      "leaf_nitrogen_percent": 1.79,
+      "leaf_phosphorus_g_kg": 0.63,
+      "vessel_diameter_um": 88.37,
+      "parenchyma_percent": 24.4
+    }
+  ],
+  "pca": {
+    "scores": [
+      {
+        "name": "白檀",
+        "pc1": -0.15133086344729849,
+        "pc2": -0.1325395676954244
+      },
+      {
+        "name": "枹栎",
+        "pc1": -1.0050415089836748,
+        "pc2": 0.3427686681171953
+      },
+      {
+        "name": "大柄冬青",
+        "pc1": -1.5192735522826444,
+        "pc2": -0.657217077029601
+      },
+      {
+        "name": "大果山胡椒",
+        "pc1": -0.24456087358030248,
+        "pc2": 1.8064886948779844
+      },
+      {
+        "name": "大叶石楠",
+        "pc1": -1.7686491703367158,
+        "pc2": -0.4022534698105388
+      },
+      {
+        "name": "灯台树",
+        "pc1": 1.4867558125055846,
+        "pc2": -0.15217808124121038
+      },
+      {
+        "name": "鹅耳枥",
+        "pc1": -0.366314320740389,
+        "pc2": 0.010479747911057746
+      },
+      {
+        "name": "枫杨",
+        "pc1": 1.0346402793974265,
+        "pc2": 3.112643433985252
+      },
+      {
+        "name": "葛萝槭",
+        "pc1": 0.9111381420226855,
+        "pc2": -0.9746421024641236
+      },
+      {
+        "name": "合轴荚蒾",
+        "pc1": -0.6219680101674763,
+        "pc2": -1.9826954444710825
+      },
+      {
+        "name": "华东椴",
+        "pc1": 2.7188991265377966,
+        "pc2": -0.20792906672406503
+      },
+      {
+        "name": "化香树",
+        "pc1": 0.14930123191962028,
+        "pc2": 0.07125430796149382
+      },
+      {
+        "name": "鸡爪槭",
+        "pc1": -0.6864536816550707,
+        "pc2": -0.6188991658470124
+      },
+      {
+        "name": "交让木",
+        "pc1": -1.1644739055579916,
+        "pc2": -0.23275504866483793
+      },
+      {
+        "name": "金缕梅",
+        "pc1": -0.3140392662526599,
+        "pc2": -1.3483295834546998
+      },
+      {
+        "name": "君迁子",
+        "pc1": 1.8952931218190396,
+        "pc2": 1.636216652976355
+      },
+      {
+        "name": "蜡瓣花",
+        "pc1": 0.23593776429342725,
+        "pc2": -1.0701240240767083
+      },
+      {
+        "name": "雷公鹅耳枥",
+        "pc1": -0.33523588785002556,
+        "pc2": -0.02209323816744611
+      },
+      {
+        "name": "马鞍树",
+        "pc1": 1.2047531944877827,
+        "pc2": 0.6386220096356301
+      },
+      {
+        "name": "茅栗",
+        "pc1": 0.9231570783788353,
+        "pc2": 0.06787307256425162
+      },
+      {
+        "name": "暖木",
+        "pc1": 1.4505108943494944,
+        "pc2": -1.1372862317423071
+      },
+      {
+        "name": "千金榆",
+        "pc1": 2.7279510406959635,
+        "pc2": -0.6786505892309312
+      },
+      {
+        "name": "青冈",
+        "pc1": -0.9663061577509611,
+        "pc2": 3.083301464146732
+      },
+      {
+        "name": "青榨槭",
+        "pc1": 1.1039044229527266,
+        "pc2": -1.3129531721817105
+      },
+      {
+        "name": "锐齿槲栎",
+        "pc1": 2.4781031704388945,
+        "pc2": -0.10763750719345666
+      },
+      {
+        "name": "山胡椒",
+        "pc1": 0.5981171499337513,
+        "pc2": 0.6296840510087042
+      },
+      {
+        "name": "石灰花楸",
+        "pc1": -1.4784590388179655,
+        "pc2": -0.33075952645811807
+      },
+      {
+        "name": "水榆花楸",
+        "pc1": 0.0814076833195272,
+        "pc2": -1.1018340691508706
+      },
+      {
+        "name": "四照花",
+        "pc1": -1.0495213701550932,
+        "pc2": -0.72711886311428
+      },
+      {
+        "name": "细齿稠李",
+        "pc1": 0.6949428899261594,
+        "pc2": 1.7762808613535606
+      },
+      {
+        "name": "小叶白辛树",
+        "pc1": 2.188822637903721,
+        "pc2": -0.5637255569869107
+      },
+      {
+        "name": "小叶青冈",
+        "pc1": -1.212892607145414,
+        "pc2": 1.9048319057930154
+      },
+      {
+        "name": "小叶石楠",
+        "pc1": -0.66207571186651,
+        "pc2": -1.1269549416097264
+      },
+      {
+        "name": "野茉莉",
+        "pc1": 0.32858021737289766,
+        "pc2": 0.3929666740347054
+      },
+      {
+        "name": "樱桃",
+        "pc1": 0.15622842937779483,
+        "pc2": 0.05672974537889355
+      },
+      {
+        "name": "油茶",
+        "pc1": -4.388222480501175,
+        "pc2": 0.512873087399822
+      },
+      {
+        "name": "玉铃花",
+        "pc1": -0.9895342783152584,
+        "pc2": -0.20936671841136537
+      },
+      {
+        "name": "中华石楠",
+        "pc1": -1.418680766382721,
+        "pc2": -0.5265622235118572
+      },
+      {
+        "name": "紫茎",
+        "pc1": -2.0254108358438043,
+        "pc2": -0.41850910790636114
+      }
+    ],
+    "loadings": [
+      {
+        "trait": "leaf_area_cm2",
+        "pc1": 0.45744268667742355,
+        "pc2": -0.30476456825612963
+      },
+      {
+        "trait": "specific_leaf_area_cm2_g",
+        "pc1": 0.2809442770389625,
+        "pc2": -0.5563905482563011
+      },
+      {
+        "trait": "leaf_nitrogen_percent",
+        "pc1": 0.5053014834690219,
+        "pc2": 0.25036417125929955
+      },
+      {
+        "trait": "leaf_phosphorus_g_kg",
+        "pc1": 0.5733232906582407,
+        "pc2": 0.266914241962757
+      },
+      {
+        "trait": "vessel_diameter_um",
+        "pc1": 0.15414464245368645,
+        "pc2": 0.6325114089809253
+      },
+      {
+        "trait": "parenchyma_percent",
+        "pc1": -0.3225317751788683,
+        "pc2": 0.2520952249503394
+      }
+    ],
+    "explained_variance": [
+      0.3584329966011868,
+      0.2177936822205233,
+      0.13952400879086743,
+      0.12447406871219624,
+      0.11285633490005276,
+      0.04691890877517346
+    ]
+  }
+}

@@ -33,7 +33,7 @@ describe("site paths", () => {
     }
   });
   it("has a compact navigation without research results", () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "影音记录", "物种快照"]);
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(["首页", "数据探索", "影音记录", "物种名录"]);
   });
   it("orders homepage sections as specified", () => {
     expect(HOME_SECTIONS.map((item) => item.label)).toEqual([

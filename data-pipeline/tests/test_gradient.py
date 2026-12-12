@@ -7,6 +7,7 @@ from tianma_pipeline.gradient import (
     environment_gradient,
     project_plot_locations,
     publish_map_image,
+    soil_gradient,
     summarize_growth,
     woody_diversity_from_rows,
 )
@@ -68,6 +69,17 @@ def test_environment_gradient_uses_report_annual_means():
     assert environment_gradient(frame) == [
         {"elevation": 630.0, "air_temperature": 13.94, "relative_humidity": 81.61},
         {"elevation": 1587.0, "air_temperature": 9.33, "relative_humidity": 84.0},
+    ]
+
+
+def test_soil_gradient_reads_all_reported_physicochemical_indicators():
+    frame = pd.DataFrame([
+        {"海拔": 630, "pH_mean": 4.1875, "TN_mean": 0.2675, "TP_mean": 0.37175, "OC_mean": 3.3675, "TK_mean": 2.305, "NH4_N_mean": 4.579149, "NO3_N_mean": 8.495044},
+        {"海拔": 1587, "pH_mean": 4.07, "TN_mean": 0.425, "TP_mean": 0.7405, "OC_mean": 6.255, "TK_mean": 2.41, "NH4_N_mean": 6.079667, "NO3_N_mean": 5.040477},
+    ])
+    assert soil_gradient(frame) == [
+        {"elevation": 630.0, "ph": 4.1875, "total_nitrogen": 0.2675, "total_phosphorus": 0.37175, "organic_carbon": 3.3675, "total_potassium": 2.305, "ammonium_nitrogen": 4.579149, "nitrate_nitrogen": 8.495044},
+        {"elevation": 1587.0, "ph": 4.07, "total_nitrogen": 0.425, "total_phosphorus": 0.7405, "organic_carbon": 6.255, "total_potassium": 2.41, "ammonium_nitrogen": 6.079667, "nitrate_nitrogen": 5.040477},
     ]
 
 

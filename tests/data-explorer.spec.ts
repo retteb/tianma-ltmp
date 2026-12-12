@@ -44,23 +44,15 @@ test("recorded elevation mismatch is not shown as an internal quality notice", a
   await expect(page.locator(".quality-notice")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("原始记录海拔");
 });
-test("community shows 2019 woody species composition with basal area", async ({ page }) => {
+test("data explorer omits plant community and redirects legacy community links", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2019&topic=community");
-  await expect(page.locator(".community-summary")).toContainText("种木本植物");
-  await expect(page.locator(".community-summary")).toContainText("株木本植物个体");
-  await expect(page.locator(".community-summary")).toContainText("2019");
-  await expect(page.locator(".data-title")).toContainText("2019");
-  await expect(page.locator(".data-title")).not.toContainText("2024");
-  await expect(page.getByLabel("资料年份")).toHaveValue("2019");
-  await expect(page.locator(".filter-bar")).not.toContainText("2024");
-  expect(page.url()).not.toContain("year=2024");
-  const table = page.locator(".community-species-table");
-  await expect(table).toContainText("物种名");
-  await expect(table).toContainText("个体数");
-  await expect(table).toContainText("胸高断面积");
-  await expect(table).toContainText("Pinus taiwanensis");
-  await expect(table).toContainText("1.361");
-  await expect(page.locator("main")).not.toContainText("指标说明");
+  await expect(page.locator(".chart-canvas")).toBeVisible();
+  await expect(page.getByLabel("主题")).toHaveValue("environment");
+  await expect(page.getByLabel("主题").locator("option")).toHaveText(["环境监测", "树木生长"]);
+  await expect(page.locator(".community-composition")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("植物群落");
+  await expect(page).toHaveURL(/topic=environment/);
+  expect(page.url()).not.toContain("topic=community");
 });
 test("growth shows precomputed boxplots without raw observations or individual query", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=growth");

@@ -1,6 +1,7 @@
 from pathlib import Path
 from docx import Document
-from tianma_pipeline.species import read_species_documents
+from tianma_pipeline.models import load_plots
+from tianma_pipeline.species import align_recorded_elevations_to_plots, read_species_documents
 
 HEADERS = ["序号", "目", "科", "种", "拉丁名", "动物区系", "中国红色名录", "国家保护等级", "中国特有种"]
 def make_doc(path, rows):
@@ -29,3 +30,7 @@ def test_catalog_separates_unidentified_rodents_and_merges_elevations(tmp_path):
     assert deer.recorded_elevations_m == [1000, 1100]
     assert deer.group == "兽类"
     assert next(t for t in catalog.taxa if t.name == "小型啮齿类").identified is False
+    plots = load_plots(Path(__file__).parents[2] / "config" / "plot_aliases.csv")
+    aligned = align_recorded_elevations_to_plots(catalog, plots)
+    aligned_deer = next(t for t in aligned.taxa if t.name == "安徽麝")
+    assert aligned_deer.recorded_elevations_m == [991, 1084]
