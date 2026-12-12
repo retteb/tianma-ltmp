@@ -17,6 +17,7 @@ from .bryophyte_taxonomy import enrich_bryophyte_taxonomy
 from .bryophyte_gradient import build_bryophyte_dataset, gbif_name_aliases, reconcile_bryophyte_taxonomy
 from .report_appendices import build_appendix_output, extract_appendices
 from .report import extract_report_findings
+from .species_elevations import build_species_elevations
 from .media import publish_media
 from .field_media import publish_field_media
 from .gradient import publish_map_image, project_plot_locations, environment_gradient, soil_gradient, animal_gradient, woody_diversity_from_rows, summarize_growth
@@ -82,7 +83,8 @@ def publish(source: Path, local_preview: bool) -> dict:
     write_json(output / "plots.json", plot_data)
     write_json(output / "species.json", catalog.public_dict())
     write_json(output / "media.json", [record.public_dict() for record in media])
-    write_json(output / "community.json", community(source))
+    community_data = community(source)
+    write_json(output / "community.json", community_data)
     report_path = source / "天马国家级自然保护区海拔梯度长期观测平台生物多样性与树木生长监测研究报报告-20231127.docx"
     report_document = Document(report_path)
     appendix_output = build_appendix_output(extract_appendices(report_document))
@@ -160,6 +162,11 @@ def publish(source: Path, local_preview: bool) -> dict:
         "sources": {"vegetation": "2019年固定样地档案及2023年研究报告", "woody": "2023年研究报告表2", "animals": "按资料目录标注：2024年6月—2026年6月；地面活动鸟类按地面红外相机拍摄记录统计", "environment": "ENV_info.xlsx与2023年研究报告附录5（报告汇总期）", "soil": "ENV_info.xlsx与2023年研究报告土壤理化指标汇总", "bryophytes": "bryophytes.xlsx物种名及10个海拔梯度的0/1分布矩阵", "growth": "2023—2025年双周胸径实测记录；速率纳入所有至少两次测量个体；物候仅对年增量>0.05cm的个体采用Richards Logistic拟合并提取5%和95%日期"}
     }
     write_json(output / "gradient.json", gradient_data)
+    elevation_data = build_species_elevations(
+        community_data, plots, gradient_data["bryophytes"],
+        catalog.public_dict()["taxa"], appendix_output["catalogs"],
+    )
+    write_json(output / "species-elevations.json", elevation_data)
     findings = extract_report_findings(report_path)
     write_json(output / "findings.json", findings)
     write_json(artifacts / "source-inventory.json", [record.as_dict() for record in build_inventory(source)])

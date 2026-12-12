@@ -53,3 +53,72 @@ def test_environment_release_contains_only_weekly_means():
             assert set(item) == {"plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"}
             assert 1 <= item["iso_week"] <= 53
             assert {"date", "min", "max", "coverage", "quality_flags"}.isdisjoint(item)
+
+def test_species_elevation_contract():
+    validate(data("species-elevations.json"), schema("species-elevations.schema.json"))
+
+
+def test_species_elevation_counts_and_records():
+    groups = data("species-elevations.json")["groups"]
+    assert {key: len(value["species"]) for key, value in groups.items()} == {
+        "woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13,
+    }
+    assert all(item["records"] for group in groups.values() for item in group["species"])
+
+
+def test_species_elevation_schema_rejects_invalid_records_and_extra_fields():
+    import copy
+
+    released = data("species-elevations.json")
+    released_schema = schema("species-elevations.schema.json")
+    invalid_documents = []
+
+    extra_top_level = copy.deepcopy(released)
+    extra_top_level["unexpected"] = True
+    invalid_documents.append(extra_top_level)
+
+    extra_group = copy.deepcopy(released)
+    extra_group["groups"]["unexpected"] = extra_group["groups"]["woody"]
+    invalid_documents.append(extra_group)
+
+    extra_species_field = copy.deepcopy(released)
+    extra_species_field["groups"]["woody"]["species"][0]["unexpected"] = True
+    invalid_documents.append(extra_species_field)
+
+    empty_records = copy.deepcopy(released)
+    empty_records["groups"]["woody"]["species"][0]["records"] = []
+    invalid_documents.append(empty_records)
+
+    zero_elevation = copy.deepcopy(released)
+    zero_elevation["groups"]["woody"]["species"][0]["records"][0]["elevation"] = 0
+    invalid_documents.append(zero_elevation)
+
+    invalid_plot = copy.deepcopy(released)
+    invalid_plot["groups"]["woody"]["species"][0]["records"][0]["plot_id"] = "TTZ-0"
+    invalid_documents.append(invalid_plot)
+
+    for document in invalid_documents:
+        with pytest.raises(ValidationError):
+            validate(document, released_schema)
+
+
+def test_species_elevation_publish_reuses_generated_datasets():
+    import ast
+    import inspect
+    from tianma_pipeline import publish as publish_module
+
+    tree = ast.parse(inspect.getsource(publish_module.publish))
+    calls = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "build_species_elevations"
+    ]
+    assert len(calls) == 1
+    assert [ast.unparse(argument) for argument in calls[0].args] == [
+        "community_data",
+        "plots",
+        "gradient_data['bryophytes']",
+        "catalog.public_dict()['taxa']",
+        "appendix_output['catalogs']",
+    ]

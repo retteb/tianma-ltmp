@@ -1,0 +1,5443 @@
+{
+  "groups": {
+    "woody": {
+      "label": "木本植物",
+      "period": "2019年固定样地清查",
+      "species": [
+        {
+          "id": "woody:Pinus taiwanensis",
+          "name": "台湾松",
+          "latin_name": "Pinus taiwanensis",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Symplocos tanakana",
+          "name": "白檀",
+          "latin_name": "Symplocos tanakana",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Lindera obtusiloba",
+          "name": "三桠乌药",
+          "latin_name": "Lindera obtusiloba",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Cornus controversa",
+          "name": "灯台树",
+          "latin_name": "Cornus controversa",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Photinia parvifolia",
+          "name": "小叶石楠",
+          "latin_name": "Photinia parvifolia",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Quercus aliena var. acutiserrata",
+          "name": "锐齿槲栎",
+          "latin_name": "Quercus aliena var. acutiserrata",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Weigela japonica var. sinica",
+          "name": "半边月",
+          "latin_name": "Weigela japonica var. sinica",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Ilex macropoda",
+          "name": "大柄冬青",
+          "latin_name": "Ilex macropoda",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Sorbus alnifolia",
+          "name": "水榆花楸",
+          "latin_name": "Sorbus alnifolia",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Philadelphus sericanthus",
+          "name": "绢毛山梅花",
+          "latin_name": "Philadelphus sericanthus",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Fraxinus insularis",
+          "name": "苦枥木",
+          "latin_name": "Fraxinus insularis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Zabelia dielsii",
+          "name": "南方六道木",
+          "latin_name": "Zabelia dielsii",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Deutzia ningpoensis",
+          "name": "宁波溲疏",
+          "latin_name": "Deutzia ningpoensis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Philadelphus incanus",
+          "name": "山梅花",
+          "latin_name": "Philadelphus incanus",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Stephanandra chinensis",
+          "name": "野珠兰",
+          "latin_name": "Stephanandra chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Castanea seguinii",
+          "name": "茅栗",
+          "latin_name": "Castanea seguinii",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "woody:Liquidambar formosana",
+          "name": "枫香树",
+          "latin_name": "Liquidambar formosana",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Camellia oleifera",
+          "name": "油茶",
+          "latin_name": "Camellia oleifera",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Dalbergia hupeana",
+          "name": "黄檀",
+          "latin_name": "Dalbergia hupeana",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Lindera glauca",
+          "name": "山胡椒",
+          "latin_name": "Lindera glauca",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Quercus glauca",
+          "name": "青冈",
+          "latin_name": "Quercus glauca",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Premna microphylla",
+          "name": "豆腐柴",
+          "latin_name": "Premna microphylla",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Lindera erythrocarpa",
+          "name": "红果山胡椒",
+          "latin_name": "Lindera erythrocarpa",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Prunus pseudocerasus",
+          "name": "樱桃",
+          "latin_name": "Prunus pseudocerasus",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Lindera praecox",
+          "name": "大果山胡椒",
+          "latin_name": "Lindera praecox",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Platycarya strobilacea",
+          "name": "化香树",
+          "latin_name": "Platycarya strobilacea",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Corylus heterophylla var. sutchuanensis",
+          "name": "川榛",
+          "latin_name": "Corylus heterophylla var. sutchuanensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Albizia kalkora",
+          "name": "山槐",
+          "latin_name": "Albizia kalkora",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Rhododendron simsii",
+          "name": "杜鹃",
+          "latin_name": "Rhododendron simsii",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Prunus obtusata",
+          "name": "细齿稠李",
+          "latin_name": "Prunus obtusata",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Fortunearia sinensis",
+          "name": "牛鼻栓",
+          "latin_name": "Fortunearia sinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Ilex chinensis",
+          "name": "冬青",
+          "latin_name": "Ilex chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "woody:Toxicodendron succedaneum",
+          "name": "野漆",
+          "latin_name": "Toxicodendron succedaneum",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "woody:Pittosporum illicioides",
+          "name": "海金子",
+          "latin_name": "Pittosporum illicioides",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Cornus kousa subsp. chinensis",
+          "name": "四照花",
+          "latin_name": "Cornus kousa subsp. chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum setigerum",
+          "name": "茶荚蒾",
+          "latin_name": "Viburnum setigerum",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Prunus dielsiana",
+          "name": "尾叶樱桃",
+          "latin_name": "Prunus dielsiana",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Hydrangea chinensis",
+          "name": "中国绣球",
+          "latin_name": "Hydrangea chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer davidii",
+          "name": "青榨槭",
+          "latin_name": "Acer davidii",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Quercus serrata",
+          "name": "枹栎",
+          "latin_name": "Quercus serrata",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Meliosma veitchiorum",
+          "name": "暖木",
+          "latin_name": "Meliosma veitchiorum",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Carpinus turczaninowii",
+          "name": "鹅耳枥",
+          "latin_name": "Carpinus turczaninowii",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Fraxinus chinensis",
+          "name": "白蜡树",
+          "latin_name": "Fraxinus chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "woody:Styrax japonicus",
+          "name": "野茉莉",
+          "latin_name": "Styrax japonicus",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Meliosma oldhamii",
+          "name": "红柴枝",
+          "latin_name": "Meliosma oldhamii",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Pterostyrax corymbosus",
+          "name": "小叶白辛树",
+          "latin_name": "Pterostyrax corymbosus",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Malus hupehensis",
+          "name": "湖北海棠",
+          "latin_name": "Malus hupehensis",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum sympodiale",
+          "name": "合轴荚蒾",
+          "latin_name": "Viburnum sympodiale",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Deutzia glauca",
+          "name": "黄山溲疏",
+          "latin_name": "Deutzia glauca",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer nikoense",
+          "name": "毛果槭",
+          "latin_name": "Acer nikoense",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer palmatum",
+          "name": "鸡爪槭",
+          "latin_name": "Acer palmatum",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Callicarpa giraldii",
+          "name": "老鸦糊",
+          "latin_name": "Callicarpa giraldii",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Phyllanthus glaucus",
+          "name": "青灰叶下珠",
+          "latin_name": "Phyllanthus glaucus",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Lonicera maackii",
+          "name": "金银忍冬",
+          "latin_name": "Lonicera maackii",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Rosa multiflora",
+          "name": "野蔷薇",
+          "latin_name": "Rosa multiflora",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "woody:Stewartia sinensis",
+          "name": "紫茎",
+          "latin_name": "Stewartia sinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Corylopsis sinensis",
+          "name": "蜡瓣花",
+          "latin_name": "Corylopsis sinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Lindera reflexa",
+          "name": "山橿",
+          "latin_name": "Lindera reflexa",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Hamamelis mollis",
+          "name": "金缕梅",
+          "latin_name": "Hamamelis mollis",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Daphniphyllum macropodum",
+          "name": "交让木",
+          "latin_name": "Daphniphyllum macropodum",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Rhododendron maculiferum subsp. anwheiense",
+          "name": "黄山杜鹃",
+          "latin_name": "Rhododendron maculiferum subsp. anwheiense",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Photinia beauverdiana",
+          "name": "中华石楠",
+          "latin_name": "Photinia beauverdiana",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer pauciflorum",
+          "name": "稀花槭",
+          "latin_name": "Acer pauciflorum",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Euscaphis japonica",
+          "name": "野鸦椿",
+          "latin_name": "Euscaphis japonica",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Styrax obassia",
+          "name": "玉铃花",
+          "latin_name": "Styrax obassia",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Photinia hirsuta",
+          "name": "褐毛石楠",
+          "latin_name": "Photinia hirsuta",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum dilatatum",
+          "name": "荚蒾",
+          "latin_name": "Viburnum dilatatum",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum melanocarpum",
+          "name": "黑果荚蒾",
+          "latin_name": "Viburnum melanocarpum",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Euonymus hamiltonianus",
+          "name": "西南卫矛",
+          "latin_name": "Euonymus hamiltonianus",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Lonicera elisae",
+          "name": "北京忍冬",
+          "latin_name": "Lonicera elisae",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "woody:Quercus shennongii",
+          "name": "小叶青冈",
+          "latin_name": "Quercus shennongii",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Sorbus folgneri",
+          "name": "石灰花楸",
+          "latin_name": "Sorbus folgneri",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Ailanthus altissima",
+          "name": "臭椿",
+          "latin_name": "Ailanthus altissima",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Tilia japonica",
+          "name": "华东椴",
+          "latin_name": "Tilia japonica",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Kalopanax septemlobus",
+          "name": "刺楸",
+          "latin_name": "Kalopanax septemlobus",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer amplum",
+          "name": "阔叶槭",
+          "latin_name": "Acer amplum",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Elaeagnus pungens",
+          "name": "胡颓子",
+          "latin_name": "Elaeagnus pungens",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Diospyros lotus",
+          "name": "君迁子",
+          "latin_name": "Diospyros lotus",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum betulifolium",
+          "name": "桦叶荚蒾",
+          "latin_name": "Viburnum betulifolium",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Mallotus tenuifolius",
+          "name": "野桐",
+          "latin_name": "Mallotus tenuifolius",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "woody:Litsea elongata",
+          "name": "黄丹木姜子",
+          "latin_name": "Litsea elongata",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Cladrastis wilsonii",
+          "name": "香槐",
+          "latin_name": "Cladrastis wilsonii",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Emmenopterys henryi",
+          "name": "香果树",
+          "latin_name": "Emmenopterys henryi",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Idesia polycarpa",
+          "name": "山桐子",
+          "latin_name": "Idesia polycarpa",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Staphylea bumalda",
+          "name": "省沽油",
+          "latin_name": "Staphylea bumalda",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Edgeworthia chrysantha",
+          "name": "结香",
+          "latin_name": "Edgeworthia chrysantha",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Gamblea ciliata var. evodiifolia",
+          "name": "吴茱萸五加",
+          "latin_name": "Gamblea ciliata var. evodiifolia",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Yulania denudata",
+          "name": "玉兰",
+          "latin_name": "Yulania denudata",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Zelkova serrata",
+          "name": "榉树",
+          "latin_name": "Zelkova serrata",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Deutzia schneideriana",
+          "name": "长江溲疏",
+          "latin_name": "Deutzia schneideriana",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Viburnum plicatum",
+          "name": "蝴蝶戏珠花",
+          "latin_name": "Viburnum plicatum f. tomentosum",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "woody:Carpinus viminea",
+          "name": "雷公鹅耳枥",
+          "latin_name": "Carpinus viminea",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer henryi",
+          "name": "建始槭",
+          "latin_name": "Acer henryi",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "woody:Lonicera fragrantissima var. lancifolia",
+          "name": "苦糖果",
+          "latin_name": "Lonicera fragrantissima var. lancifolia",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer davidii subsp. grosseri",
+          "name": "葛萝槭",
+          "latin_name": "Acer davidii subsp. grosseri",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Maackia hupehensis",
+          "name": "马鞍树",
+          "latin_name": "Maackia hupehensis",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Carpinus cordata",
+          "name": "千金榆",
+          "latin_name": "Carpinus cordata",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Acer linganense",
+          "name": "临安槭",
+          "latin_name": "Acer linganense",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Photinia megaphylla",
+          "name": "大叶石楠",
+          "latin_name": "Photinia megaphylla",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Tetradium glabrifolium",
+          "name": "楝叶吴萸",
+          "latin_name": "Tetradium glabrifolium",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Alangium chinense",
+          "name": "八角枫",
+          "latin_name": "Alangium chinense",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Schoepfia jasminodora",
+          "name": "青皮木",
+          "latin_name": "Schoepfia jasminodora",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Yulania amoena",
+          "name": "天目玉兰",
+          "latin_name": "Yulania amoena",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Callicarpa bodinieri",
+          "name": "紫珠",
+          "latin_name": "Callicarpa bodinieri",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "woody:Pterocarya stenoptera",
+          "name": "枫杨",
+          "latin_name": "Pterocarya stenoptera",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Celtis biondii",
+          "name": "紫弹树",
+          "latin_name": "Celtis biondii",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Cornus macrophylla",
+          "name": "梾木",
+          "latin_name": "Cornus macrophylla",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Cunninghamia lanceolata",
+          "name": "杉木",
+          "latin_name": "Cunninghamia lanceolata",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Lonicera modesta",
+          "name": "下江忍冬",
+          "latin_name": "Lonicera modesta",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "woody:Litsea coreana var. sinensis",
+          "name": "豹皮樟",
+          "latin_name": "Litsea coreana var. sinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        }
+      ]
+    },
+    "bryophytes": {
+      "label": "苔藓植物",
+      "period": "固定样地海拔梯度0/1分布矩阵",
+      "species": [
+        {
+          "id": "bryophytes:Acrolejeunea sandvicensis",
+          "name": "南亚顶鳞苔",
+          "latin_name": "Acrolejeunea sandvicensis (Gottsche) Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Anoectangium thomsonii",
+          "name": "卷叶丛本藓",
+          "latin_name": "Anoectangium thomsonii Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Anomodon tristis",
+          "name": "暗绿多枝藓",
+          "latin_name": "Anomodon tristis (Ces.) Sull. & Lesq.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Atrichum angustatum",
+          "name": "狭叶仙鹤藓",
+          "latin_name": "Atrichum angustatum (Brid.) Bruch & Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Blepharostoma trichophyllum",
+          "name": "睫毛苔",
+          "latin_name": "Blepharostoma trichophyllum (L.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brachymenium nepalense",
+          "name": "短月藓",
+          "latin_name": "Brachymenium nepalense Hook.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brachythecium buchananii",
+          "name": "多褶青藓",
+          "latin_name": "Brachythecium buchananii (Hook.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brachythecium coreanum",
+          "name": "尖叶青藓",
+          "latin_name": "Brachythecium coreanum Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brachythecium piligerum",
+          "name": "毛尖青藓",
+          "latin_name": "Brachythecium piligerum Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brachythecium rutabulum",
+          "name": "卵叶青藓",
+          "latin_name": "Brachythecium rutabulum (Hedw.) Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brideliella wahlenbergii",
+          "name": "曲背藓",
+          "latin_name": "Brideliella wahlenbergii (Brid.) Fedosov, M. Stech & Ignatov",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brittonodoxa subpinnata",
+          "name": "锦藓",
+          "latin_name": "Brittonodoxa subpinnata (Brid.) W.R. Buck, P.E.A.S. Câmara & Carv.-Silva",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brothera leana",
+          "name": "白氏藓",
+          "latin_name": "Brothera leana (Sull.) Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Brotherella erythrocaulis",
+          "name": "赤茎小锦藓",
+          "latin_name": "Brotherella erythrocaulis (Mitt.) M. Fleisch.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Bryochenea vestitissima",
+          "name": "多毛细羽藓",
+          "latin_name": "Bryochenea vestitissima (Besch.) Touw",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Buckia vaucheri",
+          "name": "直叶灰藓",
+          "latin_name": "Buckia vaucheri (Lesq.) D. Ríos, M. T. Gallego & J. Guerra",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Cephaloziella spinicaulis",
+          "name": "刺茎拟大萼苔",
+          "latin_name": "Cephaloziella spinicaulis Douin",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Chionoloma tenuirostre",
+          "name": "波边毛口藓",
+          "latin_name": "Chionoloma tenuirostre (Hook. & Taylor) M. Alonso, M.J. Cano & J.A. Jiménez",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Cololejeunea raduliloba",
+          "name": "拟疣鳞苔",
+          "latin_name": "Cololejeunea raduliloba Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Conocephalum salebrosum",
+          "name": "暗色蛇苔",
+          "latin_name": "Conocephalum salebrosum Szweyk., Buczk. & Odrzyk.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Cryptolophocolea compacta",
+          "name": "Cryptolophocolea",
+          "latin_name": "Cryptolophocolea compacta (Mitt.) L. Söderstr.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ctenidium homalophyllum",
+          "name": "平叶梳藓",
+          "latin_name": "Ctenidium homalophyllum Broth. & Yasuda ex Ihsiba",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ctenidium molluscum",
+          "name": "梳藓",
+          "latin_name": "Ctenidium molluscum (Hedw.) Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranella amplexans",
+          "name": "小曲尾藓",
+          "latin_name": "Dicranella amplexans (Mitt.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranella heteromalla",
+          "name": "多形小曲尾藓",
+          "latin_name": "Dicranella heteromalla (Hedw.) Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranodontium asperulum",
+          "name": "粗叶青毛藓",
+          "latin_name": "Dicranodontium asperulum (Mitt.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranum fuscescens",
+          "name": "棕色曲尾藓",
+          "latin_name": "Dicranum fuscescens Turner",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranum hamulosum",
+          "name": "钩叶曲尾藓",
+          "latin_name": "Dicranum hamulosum Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dicranum scoparium",
+          "name": "曲尾藓",
+          "latin_name": "Dicranum scoparium Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Dilutineuron canaliculatum",
+          "name": "黄丛枝藓",
+          "latin_name": "Dilutineuron canaliculatum (Mitt. ex Cardot) Bednarek-Ochyra & Ochyra",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Distichium capillaceum",
+          "name": "对叶藓",
+          "latin_name": "Distichium capillaceum (Hedw.) Bruch & Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ditrichum heteromallum",
+          "name": "牛毛藓",
+          "latin_name": "Ditrichum heteromallum (Hedw.) E. Britton",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Drepanocladus polycarpos",
+          "name": "镰刀藓直叶变种",
+          "latin_name": "Drepanocladus polycarpos (Blandow ex Voit) Warnst.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ectropothecium dealbatum",
+          "name": "淡叶偏蒴藓",
+          "latin_name": "Ectropothecium dealbatum (Reinw. & Hornsch.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon challengeri",
+          "name": "柱蒴绢藓",
+          "latin_name": "Entodon challengeri (Paris) Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon cladorrhizans",
+          "name": "绢藓",
+          "latin_name": "Entodon cladorrhizans (Hedw.) Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon conchophyllus",
+          "name": "螺叶藓",
+          "latin_name": "Entodon conchophyllus Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon kungshanensis",
+          "name": "贡山绢藓",
+          "latin_name": "Entodon kungshanensis R. L. Hu",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon longifolius",
+          "name": "长叶绢藓",
+          "latin_name": "Entodon longifolius (Müll. Hal.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon luridus",
+          "name": "深绿绢藓",
+          "latin_name": "Entodon luridus (Griff.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon macropodus",
+          "name": "长柄绢藓",
+          "latin_name": "Entodon macropodus (Hedw.) Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon prorepens",
+          "name": "短柄绢藓",
+          "latin_name": "Entodon prorepens (Mitt.) A.Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon scariosus",
+          "name": "薄叶绢藓",
+          "latin_name": "Entodon scariosus Renauld & Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Entodon sullivantii",
+          "name": "亚美绢藓",
+          "latin_name": "Entodon sullivantii (Müll. Hal.) Lindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fabronia ciliaris",
+          "name": "八齿碎米藓",
+          "latin_name": "Fabronia ciliaris (Brid.) Brid.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fauriella tenerrima",
+          "name": "小粗疣藓",
+          "latin_name": "Fauriella tenerrima Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fissidens dubius",
+          "name": "卷叶凤尾藓",
+          "latin_name": "Fissidens dubius P. Beauv.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fissidens gymnogynus",
+          "name": "裸萼凤尾藓",
+          "latin_name": "Fissidens gymnogynus Besch.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fissidens involutus",
+          "name": "内卷凤尾藓",
+          "latin_name": "Fissidens involutus Wilson ex Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fissidens polypodioides",
+          "name": "网孔凤尾藓",
+          "latin_name": "Fissidens polypodioides Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Fissidens taxifolius",
+          "name": "鳞叶凤尾藓",
+          "latin_name": "Fissidens taxifolius Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Forsstroemia flexiramea",
+          "name": "曲枝平藓",
+          "latin_name": "Forsstroemia flexiramea (Cardot) Enroth",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Forsstroemia goughiana",
+          "name": "短肋残齿藓",
+          "latin_name": "Forsstroemia goughiana (Mitt.) S. Olsson, Enroth & D. Quandt",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Forsstroemia yezoana",
+          "name": "短齿残齿藓",
+          "latin_name": "Forsstroemia yezoana (Besch.) S. Olsson, Enroth & D. Quandt",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania aoshimensis",
+          "name": "青山耳叶苔",
+          "latin_name": "Frullania aoshimensis Horik.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania bolanderi",
+          "name": "细茎耳叶苔",
+          "latin_name": "Frullania bolanderi Austin",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania davurica",
+          "name": "达呼里耳叶苔",
+          "latin_name": "Frullania davurica Hampe ex Gottsche, Lindenb. & Nees",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania hamatiloba",
+          "name": "钩瓣耳叶苔",
+          "latin_name": "Frullania hamatiloba Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania inflata",
+          "name": "石生耳叶苔",
+          "latin_name": "Frullania inflata Gottsche",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania monocera",
+          "name": "羊角耳叶苔",
+          "latin_name": "Frullania monocera (Hook. f. & Taylor) Gottsche, Lindenb. & Nees",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania muscicola",
+          "name": "盔瓣耳叶苔",
+          "latin_name": "Frullania muscicola Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania tamarisci",
+          "name": "欧叶耳叶苔",
+          "latin_name": "Frullania tamarisci (L.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Frullania valida",
+          "name": "硬叶耳叶苔",
+          "latin_name": "Frullania valida Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Glyphomitrium warburgii",
+          "name": "东亚高领藓",
+          "latin_name": "Glyphomitrium warburgii (Broth.) Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Gollania neckerella",
+          "name": "平肋粗枝藓",
+          "latin_name": "Gollania neckerella (Müll. Hal.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Gollania ruginosa",
+          "name": "皱叶粗枝藓",
+          "latin_name": "Gollania ruginosa (Mitt.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Grimmia incurva",
+          "name": "卷叶紫萼藓",
+          "latin_name": "Grimmia incurva Schwägr.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Grimmia pilifera",
+          "name": "毛尖紫萼藓",
+          "latin_name": "Grimmia pilifera P. Beauv.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Grimmia reflexidens",
+          "name": "厚壁紫萼藓",
+          "latin_name": "Grimmia reflexidens Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Haplocladium angustifolium",
+          "name": "叶小羽藓",
+          "latin_name": "Haplocladium angustifolium (Hampe & Müll. Hal.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Haplocladium microphyllum",
+          "name": "细叶小羽藓",
+          "latin_name": "Haplocladium microphyllum (Sw. ex Hedw.) Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Herpetineuron toccoae",
+          "name": "羊角藓",
+          "latin_name": "Herpetineuron toccoae (Sull. & Lesq.) Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Heteroscyphus coalitus",
+          "name": "双齿异萼苔",
+          "latin_name": "Heteroscyphus coalitus (Hook.) Schiffn.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Heteroscyphus lophocoleoides",
+          "name": "叉齿异萼苔",
+          "latin_name": "Heteroscyphus lophocoleoides S. Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Homalothecium lutescens",
+          "name": "斜蒴藓",
+          "latin_name": "Homalothecium lutescens (Hedw.) H. Rob.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Homomallium connexum",
+          "name": "东亚毛灰藓",
+          "latin_name": "Homomallium connexum (Cardot) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Homomallium incurvatum",
+          "name": "毛灰藓",
+          "latin_name": "Homomallium incurvatum (Schrad. ex Brid.) Loeske",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Homomallium plagiangium",
+          "name": "华中毛灰藓",
+          "latin_name": "Homomallium plagiangium (Müll. Hal.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Hookeria acutifolia",
+          "name": "尖叶油藓",
+          "latin_name": "Hookeria acutifolia Hook. & Grev.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Hypnum cupressiforme",
+          "name": "灰藓",
+          "latin_name": "Hypnum cupressiforme Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Isodrepanium arcuatum",
+          "name": "钝头鳞叶藓",
+          "latin_name": "Isodrepanium arcuatum (Besch. & Sande Lac) J.J.Wang et Y.Jia",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Isopterygium albescens",
+          "name": "淡色同叶藓",
+          "latin_name": "Isopterygium albescens (Hook.) A.Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Juratzkaeella sinensis",
+          "name": "拟无毛藓",
+          "latin_name": "Juratzkaeella sinensis (M. Fleisch. ex Broth.) W. R. Buck",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lejeunea japonica",
+          "name": "日本细鳞苔",
+          "latin_name": "Lejeunea japonica Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lejeunea obscura",
+          "name": "暗绿细鳞苔",
+          "latin_name": "Lejeunea obscura Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lejeunea parva",
+          "name": "小叶细鳞苔",
+          "latin_name": "Lejeunea parva (S. Hatt.) Mizut.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lescuraea mutabilis",
+          "name": "多毛藓",
+          "latin_name": "Lescuraea mutabilis (Brid.) Lindb. ex I. Hagen",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Leucobryum glaucum",
+          "name": "白发藓",
+          "latin_name": "Leucobryum glaucum (Hedw.) Ångstr.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lindbergia brachyptera",
+          "name": "细枝藓",
+          "latin_name": "Lindbergia brachyptera (Mitt.) Kindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lophocolea bidentata",
+          "name": "Lophocolea bidentata",
+          "latin_name": "Lophocolea bidentata (L.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lophocolea heterophylla",
+          "name": "异叶齿萼苔",
+          "latin_name": "Lophocolea heterophylla (Schrad.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Lophocolea minor",
+          "name": "芽胞齿萼苔",
+          "latin_name": "Lophocolea minor Nees",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Metzgeria consanguinea",
+          "name": "狭尖叉苔",
+          "latin_name": "Metzgeria consanguinea Schiffn.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Metzgeria furcata",
+          "name": "叉苔",
+          "latin_name": "Metzgeria furcata (L.) Corda",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Metzgeria lindbergii",
+          "name": "林氏叉苔",
+          "latin_name": "Metzgeria lindbergii Schiffn.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Microlejeunea punctiformis",
+          "name": "斑叶细鳞苔",
+          "latin_name": "Microlejeunea punctiformis (Taylor) Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Miyabea fruticella",
+          "name": "瓦叶藓",
+          "latin_name": "Miyabea fruticella (Mitt.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Mnium hornum",
+          "name": "提灯藓",
+          "latin_name": "Mnium hornum Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Mnium lycopodioides",
+          "name": "平肋提灯藓",
+          "latin_name": "Mnium lycopodioides Schwägr.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Mnium marginatum",
+          "name": "具缘提灯藓",
+          "latin_name": "Mnium marginatum (Dicks.) P. Beauv.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Myuroclada maximowiczii",
+          "name": "鼠尾藓",
+          "latin_name": "Myuroclada maximowiczii (G. G. Borshch.) Steere & W. B. Schofield",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Neckera pennata",
+          "name": "平藓",
+          "latin_name": "Neckera pennata Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Neckera perpinnata",
+          "name": "翠平藓",
+          "latin_name": "Neckera perpinnata Cardot & Thér.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Odontoschisma denudatum",
+          "name": "合叶裂齿苔",
+          "latin_name": "Odontoschisma denudatum (Mart.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Okamuraea brachydictyon",
+          "name": "短枝褶藓",
+          "latin_name": "Okamuraea brachydictyon (Cardot) Nog.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Okamuraea hakoniensis",
+          "name": "长枝褶藓",
+          "latin_name": "Okamuraea hakoniensis (Mitt.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Orthotrichum consobrinum",
+          "name": "丛生木灵藓",
+          "latin_name": "Orthotrichum consobrinum Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Oticodium laevisetum",
+          "name": "无疣同蒴藓",
+          "latin_name": "Oticodium laevisetum (Sande Lac.) Huttunen, Hedenäs & Ignatov",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Palamocladium leskeoides",
+          "name": "褶叶藓",
+          "latin_name": "Palamocladium leskeoides (Hook.) E. Britton",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Physcomitrium sphaericum",
+          "name": "立碗藓",
+          "latin_name": "Physcomitrium sphaericum (C. Ludw.) Brid.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiochila hakkodensis",
+          "name": "齿萼羽苔",
+          "latin_name": "Plagiochila hakkodensis Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiochila ovalifolia",
+          "name": "卵叶羽苔",
+          "latin_name": "Plagiochila ovalifolia Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiochila sciophila",
+          "name": "刺叶羽苔",
+          "latin_name": "Plagiochila sciophila Nees ex Lindenb.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiomnium integrum",
+          "name": "全缘匐灯藓",
+          "latin_name": "Plagiomnium integrum (Bosch & Sande Lac.) T.J. Kop.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiomnium maximoviczii",
+          "name": "侧枝匐灯藓",
+          "latin_name": "Plagiomnium maximoviczii (Lindb.) T. J. Kop.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiomnium rostratum",
+          "name": "钝叶匐灯藓",
+          "latin_name": "Plagiomnium rostratum (Schrad.) T.J. Kop.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiothecium cavifolium",
+          "name": "圆条棉藓",
+          "latin_name": "Plagiothecium cavifolium (Brid.) Z. Iwats.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiothecium euryphyllum",
+          "name": "直叶棉藓",
+          "latin_name": "Plagiothecium euryphyllum (Cardot & Thér.) Z. Iwats.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiothecium neckeroideum",
+          "name": "扁平棉藓",
+          "latin_name": "Plagiothecium neckeroideum Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Plagiothecium nemorale",
+          "name": "垂蒴棉藓",
+          "latin_name": "Plagiothecium nemorale (Mitt.) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pleuridium strictum",
+          "name": "卷叶牛毛藓",
+          "latin_name": "Pleuridium strictum (Sw. ex F. Weber & D. Mohr) Jan Kučera, Brinda & Fedosov",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pogonatum inflexum",
+          "name": "东亚小金发藓",
+          "latin_name": "Pogonatum inflexum (Lindb.) Sande Lac.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pogonatum japonicum",
+          "name": "东北小金发藓",
+          "latin_name": "Pogonatum japonicum Sull. & Lesq.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pogonatum neesii",
+          "name": "硬叶小金发藓",
+          "latin_name": "Pogonatum neesii (Müll. Hal.) Dozy",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella caespitans",
+          "name": "丛生光萼苔",
+          "latin_name": "Porella caespitans (Steph.) S. Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella chinensis",
+          "name": "中华光萼苔",
+          "latin_name": "Porella chinensis (Steph.) S. Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella grandiloba",
+          "name": "短瓣光萼苔",
+          "latin_name": "Porella grandiloba Lindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella handelii",
+          "name": "尾尖光萼苔",
+          "latin_name": "Porella handelii S. Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella nitens",
+          "name": "亮叶光萼苔",
+          "latin_name": "Porella nitens (Steph.) S. Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella perrottetiana",
+          "name": "毛边光萼苔",
+          "latin_name": "Porella perrottetiana (Mont.) Trevis.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Porella ulophylla",
+          "name": "多瓣苔",
+          "latin_name": "Porella ulophylla (Steph.) S.Hatt.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pseudanomodon giraldii",
+          "name": "尖叶牛舌藓",
+          "latin_name": "Pseudanomodon giraldii (Müll. Hal.) Ignatov & Fedosov",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pseudohygrohypnum fauriei",
+          "name": "东亚灰藓",
+          "latin_name": "Pseudohygrohypnum fauriei (Cardot) Jan Kučera & Ignatov",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pseudoleskeella catenulata",
+          "name": "假细罗藓",
+          "latin_name": "Pseudoleskeella catenulata (Brid. ex Schrad.) Kindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pseudoleskeella nervosa",
+          "name": "细罗藓",
+          "latin_name": "Pseudoleskeella nervosa (Brid.) Nyholm",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pseudotaxiphyllum pohliicarpum",
+          "name": "东亚拟鳞叶藓",
+          "latin_name": "Pseudotaxiphyllum pohliicarpum (Sull. & Lesq.) Z. Iwats.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ptychomitrium formosicum",
+          "name": "台湾缩叶藓",
+          "latin_name": "Ptychomitrium formosicum Broth. & Yasuda",
+          "records": [
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ptychomitrium linearifolium",
+          "name": "狭叶缩叶藓",
+          "latin_name": "Ptychomitrium linearifolium Reimers",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pylaisia polyantha",
+          "name": "金灰藓",
+          "latin_name": "Pylaisia polyantha (Hedw.) Schimp.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pylaisiadelpha tenuirostris",
+          "name": "弯叶毛锦藓",
+          "latin_name": "Pylaisiadelpha tenuirostris (Bruch & Schimp. ex Sull.) W. R. Buck",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Pylaisiadelpha yokohamae",
+          "name": "短叶毛锦藓",
+          "latin_name": "Pylaisiadelpha yokohamae (Broth.) W. R. Buck",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Radula complanata",
+          "name": "扁萼苔",
+          "latin_name": "Radula complanata (L.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Radula japonica",
+          "name": "日本扁萼苔",
+          "latin_name": "Radula japonica Gottsche ex Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Radula tokiensis",
+          "name": "东京扁萼苔",
+          "latin_name": "Radula tokiensis Steph.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhodobryum laxelimbatum",
+          "name": "阔边大叶藓",
+          "latin_name": "Rhodobryum laxelimbatum (Hampe ex Ochi) Z. Iwats. & T.J. Kop.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhynchostegium contractum",
+          "name": "缩叶长喙藓",
+          "latin_name": "Rhynchostegium contractum Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhynchostegium fauriei",
+          "name": "狭叶长喙藓",
+          "latin_name": "Rhynchostegium fauriei Cardot",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhynchostegium pallidifolium",
+          "name": "匐枝长喙藓",
+          "latin_name": "Rhynchostegium pallidifolium (Mitt.) A.Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhynchostegium psilopodium",
+          "name": "光柄细喙藓",
+          "latin_name": "Rhynchostegium psilopodium Ignatov & Huttunen",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhynchostegium subspeciosum",
+          "name": "美丽长喙藓",
+          "latin_name": "Rhynchostegium subspeciosum (Müll. Hal.) Müll. Hal.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Rhytidiadelphus squarrosus",
+          "name": "拟垂枝藓",
+          "latin_name": "Rhytidiadelphus squarrosus (Hedw.) Warnst.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Scapania ligulata subsp. stephanii",
+          "name": "多齿舌叶合叶苔",
+          "latin_name": "Scapania ligulata subsp. stephanii (Müll. Frib.) Potemkin, Piippo & T. J. Kop.",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Scapania undulata",
+          "name": "合叶苔",
+          "latin_name": "Scapania undulata (L.) Dumort.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Schwetschkea laxa",
+          "name": "东亚附干藓",
+          "latin_name": "Schwetschkea laxa (Wilson) A. Jaeger",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Schwetschkeopsis fabronia",
+          "name": "拟附干藓",
+          "latin_name": "Schwetschkeopsis fabronia (Schwägr.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Stereodon hamulosus",
+          "name": "弯叶灰藓",
+          "latin_name": "Stereodon hamulosus (Schimp.) Lindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Syzygiella autumnalis",
+          "name": "圆叶苔",
+          "latin_name": "Syzygiella autumnalis (DC.) K.Feldberg, Váňa, Hentschel & Heinrichs",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Taxiphyllum cuspidifolium",
+          "name": "凸尖鳞叶藓",
+          "latin_name": "Taxiphyllum cuspidifolium (Cardot) Z. Iwats.",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Taxiphyllum taxirameum",
+          "name": "鳞叶藓",
+          "latin_name": "Taxiphyllum taxirameum (Mitt.) M. Fleisch.",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Thuidium cymbifolium",
+          "name": "大羽藓",
+          "latin_name": "Thuidium cymbifolium (Dozy & Molk.) Dozy & Molk.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Thuidium kanedae",
+          "name": "短肋羽藓",
+          "latin_name": "Thuidium kanedae Sakurai",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Thuidium pristocalyx",
+          "name": "灰羽藓",
+          "latin_name": "Thuidium pristocalyx (Müll. Hal.) A. Jaeger var. pristocalyx",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Trachycystis microphylla",
+          "name": "疣灯藓",
+          "latin_name": "Trachycystis microphylla (Dozy & Molk.) Lindb.",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Trichostomum brachydontium",
+          "name": "毛口藓",
+          "latin_name": "Trichostomum brachydontium Bruch",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Trichostomum zanderi",
+          "name": "芒尖毛口藓",
+          "latin_name": "Trichostomum zanderi Redf. & B. C. Tan",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Ulota crispa",
+          "name": "卷叶藓",
+          "latin_name": "Ulota crispa (Hedw.) Brid.",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Weisiopsis plicata",
+          "name": "小墙藓",
+          "latin_name": "Weisiopsis plicata (Mitt.) Broth.",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Weissia brachycarpa",
+          "name": "小口小石藓",
+          "latin_name": "Weissia brachycarpa (Nees & Hornsch.) Jur.",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Weissia controversa",
+          "name": "小石藓",
+          "latin_name": "Weissia controversa Hedw.",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Weissia edentula",
+          "name": "缺齿小石藓",
+          "latin_name": "Weissia edentula Mitt.",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "bryophytes:Wijkia hornschuchii",
+          "name": "角状刺枝藓",
+          "latin_name": "Wijkia hornschuchii (Dozy & Molk.) H.A. Crum",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        }
+      ]
+    },
+    "birds": {
+      "label": "鸟类",
+      "period": "2024年6月—2026年6月红外相机记录",
+      "species": [
+        {
+          "id": "birds:sp-014",
+          "name": "勺鸡",
+          "latin_name": "Pucrasia macrolopha",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-015",
+          "name": "白冠长尾雉",
+          "latin_name": "Syrmaticus reevesii",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-016",
+          "name": "山斑鸠",
+          "latin_name": "Streptopelia orientalis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-017",
+          "name": "灰头绿啄木鸟",
+          "latin_name": "Picus canus",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-018",
+          "name": "大斑啄木鸟",
+          "latin_name": "Dendrocopos major",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-019",
+          "name": "紫啸鸫",
+          "latin_name": "Myophonus caeruleus",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-020",
+          "name": "红胁蓝尾鸲",
+          "latin_name": "Tarsiger cyanurus",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-021",
+          "name": "虎斑地鸫",
+          "latin_name": "Zoothera aurea",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-022",
+          "name": "灰背鸫",
+          "latin_name": "Turdus hortulorum",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-023",
+          "name": "白腹鸫",
+          "latin_name": "Turdus pallidus",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-024",
+          "name": "乌鸫",
+          "latin_name": "Turdus mandarinus",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-025",
+          "name": "斑鸫",
+          "latin_name": "Turdus eunomus",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-026",
+          "name": "大嘴乌鸦",
+          "latin_name": "Corvus macrorhynchos",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-027",
+          "name": "小嘴乌鸦",
+          "latin_name": "Corvus corone",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-028",
+          "name": "红嘴蓝鹊",
+          "latin_name": "Urocissa erythroryncha",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-029",
+          "name": "松鸦",
+          "latin_name": "Garrulus glandarius",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-030",
+          "name": "画眉",
+          "latin_name": "Garrulax canorus",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-031",
+          "name": "黑领噪鹛",
+          "latin_name": "Pterorhinus pectoralis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-032",
+          "name": "红嘴相思鸟",
+          "latin_name": "Leiothrix lutea",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-033",
+          "name": "棕颈钩嘴鹛",
+          "latin_name": "Pomatorhinus ruficollis",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-034",
+          "name": "大山雀",
+          "latin_name": "Parus minor",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-035",
+          "name": "燕雀",
+          "latin_name": "Fringilla montifringilla",
+          "records": [
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "birds:sp-036",
+          "name": "树鹨",
+          "latin_name": "Anthus hodgsoni",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        }
+      ]
+    },
+    "mammals": {
+      "label": "兽类",
+      "period": "2024年6月—2026年6月红外相机记录",
+      "species": [
+        {
+          "id": "mammals:sp-001",
+          "name": "东北刺猬",
+          "latin_name": "Erinaceus amurensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-002",
+          "name": "赤腹松鼠",
+          "latin_name": "Callosciurus erythraeus",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-003",
+          "name": "岩松鼠",
+          "latin_name": "Sciurotamias davidianus",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-004",
+          "name": "蒙古兔",
+          "latin_name": "Lepus tolai",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-005",
+          "name": "猪獾",
+          "latin_name": "Arctonyx collaris",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-006",
+          "name": "亚洲狗獾",
+          "latin_name": "Meles leucurus",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-007",
+          "name": "鼬獾",
+          "latin_name": "Melogale moschata",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-008",
+          "name": "黄鼬",
+          "latin_name": "Mustela sibirica",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-009",
+          "name": "花面狸",
+          "latin_name": "Paguma larvata",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-010",
+          "name": "貉",
+          "latin_name": "Nyctereutes procyonoides",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-011",
+          "name": "小麂",
+          "latin_name": "Muntiacus reevesi",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-012",
+          "name": "安徽麝",
+          "latin_name": "Moschus anhuiensis",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "mammals:sp-013",
+          "name": "野猪",
+          "latin_name": "Sus scrofa",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
