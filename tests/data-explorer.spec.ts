@@ -1,4 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import speciesData from "../public/data/species-elevations.json" with { type: "json" };
+
+async function addSpecies(page: Page, query: string) {
+  await page.getByLabel("搜索物种").fill(query);
+  await page.getByRole("listbox", { name: "物种搜索结果" }).getByRole("option").first().click();
+}
+
 test("loads weekly environment means without daily records or extrema", async ({ page }) => {
   const requests = [] as string[];
   const dailyRequests = [] as string[];
@@ -48,7 +55,7 @@ test("data explorer omits plant community and redirects legacy community links",
   await page.goto("./data/?plot=TTZ-1&year=2019&topic=community");
   await expect(page.locator(".chart-canvas")).toBeVisible();
   await expect(page.getByLabel("主题")).toHaveValue("environment");
-  await expect(page.getByLabel("主题").locator("option")).toHaveText(["环境监测", "树木生长"]);
+  await expect(page.getByLabel("主题").locator("option")).toHaveText(["环境监测", "树木生长", "物种海拔分布"]);
   await expect(page.locator(".community-composition")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("植物群落");
   await expect(page).toHaveURL(/topic=environment/);
@@ -97,5 +104,112 @@ test("supports cross-plot and cross-year comparison modes and chart export only"
   await page.getByLabel("主题").selectOption("growth");
   await expect(page.locator(".data-title h2")).toContainText("物种年胸径生长量（跨年份对比）");
   await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /柱状图/);
+});
+
+test.describe("species elevation explorer", () => {
+  test("species elevation starts empty and summarizes a single-record species", async ({ page }) => {
+    await page.goto("./data/?topic=species&group=bryophytes");
+
+    await expect(page.getByLabel("主题")).toHaveValue("species");
+    await expect(page.getByText("请选择1—10个物种", { exact: true })).toBeVisible();
+    await expect(page.locator(".species-elevation-chart")).toHaveCount(0);
+    await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
+
+    await page.getByLabel("搜索物种").fill("卷叶丛本藓");
+    await page.getByRole("option", { name: /卷叶丛本藓/ }).click();
+
+    await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /苔藓植物/);
+    await expect(page.locator(".species-elevation-chart")).toHaveAttribute("aria-label", /卷叶丛本藓/);
+    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+    const row = page.locator(".species-elevation-summary tbody tr").first();
+    await expect(row).toContainText("917.89");
+    await expect(row).toContainText("0");
+    await expect(row).toContainText("1 / 10");
+    await expect(page.locator(".selected-species-chip")).toHaveCount(1);
+
+    const url = new URL(page.url());
+    expect(url.searchParams.get("group")).toBe("bryophytes");
+    expect(url.searchParams.get("taxa")).toBe("bryophytes:Anoectangium thomsonii");
+    for (const key of ["plot", "year", "metric", "month", "mode", "compare"]) {
+      expect(url.searchParams.has(key)).toBe(false);
+    }
+  });
+
+  test("species elevation supports Latin search, range summaries, removal, and clearing", async ({ page }) => {
+    await page.goto("./data/?topic=species&group=bryophytes&taxa=bryophytes%3AAnoectangium%20thomsonii");
+    await addSpecies(page, "Anomodon tristis");
+
+    const rows = page.locator(".species-elevation-summary tbody tr");
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(1)).toContainText("暗绿多枝藓");
+    await expect(rows.nth(1)).toContainText("630.22");
+    await expect(rows.nth(1)).toContainText("1586.55");
+    await expect(rows.nth(1)).toContainText("956.33");
+    await expect(rows.nth(1)).toContainText("10 / 10");
+
+    await page.getByRole("button", { name: "移除卷叶丛本藓" }).click();
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("暗绿多枝藓");
+    await page.getByRole("button", { name: "清空全部物种" }).click();
+    await expect(page.locator(".selected-species-chip")).toHaveCount(0);
+    await expect(page.getByText("请选择1—10个物种", { exact: true })).toBeVisible();
+    expect(new URL(page.url()).searchParams.has("taxa")).toBe(false);
+  });
+
+  test("species elevation restores valid URL taxa, ignores invalid IDs, and clears on group change", async ({ page }) => {
+    const valid = "bryophytes:Anoectangium thomsonii";
+    const otherGroup = "birds:sp-014";
+    await page.goto(`./data/?topic=species&group=bryophytes&taxa=${encodeURIComponent(`missing,${valid},${otherGroup},${valid}`)}`);
+
+    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+    await expect(page.locator(".selected-species-chip")).toContainText("卷叶丛本藓");
+    expect(new URL(page.url()).searchParams.get("taxa")).toBe(valid);
+    await page.reload();
+    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+
+    await page.getByRole("tab", { name: "鸟类", exact: true }).click();
+    await expect(page.locator(".selected-species-chip")).toHaveCount(0);
+    await expect(page.locator(".species-elevation-chart")).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.get("group")).toBe("birds");
+    expect(new URL(page.url()).searchParams.has("taxa")).toBe(false);
+
+    await page.goto("./data/?topic=species&group=invalid&taxa=missing");
+    await expect(page.getByRole("tab", { name: "木本植物", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("请选择1—10个物种", { exact: true })).toBeVisible();
+  });
+
+  test("species elevation enforces the ten-species limit without duplicating taxa", async ({ page }) => {
+    const species = speciesData.groups.bryophytes.species;
+    const taxa = species.slice(0, 11).map(item => item.id);
+    await page.goto(`./data/?topic=species&group=bryophytes&taxa=${encodeURIComponent(taxa.join(","))}`);
+
+    await expect(page.locator(".selected-species-chip")).toHaveCount(10);
+    await expect(page.getByText("最多选择10个物种", { exact: true })).toBeVisible();
+    await expect(page.getByLabel("搜索物种")).toBeDisabled();
+    expect(new URL(page.url()).searchParams.get("taxa")?.split(",")).toEqual(taxa.slice(0, 10));
+
+    await page.getByRole("button", { name: `移除${species[0].name}` }).click();
+    await expect(page.locator(".selected-species-chip")).toHaveCount(9);
+    await addSpecies(page, species[0].latin_name);
+    await expect(page.locator(".selected-species-chip")).toHaveCount(10);
+    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(10);
+  });
+
+  test("species elevation isolates requests and query state and fits a 390px viewport", async ({ page }) => {
+    const requests: string[] = [];
+    page.on("request", request => requests.push(request.url()));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./data/?topic=species&group=bryophytes&taxa=bryophytes%3AAnoectangium%20thomsonii&plot=TTZ-1&year=2024&metric=air_temperature&month=01&mode=compare-plots&compare=TTZ-2");
+
+    await expect(page.locator(".data-app")).toHaveAttribute("data-hydrated", "true");
+    await expect(page.locator(".species-elevation-summary tbody tr")).toHaveCount(1);
+    await expect(page.locator(".species-elevation-summary")).toHaveAttribute("aria-label", /卷叶丛本藓/);
+    expect(requests.some(url => url.includes("/env-weekly/") || url.includes("growth-annual"))).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const url = new URL(page.url());
+    for (const key of ["plot", "year", "metric", "month", "mode", "compare"]) {
+      expect(url.searchParams.has(key)).toBe(false);
+    }
+  });
 });
 

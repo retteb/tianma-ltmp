@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ECharts } from "echarts/core";
-import type { AnnualSpeciesGrowthSummary, EnvironmentRecord, Plot } from "../../types";
+import type { AnnualSpeciesGrowthSummary, EnvironmentRecord, Plot, SpeciesElevationData } from "../../types";
 import { loadEnvironment, loadGrowth } from "../../lib/dataClient";
 import {
   buildEnvPlotComparison,
@@ -16,6 +16,7 @@ import {
 } from "../../lib/queryState";
 import EnvironmentChart from "./EnvironmentChart";
 import GrowthChart from "./GrowthChart";
+import SpeciesElevationExplorer from "./SpeciesElevationExplorer";
 
 const METRICS = [
   { id: "air_temperature", label: "空气温度", unit: "℃" },
@@ -34,7 +35,7 @@ const WITHHELD_SOIL_METRICS = new Set([
   "soil_moisture",
 ]);
 
-type Topic = "environment" | "growth";
+type Topic = "environment" | "growth" | "species";
 
 function isWithheld(plotId: string, metric: string): boolean {
   return plotId === "TTZ-4" && WITHHELD_SOIL_METRICS.has(metric);
@@ -47,8 +48,10 @@ function defaultComparePlot(primary: string): string {
 
 export default function DataExplorer({
   plots,
+  speciesElevations,
 }: {
   plots: Plot[];
+  speciesElevations: SpeciesElevationData;
 }) {
   const [plot, setPlot] = useState("TTZ-1");
   const [year, setYear] = useState(2024);
@@ -89,7 +92,7 @@ export default function DataExplorer({
     if (YEARS.includes(Number(query.get("year")) as (typeof YEARS)[number])) {
       setYear(Number(query.get("year")));
     }
-    if (["environment", "growth"].includes(query.get("topic") || "")) {
+    if (["environment", "growth", "species"].includes(query.get("topic") || "")) {
       setTopic(query.get("topic") as Topic);
     }
     if (METRICS.some((item) => item.id === query.get("metric"))) {
@@ -124,6 +127,16 @@ export default function DataExplorer({
   useEffect(() => {
     if (!loaded) return;
     const url = new URL(window.location.href);
+    if (topic === "species") {
+      url.searchParams.set("topic", "species");
+      for (const key of ["plot", "year", "metric", "month", "mode", "compare"]) {
+        url.searchParams.delete(key);
+      }
+      safeReplaceUrl(url);
+      return;
+    }
+    url.searchParams.delete("group");
+    url.searchParams.delete("taxa");
     const entries: Record<string, string> = {
       plot,
       year: effectiveMode === "compare-years" ? "" : String(year),
@@ -145,6 +158,11 @@ export default function DataExplorer({
     if (!loaded) return;
     const controller = new AbortController();
     setError("");
+
+    if (topic === "species") {
+      setLoading(false);
+      return () => controller.abort();
+    }
 
     const selectedPlots =
       effectiveMode === "compare-plots" ? [plot, ...activeComparePlots] : [plot];
@@ -329,6 +347,39 @@ export default function DataExplorer({
 
   const canExportPng = !singleWithheld && !error;
 
+  if (topic === "species") {
+    return (
+      <div className="data-app" data-hydrated={loaded ? "true" : undefined}>
+        <div className="filter-bar">
+          <label>
+            主题
+            <select value={topic} onChange={(event) => setTopic(event.target.value as Topic)}>
+              <option value="environment">环境监测</option>
+              <option value="growth">树木生长</option>
+            <option value="species">物种海拔分布</option>
+            </select>
+          </label>
+        </div>
+        <section className="data-view" aria-live="polite">
+          <div className="data-title">
+            <div>
+              <span className="kicker">固定样地 · 物种记录</span>
+              <h2>物种海拔分布</h2>
+            </div>
+            <div className="data-title-right">
+              <span className="data-status">历史调查 · 非实时</span>
+            </div>
+          </div>
+          <SpeciesElevationExplorer data={speciesElevations} />
+          <aside className="metric-help">
+            <h3>记录说明</h3>
+            <p>分布范围仅表示本平台固定样地记录，不代表物种的实际地理分布边界或连续海拔分布。浅色范围线仅连接最低与最高记录海拔；单点物种不绘制范围线。</p>
+          </aside>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="data-app" data-hydrated={loaded ? "true" : undefined}>
       <div className="filter-bar">
@@ -337,6 +388,7 @@ export default function DataExplorer({
           <select value={topic} onChange={(e) => setTopic(e.target.value as Topic)}>
             <option value="environment">环境监测</option>
             <option value="growth">树木生长</option>
+              <option value="species">物种海拔分布</option>
           </select>
         </label>
         <label>

@@ -1,4 +1,5 @@
 import { clientUrl } from "../config/site";
+import type { SpeciesElevationGroupId } from "../types";
 
 export type ExploreMode = "single" | "compare-plots" | "compare-years";
 
@@ -12,6 +13,37 @@ export function isKnownPlot(id: string | null | undefined): id is string {
 
 /** Homepage hosts both the plot explorer and the species filter, so they use separate keys. */
 export const SPECIES_PLOT_PARAM = "species_plot";
+
+export const SPECIES_ELEVATION_GROUP_IDS = [
+  "woody",
+  "bryophytes",
+  "birds",
+  "mammals",
+] as const satisfies readonly SpeciesElevationGroupId[];
+
+export function parseSpeciesElevationGroup(value: string | null): SpeciesElevationGroupId {
+  return SPECIES_ELEVATION_GROUP_IDS.includes(value as SpeciesElevationGroupId)
+    ? value as SpeciesElevationGroupId
+    : "woody";
+}
+
+export function parseSpeciesElevationTaxa(
+  value: string | null,
+  validIds: ReadonlySet<string>,
+  limit = 10,
+): string[] {
+  if (!value) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const raw of value.split(",")) {
+    const id = raw.trim();
+    if (!validIds.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    result.push(id);
+    if (result.length >= limit) break;
+  }
+  return result;
+}
 
 export function parsePlotQuery(search: string, key = "plot"): { plot?: string } {
   const plot = new URLSearchParams(search).get(key) || "";
