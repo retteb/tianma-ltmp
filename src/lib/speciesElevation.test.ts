@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import data from "../../public/data/species-elevations.json";
 import type { SpeciesElevationData, SpeciesElevationGroupId, SpeciesElevationPlotRecord } from "../types";
-import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES } from "./speciesElevation";
+import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES, SPECIES_ELEVATION_RANGE_SERIES } from "./speciesElevation";
 
 const singleRecord: SpeciesElevationPlotRecord[] = [
   { plot_id: "TTZ-8", elevation: 917.89 },
@@ -72,5 +72,12 @@ describe("species elevation chart axes", () => {
     expect(SPECIES_ELEVATION_AXES.y.name).toBe("固定样地标准海拔（m）");
     expect(SPECIES_ELEVATION_AXES.y.min).toBe(600);
     expect(SPECIES_ELEVATION_AXES.y.max).toBe(1620);
+  });
+});
+
+describe("species elevation range legend", () => {
+  it("uses the same light green for the range line and its legend", () => {
+    expect(SPECIES_ELEVATION_RANGE_SERIES.itemStyle.color).toBe("#b7c9bb");
+    expect(SPECIES_ELEVATION_RANGE_SERIES.lineStyle.color).toBe("#b7c9bb");
   });
 });

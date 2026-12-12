@@ -13,7 +13,7 @@ import {
   safeReplaceUrl,
   SPECIES_ELEVATION_GROUP_IDS,
 } from "../../lib/queryState";
-import { speciesRange, SPECIES_ELEVATION_AXES } from "../../lib/speciesElevation";
+import { speciesRange, SPECIES_ELEVATION_AXES, SPECIES_ELEVATION_RANGE_SERIES } from "../../lib/speciesElevation";
 
 echarts.use([CustomChart]);
 
@@ -40,7 +40,7 @@ function SpeciesElevationChart({
       return {
         type: "line",
         shape: { x1: start[0], y1: start[1], x2: end[0], y2: end[1] },
-        style: { stroke: "#b7c9bb", lineWidth: 5, lineCap: "round" },
+        style: { stroke: SPECIES_ELEVATION_RANGE_SERIES.lineStyle.color, lineWidth: 5, lineCap: "round" },
         silent: true,
       };
     };
@@ -78,6 +78,7 @@ function SpeciesElevationChart({
           type: "custom",
           renderItem: renderRange,
           data: species.map(item => item.id),
+          itemStyle: SPECIES_ELEVATION_RANGE_SERIES.itemStyle,
           z: 1,
         },
         {

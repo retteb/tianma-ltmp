@@ -12,6 +12,11 @@ export const SPECIES_ELEVATION_AXES = {
   },
 } as const;
 
+export const SPECIES_ELEVATION_RANGE_SERIES = {
+  itemStyle: { color: "#b7c9bb" },
+  lineStyle: { color: "#b7c9bb" },
+} as const;
+
 export function summarizeSpecies(records: SpeciesElevationPlotRecord[]) {
   if (records.length === 0) throw new Error("Species has no elevation records");
 
