@@ -17,8 +17,9 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "首页", href: "/" },
   { label: "数据探索", href: "/data/" },
-  { label: "影音记录", href: "/media/" },
+  { label: "森林结构", href: "/forest/" },
   { label: "物种名录", href: "/species/" },
+  { label: "影音记录", href: "/media/" },
 ];
 
 /** Homepage sections, in the fixed display order. */

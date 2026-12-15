@@ -522,7 +522,7 @@
     width: 100%;
   }
 
-  .species-elevation-chart {
+  .species-elevation-chart.is-comparison {
     min-width: 640px;
   }
 }

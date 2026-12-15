@@ -500,7 +500,7 @@ export default function DataExplorer({
             <h2>{headingText}</h2>
           </div>
           <div className="data-title-right">
-            <span className="data-status">历史监测 · 非实时</span>
+            <span className="data-status">2023—2025年 · 历史监测 · 非实时</span>
             {canExportPng && (
               <button type="button" className="export-btn" onClick={handleExportPng}>
                 导出图表 PNG

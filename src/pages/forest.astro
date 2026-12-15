@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ForestExplorer from "../components/forest/ForestExplorer";
+import "../styles/forest.css";
+---
+<BaseLayout title="森林结构" description="从630米到1587米，比较天马保护区十块固定样地的三维森林、地形与垂直剖面。">
+  <header class="page-intro forest-intro">
+    <div class="container">
+      <div class="kicker">FOREST STRUCTURE　 /　 630–1587 M</div>
+      <h1>森林结构</h1>
+      <p>从林下到树冠，沿海拔梯度走进十块固定样地。选择样地，探索手持与无人机激光雷达记录的森林空间。</p>
+    </div>
+  </header>
+  <div class="forest-wrap"><ForestExplorer client:load /></div>
+</BaseLayout>

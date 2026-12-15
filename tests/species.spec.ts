@@ -1,5 +1,17 @@
 import { expect, test } from "@playwright/test";
 
+test("木本名录按记录计数", async ({ page }) => {
+  await page.goto("./species/");
+  await expect(page.locator(".species-catalog")).toHaveAttribute("data-hydrated", "true");
+  const count = page.locator(".catalog-count");
+  await expect(count).toHaveText("当前显示 111 / 111 条记录");
+  await page.getByLabel("搜索名录").fill("Viburnum dilatatum");
+  await expect(count).toHaveText("当前显示 2 / 111 条记录");
+  await expect(page.locator(".catalog-table tbody tr")).toHaveCount(2);
+  await page.getByRole("button", { name: "重置筛选" }).click();
+  await expect(count).toHaveText("当前显示 111 / 111 条记录");
+});
+
 test("species catalog separates five groups and searches plant taxonomy", async ({ page }) => {
   await page.goto("./species/");
   await expect(page.locator(".species-catalog")).toHaveAttribute("data-hydrated", "true");

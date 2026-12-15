@@ -3,6 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 const pages = [
   "./",
+  "./forest/",
+  "./forest/?view=gradient",
   "./plots/ttz-1/",
   "./data/",
   "./data/?topic=species&group=bryophytes",

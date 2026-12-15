@@ -3,6 +3,23 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SpeciesCatalog from "../../components/species/SpeciesCatalog";
 import plants from "../../../public/data/plant-catalogs.json";
 import catalog from "../../../public/data/species.json";
+import elevations from "../../../public/data/species-elevations.json";
+
+const links: Record<string, string> = {};
+const seen = new Set<string>();
+for (const [group, data] of Object.entries(elevations.groups)) {
+  for (const species of data.species) {
+    const key = group === "birds" || group === "mammals"
+      ? species.id
+      : JSON.stringify([group, species.name, species.latin_name]);
+    if (seen.has(key)) {
+      delete links[key];
+      continue;
+    }
+    seen.add(key);
+    if (species.records.length) links[key] = species.id;
+  }
+}
 ---
 <BaseLayout title="物种名录" description="检索木本植物、草本植物、苔藓植物以及红外相机记录的鸟类和兽类。">
   <header class="page-intro">
@@ -13,7 +30,7 @@ import catalog from "../../../public/data/species.json";
   </header>
   <section class="section">
     <div class="container">
-      <SpeciesCatalog plants={plants} taxa={catalog.taxa} client:load />
+      <SpeciesCatalog plants={plants} taxa={catalog.taxa} links={links} client:load />
     </div>
   </section>
 </BaseLayout>

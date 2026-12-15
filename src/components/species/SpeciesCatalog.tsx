@@ -10,13 +10,16 @@ const CATEGORIES = [
 ] as const;
 
 type Category = typeof CATEGORIES[number]["id"];
+const COLUMNS = ["中文名", "拉丁名", "科中文名", "科拉丁名", "属中文名", "属拉丁名"];
 
 export default function SpeciesCatalog({
   plants,
   taxa,
+  links,
 }: {
   plants: Record<"woody" | "herbaceous" | "bryophytes", PlantCatalogRecord[]>;
   taxa: Taxon[];
+  links: Record<string, string>;
 }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => { root.current?.setAttribute("data-hydrated", "true"); }, []);
@@ -36,6 +39,16 @@ export default function SpeciesCatalog({
       .includes(normalized),
   );
 
+  function elevationLink(item: PlantCatalogRecord | Taxon) {
+    const key = "id" in item
+      ? `${category}:${item.id}`
+      : JSON.stringify([category, item.name, item.latin_name]);
+    const id = links[key];
+    if (!id) return null;
+    const params = new URLSearchParams({ topic: "species", group: category, taxa: id });
+    return <a data-elevation="" href={`../data/?${params}`} aria-label={`查看海拔记录（${item.name}）`}>查看海拔记录</a>;
+  }
+
   return <div className="species-catalog" ref={root}>
     <div className="catalog-tabs" role="tablist" aria-label="物种名录类群">
       {CATEGORIES.map(item => <button
@@ -48,6 +61,7 @@ export default function SpeciesCatalog({
     </div>
 
     <section className="catalog-browser">
+        {category === "herbaceous" && <p>本期仅提供草本名录，暂无对应海拔记录。</p>}
         <div className="catalog-controls">
           <label>
             搜索名录
@@ -55,12 +69,17 @@ export default function SpeciesCatalog({
           </label>
           {query && <button type="button" className="button-reset" onClick={() => setQuery("")}>重置筛选</button>}
         </div>
-        <p className="catalog-count" aria-live="polite">当前显示 {filtered.length} / {records.length} 种</p>
+        <p className="catalog-count" aria-live="polite">当前显示 {filtered.length} / {records.length} 条记录</p>
         <div className="table-scroll">
           <table className="data-table catalog-table">
-            <thead><tr><th>中文名</th><th>拉丁名</th><th>科中文名</th><th>科拉丁名</th><th>属中文名</th><th>属拉丁名</th></tr></thead>
+            <thead><tr>{COLUMNS.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
             <tbody>{filtered.map(item => <tr key={`${item.name}-${item.latin_name}`}>
-              <td>{item.name}</td><td><i>{item.latin_name}</i></td><td>{item.family || "—"}</td><td>{item.family_latin || "—"}</td><td>{item.genus || "—"}</td><td>{item.genus_latin || "—"}</td>
+              <td data-label={COLUMNS[0]}>{item.name}{elevationLink(item)}</td>
+              <td data-label={COLUMNS[1]}><i>{item.latin_name}</i></td>
+              <td data-label={COLUMNS[2]}>{item.family || "—"}</td>
+              <td data-label={COLUMNS[3]}>{item.family_latin || "—"}</td>
+              <td data-label={COLUMNS[4]}>{item.genus || "—"}</td>
+              <td data-label={COLUMNS[5]}>{item.genus_latin || "—"}</td>
             </tr>)}</tbody>
           </table>
         </div>

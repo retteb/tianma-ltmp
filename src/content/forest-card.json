@@ -1,0 +1,72 @@
+{
+  "TTZ-1": {
+    "slope": 26.71,
+    "aspect": 71.33,
+    "direction": "东",
+    "h95": 9.7,
+    "note": ""
+  },
+  "TTZ-2": {
+    "slope": 31.76,
+    "aspect": 120.14,
+    "direction": "东南",
+    "h95": 11.98,
+    "note": ""
+  },
+  "TTZ-3": {
+    "slope": 32.26,
+    "aspect": 128.1,
+    "direction": "东南",
+    "h95": 15.65,
+    "note": ""
+  },
+  "TTZ-4": {
+    "slope": 32.2,
+    "aspect": 77.47,
+    "direction": "东",
+    "h95": 14.9,
+    "note": ""
+  },
+  "TTZ-5": {
+    "slope": 26.05,
+    "aspect": 152.46,
+    "direction": "东南",
+    "h95": 23.0,
+    "note": "待核验"
+  },
+  "TTZ-6": {
+    "slope": 37.14,
+    "aspect": 91.58,
+    "direction": "东",
+    "h95": 15.01,
+    "note": "周边估算"
+  },
+  "TTZ-7": {
+    "slope": 17.35,
+    "aspect": 274.18,
+    "direction": "西",
+    "h95": 22.95,
+    "note": "待核验"
+  },
+  "TTZ-8": {
+    "slope": 4.68,
+    "aspect": 297.66,
+    "direction": "西北",
+    "h95": 17.64,
+    "note": ""
+  },
+  "TTZ-9": {
+    "slope": 13.86,
+    "aspect": 262.56,
+    "direction": "西",
+    "h95": 27.07,
+    "note": ""
+  },
+  "TTZ-10": {
+    "slope": 27.39,
+    "aspect": 116.8,
+    "direction": "东南",
+    "h95": 17.27,
+    "note": ""
+  }
+}

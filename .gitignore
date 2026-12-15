@@ -13,3 +13,18 @@ public/media/generated/
 data-pipeline/.venv/
 *.egg-info/
 public-server/
+# Local survey inputs and point-level preview exports
+*.las
+*.laz
+*.e57
+*.pcd
+*.ply
+*.gpkg
+*.shp
+*.tif
+*.tiff
+*.npy
+*.npz
+*.xlsx
+*.xls
+public/forest/*.bin

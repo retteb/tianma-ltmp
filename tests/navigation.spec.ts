@@ -2,10 +2,11 @@ import { expect, test } from "@playwright/test";
 
 test("compact navigation has 物种名录 without research results or footer", async ({ page }) => {
   await page.goto("./");
-  for (const label of ["首页", "数据探索", "影音记录", "物种名录"]) {
+  for (const label of ["首页", "数据探索", "森林结构", "物种名录", "影音记录"]) {
     await expect(page.locator(".desktop-nav").getByRole("link", { name: label, exact: true })).toBeVisible();
   }
-  await expect(page.locator(".desktop-nav a")).toHaveCount(4);
+  await expect(page.locator(".desktop-nav a")).toHaveText(["首页", "数据探索", "森林结构", "物种名录", "影音记录"]);
+  await expect(page.locator("main")).not.toContainText("森林结构");
   await expect(page.locator("body")).not.toContainText("科研成果");
   await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("首页");
   await expect(page.locator(".site-footer")).toHaveCount(0);

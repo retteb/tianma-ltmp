@@ -48,7 +48,9 @@ function SpeciesElevationChart({
     chart.setOption({
       ...BASE_OPTION,
       animationDuration: 240,
-      grid: { left: 22, right: 30, top: 28, bottom: 58, containLabel: true },
+      // The accessible HTML key below the chart already explains both marks.
+      legend: { show: false },
+      grid: { left: 34, right: 24, top: 24, bottom: 44, containLabel: true },
       tooltip: {
         ...BASE_OPTION.tooltip,
         trigger: "item",
@@ -106,12 +108,13 @@ function SpeciesElevationChart({
   }, [species]);
 
   const names = species.map(item => item.name).join("、");
-  const height = Math.min(520, 180 + species.length * 34);
+  const height = Math.max(300, Math.min(520, 180 + species.length * 34));
   return (
-    <div className="species-chart-scroll" tabIndex={0} aria-label="物种海拔图，可横向滚动">
+    <div className="species-chart-scroll" tabIndex={species.length > 1 ? 0 : undefined}
+      aria-label={species.length > 1 ? "物种海拔图，可横向滚动" : undefined}>
       <div
         ref={ref}
-        className="species-elevation-chart"
+        className={species.length === 1 ? "species-elevation-chart" : "species-elevation-chart is-comparison"}
         style={{ height }}
         role="img"
         aria-label={`${groupLabel}固定样地海拔记录图，纵轴为固定样地标准海拔，已选物种：${names}`}

@@ -106,6 +106,23 @@ test("supports cross-plot and cross-year comparison modes and chart export only"
   await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /柱状图/);
 });
 
+test("调查期随数据主题显示", async ({ page }) => {
+  for (const group of ["woody", "bryophytes", "birds", "mammals"] as const) {
+    await page.goto(`./data/?topic=species&group=${group}`);
+    await expect(page.locator(".page-intro .kicker")).toHaveText("MONITORING DATA");
+    await expect(page.locator(".page-intro")).not.toContainText("2023—2025");
+    await expect(page.locator(".species-group-period")).toContainText(speciesData.groups[group].period);
+    await expect(page.locator(".data-status")).toHaveText("历史调查 · 非实时");
+  }
+
+  for (const topic of ["environment", "growth"]) {
+    await page.goto(`./data/?topic=${topic}&year=2024`);
+    await expect(page.getByLabel("主题")).toHaveValue(topic);
+    await expect(page.getByRole("combobox", { name: "年份", exact: true })).toHaveValue("2024");
+    await expect(page.locator(".data-status")).toHaveText("2023—2025年 · 历史监测 · 非实时");
+  }
+});
+
 test.describe("species elevation explorer", () => {
   test("species elevation starts empty and shows a single-record species", async ({ page }) => {
     await page.goto("./data/?topic=species&group=bryophytes");

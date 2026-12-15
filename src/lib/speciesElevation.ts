@@ -6,7 +6,7 @@ export const SPECIES_ELEVATION_AXES = {
     type: "value",
     name: "固定样地标准海拔（m）",
     nameLocation: "middle",
-    nameGap: 38,
+    nameGap: 54,
     min: 600,
     max: 1620,
   },
