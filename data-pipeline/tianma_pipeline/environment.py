@@ -1,6 +1,8 @@
 from __future__ import annotations
 import json
 import shutil
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 import pandas as pd
 
@@ -35,6 +37,50 @@ def read_air_csv(path: Path, plots: dict) -> pd.DataFrame:
 
 def read_soil_csv(path: Path, plots: dict) -> pd.DataFrame:
     return _normalized_source(pd.read_csv(path), SOIL_METRICS, plots)
+
+def normalize_early_environment(air: pd.DataFrame, soil: pd.DataFrame, plots: dict) -> pd.DataFrame:
+    """Read the 2021–22 logger layouts in Beijing time and align their units with 2023–25."""
+    air = air.rename(columns={"mday": "day"}).dropna(subset=["Tem", "RH"], how="all").copy()
+    soil = soil.rename(columns={"mday": "day"}).copy()
+    by_elevation = {}
+    for plot in plots.values():
+        elevation = round(plot.standard_elevation_m)
+        if by_elevation.setdefault(elevation, plot.id) != plot.id:
+            raise ValueError(f"Ambiguous elevation: {elevation}")
+    soil["样地"] = soil["海拔"].map(by_elevation)
+    air_time = pd.to_datetime(
+        air["Time_Beijing"].str.replace("上午", "AM").str.replace("下午", "PM"),
+        format="%m/%d/%y %p%I:%M:%S",
+    )
+    for table, times in ((air, air_time), (soil, pd.to_datetime(soil["time"]))):
+        if table["样地"].isna().any() or not table["海拔"].map(by_elevation).eq(table["样地"]).all():
+            raise ValueError("Unmatched 2021–22 plot/elevation")
+        stamp = pd.to_datetime(table[["year", "month", "day", "hour"]])
+        if not stamp.eq(times).all() or not table["year"].isin([2021, 2022]).all():
+            raise ValueError("Check Beijing timestamps in 2021–22 workbooks")
+        if table.duplicated(["样地", "year", "month", "day", "hour"]).any():
+            raise ValueError("Duplicate nonempty plot-hour in 2021–22 workbooks")
+    air["RH"] = air["RH"].where(air["RH"].between(0, 100))
+    # The older workbook expresses water content as a percentage, the CSV as a fraction.
+    moisture = soil["soil_Moisure"]
+    soil["soil_Moisure"] = moisture.where(moisture.between(0, 100)) / 100
+    return pd.concat([
+        _normalized_source(air, {"Tem": "air_temperature", "RH": "relative_humidity"}, plots),
+        _normalized_source(soil, SOIL_METRICS, plots),
+    ], ignore_index=True)
+
+
+def read_environment_history(directory: Path, plots: dict) -> pd.DataFrame:
+    early = normalize_early_environment(
+        pd.read_excel(directory / "Air_climate_hourly_data_2021-2022.xlsx", sheet_name="data"),
+        pd.read_excel(directory / "soil_climate_hourly_data_ 2021-2022.xlsx", sheet_name="data"),
+        plots,
+    )
+    return pd.concat([
+        early,
+        read_air_csv(directory / "Air_climate_hourly_data_2023-2025.csv", plots),
+        read_soil_csv(directory / "soil_climate_hourly_data_ 2023-2025.csv", plots),
+    ], ignore_index=True)
 
 def _elevation_flags(group: pd.DataFrame) -> tuple[list[float], list[str]]:
     recorded = sorted(float(value) for value in group["recorded_elevation_m"].unique())
@@ -104,16 +150,77 @@ def _write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 def environment_chunks(frame: pd.DataFrame, output: Path) -> list[Path]:
-    daily = summarize_environment(frame)
-    weekly = summarize_weekly(daily)
+    # Withhold only the multi-device export. Filter by observation date before
+    # grouping so 2023-01-01 cannot leak into the final ISO week of 2022.
+    withheld = (frame["plot_id"].eq("TTZ-4") & frame["metric"].isin(SOIL_METRICS.values())
+                & pd.to_datetime(frame["timestamp"]).ge("2023-01-01"))
+    daily = summarize_environment(frame.loc[~withheld])
+    return _write_weekly(summarize_weekly(daily), output)
+
+
+# Each metric uses its own available hours, not the six-variable intersection.
+MICROCLIMATE = {
+    "air_temp_C": "air_temperature",
+    "rh_screened_pct": "relative_humidity",
+    "soil_temp_6cm_C": "soil_temperature",
+    "surface_temp_C": "surface_temperature",
+    "air_temp_12cm_C": "near_surface_temperature",
+    "soil_moisture_screened": "soil_moisture",
+    "vpd_kPa": "vpd",
+    "air_minus_soil_C": "air_soil_difference",
+    "surface_minus_soil_C": "surface_soil_difference",
+}
+SOIL_DEPENDENT = {*SOIL_METRICS.values(), "air_soil_difference", "surface_soil_difference"}
+
+
+def microclimate_weekly(hours: pd.DataFrame, local_preview: bool = False) -> pd.DataFrame:
+    hours = hours[["plot_id", "Time_Beijing", *MICROCLIMATE]].rename(columns=MICROCLIMATE).copy()
+    stamp = pd.to_datetime(hours["Time_Beijing"], errors="raise")
+    if stamp.isna().any() or not stamp.eq(stamp.dt.floor("h")).all():
+        raise ValueError("Expected Beijing hour boundaries")
+    hours["date"] = stamp.dt.normalize()
+    if hours.assign(timestamp=stamp).duplicated(["plot_id", "timestamp"]).any():
+        raise ValueError("Duplicate plot-hour")
+    if not local_preview:
+        restricted = hours.plot_id.eq("TTZ-4") & stamp.ge("2023-01-01")
+        hours.loc[restricted, sorted(SOIL_DEPENDENT)] = float("nan")
+    metrics = list(MICROCLIMATE.values())
+    days = hours.groupby(["plot_id", "date"])[metrics]
+    daily = days.mean().where(days.count() >= 18).reset_index()
+    daily["week_start"] = daily.date - pd.to_timedelta(daily.date.dt.weekday, unit="D")
+    weeks = daily.groupby(["plot_id", "week_start"])[metrics]
+    weekly = weeks.mean().where(weeks.count() >= 6).round(4).reset_index()
+    iso = weekly.week_start.dt.isocalendar()
+    weekly["iso_year"] = iso.year.astype(int)
+    weekly["iso_week"] = iso.week.astype(int)
+    weekly["week_start"] = weekly.week_start.dt.strftime("%Y-%m-%d")
+    return weekly.melt(id_vars=["plot_id", "iso_year", "iso_week", "week_start"],
+                       value_vars=metrics, var_name="metric", value_name="mean")
+
+
+def microclimate_chunks(source: Path, output: Path, plots: list, local_preview: bool = False) -> list[Path]:
+    database = source / "大别山森林微气候综合监测数据库_2021-2025" / "大别山森林微气候.sqlite"
+    fields = ", ".join(["plot_id", "elevation_m", "Time_Beijing", *MICROCLIMATE])
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        hours = pd.read_sql_query(f"SELECT {fields} FROM hourly", db)
+    elevations = {p.id: round(p.standard_elevation_m) for p in plots}
+    if set(hours.plot_id) != set(elevations) or not hours.plot_id.map(elevations).eq(hours.elevation_m).all():
+        raise ValueError("Check plot IDs and elevations")
+    expected = pd.date_range("2021-01-01", "2025-12-31 23:00", freq="h")
+    for plot, data in hours.groupby("plot_id"):
+        if not pd.DatetimeIndex(data.Time_Beijing).sort_values().equals(expected):
+            raise ValueError(f"Unexpected time axis for {plot}")
+    return _write_weekly(microclimate_weekly(hours, local_preview), output)
+
+
+def _write_weekly(weekly: pd.DataFrame, output: Path) -> list[Path]:
     paths = []
     shutil.rmtree(output / "env-daily", ignore_errors=True)
     shutil.rmtree(output / "env-weekly", ignore_errors=True)
     (output / "env-monthly.json").unlink(missing_ok=True)
     manifest = {}
-    eligible = weekly[~((weekly["plot_id"] == "TTZ-4") & (weekly["metric"].isin(list(SOIL_METRICS.values()))))]
     public_fields = ["plot_id", "iso_year", "iso_week", "week_start", "metric", "mean"]
-    for (plot, year), group in eligible.groupby([eligible["plot_id"], eligible["iso_year"]]):
+    for (plot, year), group in weekly.groupby(["plot_id", "iso_year"]):
         if not group["mean"].notna().any():
             continue
         path = output / "env-weekly" / plot / f"{year}.json"

@@ -7,6 +7,7 @@
     "map_points",
     "woody_diversity",
     "bryophytes",
+    "beetles",
     "animals",
     "environment",
     "soil",
@@ -14,6 +15,30 @@
     "sources"
   ],
   "properties": {
+    "beetles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "sites"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 1},
+        "sites": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["plot_id", "elevation", "richness"],
+            "properties": {
+              "plot_id": {"type": "string", "pattern": "^TTZ-([1-9]|10)$"},
+              "elevation": {"type": "integer", "minimum": 630, "maximum": 1587},
+              "richness": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
     "vegetation": {
       "type": "array",
       "minItems": 10,

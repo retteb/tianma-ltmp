@@ -1,0 +1,22 @@
+.mc{font-variant-numeric:tabular-nums;container-type:inline-size}
+.mc .mc-guide,.mc details p{font-size:14px;line-height:1.8;color:#52675e;margin:12px 0 20px}
+.mc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mc-cards article{border:1px solid #dfe6de;border-radius:12px;background:#fcfdfa;min-width:0;padding:18px 12px 8px}
+.mc-cards h4{font-size:16px;margin:0 6px 4px;color:#214538}
+.mc-stat{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:12px;margin:0 6px;color:#50635b}
+.mc-stat b{font-size:20px}.mc-stat span{margin-left:auto}
+.mc .gradient-chart{height:218px;width:100%;min-height:0}
+.mc-season{margin:32px 0 20px}
+.mc .mc-season h3{font:600 22px var(--serif);margin:0 0 14px}
+.mc-choices,.mc-read,.mc-key{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mc-choices button{border:1px solid #ccdcd2;color:#254739;background:white;border-radius:20px;padding:7px 15px;cursor:pointer;font-size:14px}
+.mc-choices button[aria-pressed=true]{background:#18523f;color:white;border-color:#18523f}
+.mc-key{font-size:13px;color:#425951;margin:19px 0 9px}
+.mc-key span{margin-right:auto}.mc-key i{height:9px;width:clamp(60px,20%,180px);border-radius:9px}
+.mc-grid{display:grid;grid-template-columns:62px repeat(12,minmax(0,1fr));gap:3px;text-align:center;align-items:center;color:#416055;font-size:13px}
+.mc-row{display:contents}
+.mc-grid button{border:0;border-radius:4px;font:inherit;padding:0;height:35px;cursor:pointer}
+.mc-grid button[aria-pressed=true],.mc-grid button:focus-visible{outline:2px solid #152f26;outline-offset:1px;z-index:1}
+.mc-read{margin-top:14px;background:#f0f5ef;border-radius:6px;padding:12px 16px;justify-content:space-between;font-size:14px;color:#234738}
+@container (max-width:715px){.mc-cards{grid-template-columns:1fr}.mc-grid{grid-template-columns:44px repeat(12,minmax(0,1fr));font-size:11px;gap:2px}.mc-choices button{font-size:13px;padding:7px 10px}.mc-stat b{font-size:17px}}
+@container (max-width:545px){.mc-grid button span{display:none}.mc-grid button{height:26px}.mc-grid>span{font-size:10px;letter-spacing:-1px}.mc-choices{display:grid;grid-template-columns:1fr 1fr}.mc-read{font-size:12px;padding:9px}.mc-cards article{padding-inline:3px}.mc-key{font-size:11px}}

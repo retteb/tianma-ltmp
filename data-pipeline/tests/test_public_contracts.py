@@ -58,10 +58,25 @@ def test_species_elevation_contract():
     validate(data("species-elevations.json"), schema("species-elevations.schema.json"))
 
 
+def test_beetles_agree_with_plot_totals_and_standard_elevations():
+    species = data("species-elevations.json")["groups"]["beetles"]["species"]
+    summary = data("gradient.json")["beetles"]
+    elevations = {p["id"]: p["standard_elevation_m"] for p in data("plots.json")}
+    assert len({s["id"] for s in species}) == summary["total"] == 25
+    counts = dict.fromkeys(elevations, 0)
+    for item in species:
+        assert len({r["plot_id"] for r in item["records"]}) == len(item["records"])
+        for record in item["records"]:
+            assert elevations[record["plot_id"]] == record["elevation"]
+            counts[record["plot_id"]] += 1
+    assert counts == {row["plot_id"]: row["richness"] for row in summary["sites"]}
+    assert [counts[f"TTZ-{n}"] for n in range(10, 0, -1)] == [11, 12, 12, 13, 10, 14, 14, 12, 7, 9]
+
+
 def test_species_elevation_counts_and_records():
     groups = data("species-elevations.json")["groups"]
     assert {key: len(value["species"]) for key, value in groups.items()} == {
-        "woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13,
+        "woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13, "beetles": 25,
     }
     assert all(item["records"] for group in groups.values() for item in group["species"])
 
@@ -144,7 +159,7 @@ def test_validate_species_elevations_rejects_schema_failure():
 
 
 @pytest.mark.parametrize("group,expected", [
-    ("woody", 110), ("bryophytes", 171), ("birds", 23), ("mammals", 13),
+    ("woody", 110), ("bryophytes", 171), ("birds", 23), ("mammals", 13), ("beetles", 25),
 ])
 def test_validate_species_elevations_rejects_count_failure(group, expected):
     import copy

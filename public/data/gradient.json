@@ -1,4 +1,59 @@
 {
+  "beetles": {
+    "total": 25,
+    "sites": [
+      {
+        "plot_id": "TTZ-10",
+        "elevation": 630,
+        "richness": 11
+      },
+      {
+        "plot_id": "TTZ-9",
+        "elevation": 677,
+        "richness": 12
+      },
+      {
+        "plot_id": "TTZ-8",
+        "elevation": 918,
+        "richness": 12
+      },
+      {
+        "plot_id": "TTZ-7",
+        "elevation": 991,
+        "richness": 13
+      },
+      {
+        "plot_id": "TTZ-6",
+        "elevation": 1084,
+        "richness": 10
+      },
+      {
+        "plot_id": "TTZ-5",
+        "elevation": 1166,
+        "richness": 14
+      },
+      {
+        "plot_id": "TTZ-4",
+        "elevation": 1293,
+        "richness": 14
+      },
+      {
+        "plot_id": "TTZ-3",
+        "elevation": 1423,
+        "richness": 12
+      },
+      {
+        "plot_id": "TTZ-2",
+        "elevation": 1514,
+        "richness": 7
+      },
+      {
+        "plot_id": "TTZ-1",
+        "elevation": 1587,
+        "richness": 9
+      }
+    ]
+  },
   "vegetation": [
     {
       "plot_id": "TTZ-1",

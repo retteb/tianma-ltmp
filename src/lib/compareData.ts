@@ -12,6 +12,33 @@ export interface EnvCompareResult {
   series: EnvCompareSeries[];
 }
 
+const DAY = 86_400_000;
+
+function firstIsoMonday(year: number) {
+  const jan4 = Date.UTC(year, 0, 4);
+  return jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * DAY;
+}
+
+/** Allocate every ISO week, even if the entire week is absent from a data file. */
+export function buildEnvTimeline(years: readonly number[], records: EnvironmentRecord[], metric: string) {
+  const values = new Map(records.filter(r => r.metric === metric).map(r => [r.week_start, r.mean]));
+  return years.flatMap(year => {
+    const start = firstIsoMonday(year);
+    const count = (firstIsoMonday(year + 1) - start) / (7 * DAY);
+    return Array.from({ length: count }, (_, i) => {
+      const monday = start + i * 7 * DAY;
+      const date = new Date(monday).toISOString().slice(0, 10);
+      return {
+        year, week: i + 1, date,
+        end: new Date(monday + 6 * DAY).toISOString().slice(0, 10),
+        mean: values.get(date) ?? null,
+      };
+    });
+  });
+}
+
+export type EnvTimeline = ReturnType<typeof buildEnvTimeline>;
+
 export interface GrowthCompareSeries {
   name: string;
   key: string;

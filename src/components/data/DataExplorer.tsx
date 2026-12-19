@@ -4,6 +4,7 @@ import type { AnnualSpeciesGrowthSummary, EnvironmentRecord, Plot, SpeciesElevat
 import { loadEnvironment, loadGrowth } from "../../lib/dataClient";
 import {
   buildEnvPlotComparison,
+  buildEnvTimeline,
   buildEnvYearComparison,
   buildGrowthComparison,
 } from "../../lib/compareData";
@@ -19,27 +20,25 @@ import GrowthChart from "./GrowthChart";
 import SpeciesElevationExplorer from "./SpeciesElevationExplorer";
 
 const METRICS = [
-  { id: "air_temperature", label: "空气温度", unit: "℃" },
-  { id: "relative_humidity", label: "空气相对湿度", unit: "%" },
-  { id: "soil_temperature", label: "土壤温度", unit: "℃" },
-  { id: "surface_temperature", label: "地表温度", unit: "℃" },
-  { id: "near_surface_temperature", label: "近地表温度", unit: "℃" },
-  { id: "soil_moisture", label: "土壤湿度", unit: "原始体积含水量" },
+  { id: "air_temperature", label: "空气温度", unit: "℃", note: "空气温湿度仪记录的气温，与地上 12 厘米处的近地表温度分开统计。" },
+  { id: "relative_humidity", label: "空气相对湿度", unit: "%", note: "已排除 TTZ-9 在 2023 年和 TTZ-2 在 2025 年连续恒为 1% 的可疑读数。" },
+  { id: "soil_temperature", label: "土壤温度", unit: "℃", note: "地下 6 厘米处的土壤温度。" },
+  { id: "surface_temperature", label: "地表温度", unit: "℃", note: "土壤表面的温度，与地下 6 厘米处的土壤温度分开统计。" },
+  { id: "near_surface_temperature", label: "近地表温度", unit: "℃", note: "地上 12 厘米处的空气温度。" },
+  { id: "soil_moisture", label: "土壤湿度", unit: "m³/m³", note: "地下 6 厘米处的土壤体积含水量，已暂时排除负值和待核实的零值。" },
+  { id: "vpd", label: "饱和水汽压差（VPD）", unit: "kPa", note: "用同一小时的空气温度和初筛后的相对湿度计算。数值越大，空气越干燥。" },
+  { id: "air_soil_difference", label: "空气与土壤温差", unit: "℃", note: "逐小时用空气温度减去地下 6 厘米处的土温。正值表示空气更暖。" },
+  { id: "surface_soil_difference", label: "地表与土壤温差", unit: "℃", note: "逐小时用地表温度减去地下 6 厘米处的土温。正值表示地表更暖。" },
 ] as const;
 
-const YEARS = [2023, 2024, 2025] as const;
-const WITHHELD_SOIL_METRICS = new Set([
-  "soil_temperature",
-  "surface_temperature",
-  "near_surface_temperature",
-  "soil_moisture",
-]);
+const GROWTH_YEARS = [2023, 2024, 2025];
+const ENV_YEARS = [2021, 2022, ...GROWTH_YEARS];
+
+function yearRange(years: number[]) {
+  return `${years[0]}—${years[years.length - 1]}`;
+}
 
 type Topic = "environment" | "growth" | "species";
-
-function isWithheld(plotId: string, metric: string): boolean {
-  return plotId === "TTZ-4" && WITHHELD_SOIL_METRICS.has(metric);
-}
 
 function defaultComparePlot(primary: string): string {
   const num = Number(primary.replace("TTZ-", ""));
@@ -54,10 +53,13 @@ export default function DataExplorer({
   speciesElevations: SpeciesElevationData;
 }) {
   const [plot, setPlot] = useState("TTZ-1");
-  const [year, setYear] = useState(2024);
+  const [selectedYear, setYear] = useState(2024);
   const [topic, setTopic] = useState<Topic>("environment");
+  const years = topic === "growth" ? GROWTH_YEARS : ENV_YEARS;
+  const year = years.includes(selectedYear) ? selectedYear : 2024;
   const [metric, setMetric] = useState("air_temperature");
   const [month, setMonth] = useState("");
+  const [overlay, setOverlay] = useState(false);
   const [mode, setMode] = useState<ExploreMode>("single");
   const [comparePlots, setComparePlots] = useState<string[]>([]);
 
@@ -89,7 +91,7 @@ export default function DataExplorer({
       ? query.get("plot")!
       : "TTZ-1";
     setPlot(initialPlot);
-    if (YEARS.includes(Number(query.get("year")) as (typeof YEARS)[number])) {
+    if (ENV_YEARS.includes(Number(query.get("year")))) {
       setYear(Number(query.get("year")));
     }
     if (["environment", "growth", "species"].includes(query.get("topic") || "")) {
@@ -102,6 +104,7 @@ export default function DataExplorer({
       setMonth(query.get("month")!);
     }
     const parsedMode = parseExploreMode(query.get("mode"));
+    setOverlay(query.get("view") === "overlay" || (parsedMode === "compare-years" && query.has("month")));
     setMode(parsedMode);
     const parsedCompare = parseComparePlots(query.get("compare"), initialPlot);
     setComparePlots(
@@ -122,6 +125,10 @@ export default function DataExplorer({
   }, [comparePlots, plot, mode]);
 
   const effectiveMode: ExploreMode = mode;
+  const multiYearEnv = topic === "environment" && mode === "compare-years";
+  const continuous = multiYearEnv && !overlay;
+  const comparisonYears = years;
+  const comparisonPeriod = yearRange(comparisonYears);
 
   // Sync state back to URL query string
   useEffect(() => {
@@ -129,7 +136,7 @@ export default function DataExplorer({
     const url = new URL(window.location.href);
     if (topic === "species") {
       url.searchParams.set("topic", "species");
-      for (const key of ["plot", "year", "metric", "month", "mode", "compare"]) {
+      for (const key of ["plot", "year", "metric", "month", "mode", "compare", "view"]) {
         url.searchParams.delete(key);
       }
       safeReplaceUrl(url);
@@ -142,7 +149,8 @@ export default function DataExplorer({
       year: effectiveMode === "compare-years" ? "" : String(year),
       topic,
       metric: topic === "environment" ? metric : "",
-      month: topic === "environment" ? month : "",
+      month: topic === "environment" && !continuous ? month : "",
+      view: multiYearEnv && overlay ? "overlay" : "",
       mode: effectiveMode === "single" ? "" : effectiveMode,
       compare: effectiveMode === "compare-plots" ? activeComparePlots.join(",") : "",
     };
@@ -151,7 +159,7 @@ export default function DataExplorer({
       else url.searchParams.delete(key);
     }
     safeReplaceUrl(url);
-  }, [plot, year, topic, metric, month, effectiveMode, activeComparePlots, loaded]);
+  }, [plot, year, topic, metric, month, effectiveMode, activeComparePlots, loaded, continuous, multiYearEnv, overlay]);
 
   // Fetch required chunks lazily based on active mode
   useEffect(() => {
@@ -166,12 +174,11 @@ export default function DataExplorer({
 
     const selectedPlots =
       effectiveMode === "compare-plots" ? [plot, ...activeComparePlots] : [plot];
-    const selectedYears = effectiveMode === "compare-years" ? [...YEARS] : [year];
+    const selectedYears = effectiveMode === "compare-years" ? comparisonYears : [year];
 
     if (topic === "environment") {
       const requests: { key: string; plotId: string; yr: number }[] = [];
       for (const p of selectedPlots) {
-        if (isWithheld(p, metric)) continue;
         for (const yr of selectedYears) {
           requests.push({ key: `${p}:${yr}`, plotId: p, yr });
         }
@@ -228,7 +235,7 @@ export default function DataExplorer({
     }
 
     return () => controller.abort();
-  }, [plot, year, topic, metric, effectiveMode, activeComparePlots, retry, loaded]);
+  }, [plot, year, topic, metric, effectiveMode, activeComparePlots, retry, loaded, comparisonYears]);
 
   const metricInfo = METRICS.find((item) => item.id === metric)!;
   const singleEnvRecords = envByKey[`${plot}:${year}`] ?? [];
@@ -242,10 +249,16 @@ export default function DataExplorer({
     [singleEnvRecords, metric, month],
   );
 
+  const timeline = useMemo(() => continuous ? buildEnvTimeline(
+    comparisonYears,
+    comparisonYears.flatMap(yr => envByKey[`${plot}:${yr}`] ?? []),
+    metric,
+  ) : undefined, [continuous, comparisonYears, plot, envByKey, metric]);
+
   const envComparison = useMemo(() => {
     if (topic !== "environment" || effectiveMode === "single") return undefined;
     if (effectiveMode === "compare-plots") {
-      const selected = [plot, ...activeComparePlots].filter((p) => !isWithheld(p, metric));
+      const selected = [plot, ...activeComparePlots];
       return buildEnvPlotComparison(
         selected.map((p) => ({
           key: p,
@@ -257,14 +270,14 @@ export default function DataExplorer({
       );
     }
     return buildEnvYearComparison(
-      YEARS.map((yr) => ({
+      comparisonYears.map((yr) => ({
         year: yr,
         records: envByKey[`${plot}:${yr}`] ?? [],
       })),
       metric,
-      month,
+      continuous ? "" : month,
     );
-  }, [topic, effectiveMode, plot, activeComparePlots, year, envByKey, metric, month, formatPlotLabel]);
+  }, [topic, effectiveMode, plot, activeComparePlots, year, envByKey, metric, month, formatPlotLabel, comparisonYears, continuous]);
 
   const growthComparison = useMemo(() => {
     if (topic !== "growth" || effectiveMode === "single") return undefined;
@@ -279,19 +292,13 @@ export default function DataExplorer({
       );
     }
     return buildGrowthComparison(
-      YEARS.map((yr) => ({
+      GROWTH_YEARS.map((yr) => ({
         key: String(yr),
         name: `${yr}年`,
         records: growthByKey[`${plot}:${yr}`] ?? [],
       })),
     );
   }, [topic, effectiveMode, plot, activeComparePlots, year, growthByKey, formatPlotLabel]);
-
-  const singleWithheld = effectiveMode !== "compare-plots" && isWithheld(plot, metric);
-  const compareWithheldNote =
-    effectiveMode === "compare-plots" &&
-    topic === "environment" &&
-    [plot, ...activeComparePlots].some((p) => isWithheld(p, metric));
 
   function toggleComparePlot(id: string) {
     if (id === plot) return;
@@ -320,16 +327,16 @@ export default function DataExplorer({
       effectiveMode === "compare-plots"
         ? `${plot}-vs-${activeComparePlots.join("-")}-${year}`
         : effectiveMode === "compare-years"
-          ? `${plot}-2023-2025`
+          ? `${plot}-${comparisonPeriod.replace("—", "-")}`
           : `${plot}-${year}`;
-    const name = topic === "environment" ? `tianma-${metric}-${suffix}.png` : `tianma-growth-${suffix}.png`;
+    const name = topic === "environment" ? `tianma-${metric}-${suffix}${continuous ? "-timeline" : ""}.png` : `tianma-growth-${suffix}.png`;
     downloadPngDataUrl(name, dataUrl);
   }
 
   const kickerText = effectiveMode === "compare-plots"
     ? `${[plot, ...activeComparePlots].join(" / ")} · ${year}`
     : effectiveMode === "compare-years"
-      ? `${plot} · 2023—2025`
+      ? `${plot} · ${comparisonPeriod}`
       : `${plot} · ${year}`;
 
   const headingText =
@@ -345,7 +352,7 @@ export default function DataExplorer({
           ? "物种年胸径生长量（跨年份对比）"
           : "物种年胸径生长量";
 
-  const canExportPng = !singleWithheld && !error;
+  const canExportPng = !error;
 
   if (topic === "species") {
     return (
@@ -421,13 +428,13 @@ export default function DataExplorer({
         {effectiveMode === "compare-years" ? (
           <label>
             对比年份
-            <input value="2023—2025" readOnly aria-label="对比年份" />
+            <input value={comparisonPeriod} readOnly aria-label="对比年份" />
           </label>
         ) : (
           <label>
             年份
             <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
-              {YEARS.map((value) => (
+              {years.map((value) => (
                 <option key={value}>{value}</option>
               ))}
             </select>
@@ -447,7 +454,7 @@ export default function DataExplorer({
             </label>
             <label>
               月份
-              <select value={month} onChange={(e) => setMonth(e.target.value)}>
+              <select disabled={continuous} value={continuous ? "" : month} onChange={(e) => setMonth(e.target.value)}>
                 <option value="">全年</option>
                 {Array.from({ length: 12 }, (_, i) => (
                   <option value={String(i + 1).padStart(2, "0")} key={i}>
@@ -500,7 +507,7 @@ export default function DataExplorer({
             <h2>{headingText}</h2>
           </div>
           <div className="data-title-right">
-            <span className="data-status">2023—2025年 · 历史监测 · 非实时</span>
+            <span className="data-status">{yearRange(years)}年 · 历史监测 · 非实时</span>
             {canExportPng && (
               <button type="button" className="export-btn" onClick={handleExportPng}>
                 导出图表 PNG
@@ -509,13 +516,15 @@ export default function DataExplorer({
           </div>
         </div>
 
+        {multiYearEnv && <div className="year-view" role="group" aria-label="跨年图表形式">
+          <button type="button" aria-pressed={continuous} onClick={() => setOverlay(false)}>连续时间序列</button>
+          <button type="button" aria-pressed={overlay} onClick={() => setOverlay(true)}>同周叠加</button>
+        </div>}
         {loading && <p className="chart-caption">正在加载监测数据…</p>}
 
         {topic === "environment" && (
           <>
-            {singleWithheld ? (
-              <div className="empty-state">当前选择暂无公开展示数据，请选择其他指标或样地。</div>
-            ) : error ? (
+            {error ? (
               <div className="error-state">
                 <p>{error}。请检查网络后重试；指标说明和筛选器仍可使用。</p>
                 <button className="button" onClick={() => setRetry((value) => value + 1)}>
@@ -524,10 +533,10 @@ export default function DataExplorer({
               </div>
             ) : (
               <>
-                {compareWithheldNote && (
-                  <p className="chart-caption">注：TTZ-4 当前土壤指标暂无公开展示数据，已自动跳过。</p>
-                )}
+                {["soil_temperature","surface_temperature","near_surface_temperature","soil_moisture","air_soil_difference","surface_soil_difference"].includes(metric) && (plot==="TTZ-4" || effectiveMode==="compare-plots") && <p className="quality-notice">TTZ-4 的 2023—2025 年土壤及关联指标暂未公开。</p>}
                 <EnvironmentChart
+                  timeline={timeline}
+                  label={metricInfo.label}
                   records={visibleSingleEnv}
                   comparison={envComparison}
                   mode={effectiveMode}
@@ -542,7 +551,7 @@ export default function DataExplorer({
                   </p>
                 ) : (
                   <p className="chart-caption">
-                    单位：{metricInfo.unit}；对比展示各序列周均值（
+                    {continuous ? "各年有效周数（" : `单位：${metricInfo.unit}；对比展示各序列周均值（`}
                     {envComparison?.series.map((s) => `${s.name} 有效${s.validWeeks}周`).join("；")}
                     ）。折线中断表示缺测。
                   </p>
@@ -587,9 +596,12 @@ export default function DataExplorer({
           <h3>指标说明</h3>
           <p>
             {topic === "environment"
-              ? "空气温湿度为地上1.5米观测口径；近地表温度为地上12厘米，土壤温湿度为地下6厘米。各视图展示ISO周（周一至周日）均值；数据不足的周不显示数值，折线中断表示缺测。"
+              ? `${metricInfo.note} 图中按ISO周（周一至周日）展示有效日均值的平均值，月份按周一归属。折线中断表示缺测或有效观测不足。`
               : "胸径单位为厘米。预计算箱线图与物种汇总用于展示分布与对比，不提供个体编号查询；跨年变化须结合实测日期解释。"}
           </p>
+          {topic === "environment" && !["air_temperature", "relative_humidity", "vpd"].includes(metric) && (
+            <p>同一小时内重复的相同读数只计一次。2023 年部分时次有不同读数，按指标取中位数。</p>
+          )}
         </aside>
       </section>
     </div>

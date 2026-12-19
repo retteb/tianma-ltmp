@@ -8,7 +8,8 @@ from docx.oxml.ns import qn
 from jsonschema import validate
 from .models import load_plots, aliases_by_source
 from .inventory import build_inventory
-from .environment import read_air_csv, read_soil_csv, environment_chunks
+from .environment import microclimate_chunks, SOIL_DEPENDENT
+from .ground_beetles import beetle_dataset
 from .growth import normalize_growth
 from .annual_growth import annual_species_growth
 from .species import align_recorded_elevations_to_plots, read_species_documents
@@ -44,7 +45,7 @@ def write_json(path: Path, value: object) -> None:
 
 def validate_species_elevations(data: dict, schema: dict) -> None:
     validate(data, schema)
-    expected_counts = {"woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13}
+    expected_counts = {"woody": 110, "bryophytes": 171, "birds": 23, "mammals": 13, "beetles": 25}
     for group, expected in expected_counts.items():
         actual = len(data["groups"][group]["species"])
         if actual != expected:
@@ -74,10 +75,7 @@ def publish(source: Path, local_preview: bool) -> dict:
     artifacts.mkdir(parents=True, exist_ok=True)
     plots = load_plots(PROJECT / "config/plot_aliases.csv")
     lookup = aliases_by_source(plots)
-    air = read_air_csv(source / "树木生长环监测数据/Air_climate_hourly_data_2023-2025.csv", lookup)
-    soil = read_soil_csv(source / "树木生长环监测数据/soil_climate_hourly_data_ 2023-2025.csv", lookup)
-    environment = pd.concat([air, soil], ignore_index=True)
-    env_paths = environment_chunks(environment, output)
+    env_paths = microclimate_chunks(source, output, plots, local_preview)
     growth = normalize_growth(pd.read_csv(source / "树木生长环监测数据/biweek-tree-dbh-2023-2025.csv"), lookup)
     write_json(output / "growth-annual.json", annual_species_growth(growth))
     catalog = align_recorded_elevations_to_plots(read_species_documents(source / "红外相机物种名录(202406-202606)"), plots)
@@ -162,7 +160,9 @@ def publish(source: Path, local_preview: bool) -> dict:
         publish_map_image(part.blob, PROJECT / f"public/media/{filename}.webp")
     stand_frame = pd.read_excel(source / "海拔梯度样地基础信息/Stand_info.xlsx", sheet_name="Sheet1")
     environment_frame = pd.read_excel(source / "海拔梯度样地基础信息/ENV_info.xlsx", sheet_name="数据汇总")
+    beetles, beetle_group = beetle_dataset(source / "海拔梯度样地基础信息/地表甲虫数据.docx", plots)
     gradient_data = {
+        "beetles": beetles,
         "vegetation": [{"plot_id": item["id"], "elevation": item["standard_elevation_m"], "vegetation": item["vegetation"], "dominant_species": item["dominant_species_zh"]} for item in plot_data],
         "map_points": project_plot_locations(stand_frame),
         "woody_diversity": woody_diversity_from_rows(woody_rows),
@@ -178,6 +178,7 @@ def publish(source: Path, local_preview: bool) -> dict:
         community_data, plots, gradient_data["bryophytes"],
         catalog.public_dict()["taxa"], appendix_output["catalogs"],
     )
+    elevation_data["groups"]["beetles"] = beetle_group
     elevation_schema = json.loads(
         (PROJECT / "schemas/species-elevations.schema.json").read_text(encoding="utf-8")
     )
@@ -188,8 +189,9 @@ def publish(source: Path, local_preview: bool) -> dict:
     write_json(artifacts / "source-inventory.json", [record.as_dict() for record in build_inventory(source)])
     quality = {
         "version": "1.0.0", "daily_coverage_rule": "至少18条有效小时记录且覆盖率不低于75%", "weekly_coverage_rule": "各ISO周至少6个有效日",
-        "elevation_differences": [{"plot_id": "TTZ-9", "standard_elevation_m": 676.74, "recorded_elevation_m": 692}, {"plot_id": "TTZ-10", "standard_elevation_m": 630.22, "recorded_elevation_m": 647}],
-        "withheld": [{"plot_id": "TTZ-4", "metrics": ["soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture"], "reason": "记录序列较多，设备与合并规则待科研审核"}],
+        "elevation_differences": [],
+        "withheld": [] if local_preview else [{"plot_id": "TTZ-4", "years": [2023, 2024, 2025],
+                                               "metrics": sorted(SOIL_DEPENDENT), "reason": "土壤合并结果待公开审核"}],
         "growth_records": len(growth), "tree_ids": growth.tree_key.nunique(), "identified_species": catalog.identified_count,
         "media_in_this_build": len(media), "environment_files": len(env_paths),
     }

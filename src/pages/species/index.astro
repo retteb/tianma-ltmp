@@ -4,6 +4,11 @@ import SpeciesCatalog from "../../components/species/SpeciesCatalog";
 import plants from "../../../public/data/plant-catalogs.json";
 import catalog from "../../../public/data/species.json";
 import elevations from "../../../public/data/species-elevations.json";
+import { summarizeSpecies } from "../../lib/speciesElevation";
+
+const beetles = elevations.groups.beetles.species.map(({name, latin_name, records}) => ({
+  name, latin_name, ...summarizeSpecies(records),
+}));
 
 const links: Record<string, string> = {};
 const seen = new Set<string>();
@@ -21,7 +26,7 @@ for (const [group, data] of Object.entries(elevations.groups)) {
   }
 }
 ---
-<BaseLayout title="物种名录" description="检索木本植物、草本植物、苔藓植物以及红外相机记录的鸟类和兽类。">
+<BaseLayout title="物种名录" description="检索木本植物、草本植物、苔藓植物、地表甲虫以及红外相机记录的鸟类和兽类。">
   <header class="page-intro">
     <div class="container">
       <div class="kicker">BIODIVERSITY CATALOG</div>
@@ -30,7 +35,7 @@ for (const [group, data] of Object.entries(elevations.groups)) {
   </header>
   <section class="section">
     <div class="container">
-      <SpeciesCatalog plants={plants} taxa={catalog.taxa} links={links} client:load />
+      <SpeciesCatalog plants={plants} taxa={catalog.taxa} beetles={beetles} links={links} client:load />
     </div>
   </section>
 </BaseLayout>

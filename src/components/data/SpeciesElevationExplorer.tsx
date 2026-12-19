@@ -27,6 +27,7 @@ function SpeciesElevationChart({
   species: SpeciesElevationRecord[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const beetles = groupLabel === "地表甲虫";
 
   useEffect(() => {
     if (!ref.current) return;
@@ -59,16 +60,20 @@ function SpeciesElevationChart({
           if (item.seriesType !== "scatter" || !item.value) return "";
           const [index, elevation, plotId] = item.value;
           const selected = species[index];
-          return `<i>${selected.latin_name}</i><br/>${selected.name}<br/>样地 ${plotId}<br/>标准海拔 <b>${elevation.toFixed(2)} m</b>`;
+          const label = selected.latin_name === selected.name ? `<i>${selected.name}</i>` : `<i>${selected.latin_name}</i><br/>${selected.name}`;
+          return `${label}<br/>样地 ${plotId}<br/>标准海拔 <b>${elevation.toFixed(2)} m</b>`;
         },
       },
       xAxis: categoryAxis({
         ...SPECIES_ELEVATION_AXES.x,
         data: species.map(item => item.name),
+        nameGap: beetles ? 48 : SPECIES_ELEVATION_AXES.x.nameGap,
         axisLabel: {
           fontSize: 12,
-          rotate: species.length > 5 ? 30 : 0,
-          width: 110,
+          rotate: !beetles && species.length > 5 ? 30 : 0,
+          formatter: beetles ? (name: string) => name.replace(" ", "\n") : undefined,
+          interval: beetles ? 0 : "auto",
+          width: beetles ? 158 : 110,
           overflow: "truncate",
           hideOverlap: true,
         },
@@ -105,7 +110,7 @@ function SpeciesElevationChart({
       window.removeEventListener("resize", resize);
       chart.dispose();
     };
-  }, [species]);
+  }, [species, beetles]);
 
   const names = species.map(item => item.name).join("、");
   const height = Math.max(300, Math.min(520, 180 + species.length * 34));
@@ -115,7 +120,7 @@ function SpeciesElevationChart({
       <div
         ref={ref}
         className={species.length === 1 ? "species-elevation-chart" : "species-elevation-chart is-comparison"}
-        style={{ height }}
+        style={{ height, minWidth: beetles && species.length > 1 ? 110 + species.length * 168 : undefined }}
         role="img"
         aria-label={`${groupLabel}固定样地海拔记录图，纵轴为固定样地标准海拔，已选物种：${names}`}
       />
@@ -177,8 +182,8 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
         `${item.name} ${item.latin_name}`.toLocaleLowerCase().includes(normalizedQuery),
       )
       : sortedSpecies;
-    return filtered.slice(0, 20);
-  }, [sortedSpecies, normalizedQuery]);
+    return group === "beetles" ? filtered : filtered.slice(0, 20);
+  }, [sortedSpecies, normalizedQuery, group]);
   const atLimit = selected.length >= MAX_SPECIES;
   const showOptions = dropdownOpen && !atLimit;
 
@@ -249,7 +254,7 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
           type="search"
           value={query}
           disabled={atLimit}
-          placeholder={atLimit ? "已达到选择上限" : "输入中文名或拉丁名"}
+          placeholder={atLimit ? "已达到选择上限" : group === "beetles" ? "输入拉丁名或形态种编号" : "输入中文名或拉丁名"}
           role="combobox"
           aria-autocomplete="list"
           aria-controls={showOptions
@@ -310,7 +315,7 @@ export default function SpeciesElevationExplorer({ data }: { data: SpeciesElevat
                 onClick={() => addSpecies(item.id)}
               >
                 <strong>{item.name}</strong>
-                <span>{item.latin_name}</span>
+                {item.name !== item.latin_name && <span>{item.latin_name}</span>}
                 <small>{selected.includes(item.id) ? "已选择 · " : ""}{item.records.length} / 10样地</small>
               </li>
             ))}

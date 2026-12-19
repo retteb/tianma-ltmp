@@ -13,9 +13,9 @@ const multipleRecords: SpeciesElevationPlotRecord[] = [
 ];
 
 describe("species elevation data", () => {
-  it("matches the four non-empty species groups in the published data", () => {
+  it("matches the five non-empty species groups in the published data", () => {
     const typedData: SpeciesElevationData = data;
-    const groupIds: SpeciesElevationGroupId[] = ["woody", "bryophytes", "birds", "mammals"];
+    const groupIds: SpeciesElevationGroupId[] = ["woody", "bryophytes", "birds", "mammals", "beetles"];
 
     expect(Object.keys(typedData.groups)).toEqual(groupIds);
     for (const groupId of groupIds) {

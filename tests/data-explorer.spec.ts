@@ -29,14 +29,14 @@ test("loads weekly environment means without daily records or extrema", async ({
   expect(requests.every(url => url.includes("TTZ-1"))).toBeTruthy();
   expect(dailyRequests).toHaveLength(0);
 });
-test("growth defaults to species summaries and withheld soil has no internal rule notice", async ({ page }) => {
+test("growth defaults to species summaries and restricted TTZ-4 soil is marked", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=growth");
   await expect(page.locator(".chart-canvas")).toBeVisible();
   await expect(page.locator("main")).not.toContainText("个体查询");
   await expect(page.locator("main")).not.toContainText("按树木编号");
   await page.goto("./data/?plot=TTZ-4&year=2024&topic=environment&metric=soil_temperature");
-  await expect(page.locator(".quality-notice")).toHaveCount(0);
-  await expect(page.locator("main")).not.toContainText("设备和合并规则");
+  await expect(page.locator(".quality-notice")).toContainText("暂未公开");
+  await expect(page.locator("main")).toContainText("有数值记录0周");
 });
 test("failed data fetch preserves explanatory content and retry", async ({ page }) => {
   await page.route("**/data/env-weekly/**", route => route.abort());
@@ -106,8 +106,63 @@ test("supports cross-plot and cross-year comparison modes and chart export only"
   await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /柱状图/);
 });
 
+test("环境监测按五年查询，切换生长主题时保留有效的年份", async ({ page }) => {
+  await page.goto("./data/?topic=environment&plot=TTZ-9&year=2021&metric=soil_moisture");
+  const years = page.getByRole("combobox", {name:"年份", exact:true});
+  await expect(years).toHaveValue("2021");
+  await expect(years.locator("option")).toHaveText(["2021","2022","2023","2024","2025"]);
+  await expect(page.locator(".data-view")).toContainText("有数值记录49周");
+  await page.getByLabel("视图模式").selectOption("compare-plots");
+  await expect(page.locator(".data-view")).toContainText("有效49周");
+  await page.getByLabel("视图模式").selectOption("compare-years");
+  await expect(page.getByLabel("对比年份")).toHaveValue("2021—2025");
+  await expect(page.locator(".data-view")).toContainText("2021年 有效49周");
+  await expect(page.locator(".data-view")).toContainText("2025年 有效");
+  await page.getByLabel("视图模式").selectOption("single");
+  await page.getByLabel("主题").selectOption("growth");
+  await expect(years.locator("option")).toHaveText(["2023","2024","2025"]);
+  await expect(years).toHaveValue("2024");
+  await page.getByLabel("主题").selectOption("environment");
+  await expect(years).toHaveValue("2021");
+});
+
+test("2022 年湿度缺口与 TTZ-4 五年土壤记录", async ({ page }) => {
+  await page.goto("./data/?topic=environment&plot=TTZ-4&year=2022&metric=relative_humidity");
+  await expect(page.locator(".data-view")).toContainText("有数值记录36周");
+  await page.getByRole("combobox", {name:"指标",exact:true}).selectOption("soil_temperature");
+  await expect(page.locator(".data-view")).toContainText("有数值记录52周");
+  await page.getByLabel("视图模式").selectOption("compare-years");
+  await expect(page.getByLabel("对比年份")).toHaveValue("2021—2025");
+  await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /2021年、2022年/);
+  await expect(page.locator(".data-view")).toContainText("2022年 有效52周");
+  await expect(page.locator(".data-view")).toContainText("2023年 有效0周");
+  await expect(page.locator(".data-view")).toContainText("2024年 有效0周");
+  await expect(page.locator(".data-view")).toContainText("2025年 有效0周");
+});
+
+test("连续时间序列与按周叠加可切换，月份筛选不压缩时间轴", async ({page}) => {
+  await page.setViewportSize({width:360,height:840});
+  await page.goto("./data/?topic=environment&plot=TTZ-2&metric=relative_humidity&mode=compare-years");
+  const chart = page.locator(".chart-canvas");
+  const month = page.getByRole("combobox", {name:"月份", exact:true});
+  await expect(chart).toHaveAttribute("aria-label", /连续时间序列/);
+  await expect(page.locator(".data-view")).toContainText("2022年 有效36周");
+  await expect(month).toBeDisabled();
+  await page.getByRole("button", {name:"同周叠加"}).click();
+  await expect(chart).toHaveAttribute("aria-label", /按ISO周叠加/);
+  await month.selectOption("08");
+  await expect(page.locator(".data-view")).toContainText("2022年 有效0周");
+  await page.reload();
+  await expect(month).toHaveValue("08");
+  await page.getByRole("button", {name:"连续时间序列"}).click();
+  await expect(month).toHaveValue("");
+  await expect(page.locator(".data-view")).toContainText("2022年 有效36周");
+  await expect(chart.locator("canvas")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
 test("调查期随数据主题显示", async ({ page }) => {
-  for (const group of ["woody", "bryophytes", "birds", "mammals"] as const) {
+  for (const group of ["woody", "bryophytes", "birds", "mammals", "beetles"] as const) {
     await page.goto(`./data/?topic=species&group=${group}`);
     await expect(page.locator(".page-intro .kicker")).toHaveText("MONITORING DATA");
     await expect(page.locator(".page-intro")).not.toContainText("2023—2025");
@@ -119,7 +174,7 @@ test("调查期随数据主题显示", async ({ page }) => {
     await page.goto(`./data/?topic=${topic}&year=2024`);
     await expect(page.getByLabel("主题")).toHaveValue(topic);
     await expect(page.getByRole("combobox", { name: "年份", exact: true })).toHaveValue("2024");
-    await expect(page.locator(".data-status")).toHaveText("2023—2025年 · 历史监测 · 非实时");
+    await expect(page.locator(".data-status")).toHaveText(`${topic === "environment" ? 2021 : 2023}—2025年 · 历史监测 · 非实时`);
   }
 });
 
@@ -211,7 +266,7 @@ test.describe("species elevation explorer", () => {
 
     await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
     await expect(page.locator(".selected-species-chip")).toContainText("卷叶丛本藓");
-    expect(new URL(page.url()).searchParams.get("taxa")).toBe(valid);
+    await expect.poll(()=>new URL(page.url()).searchParams.get("taxa")).toBe(valid);
     await page.reload();
     await expect(page.locator(".species-elevation-summary")).toHaveCount(0);
 
@@ -303,3 +358,19 @@ test.describe("species elevation explorer", () => {
   });
 });
 
+
+test("微气候衍生指标与更新后的土壤周均值", async ({page}) => {
+  await page.goto("./data/?topic=environment&plot=TTZ-10&year=2025&metric=soil_temperature");
+  const metric = page.getByRole("combobox", { name: "指标", exact: true });
+  await expect(page.locator(".data-view")).toContainText("有数值记录32周");
+  await expect(metric.locator("option")).toHaveCount(9);
+  for (const id of ["air_soil_difference", "surface_soil_difference"]) {
+    await metric.selectOption(id);
+    await expect(page.locator(".metric-help")).toContainText("正值");
+    await expect(page.locator(".data-view")).toContainText("有数值记录32周");
+  }
+  await page.goto("./data/?topic=environment&plot=TTZ-2&year=2025&metric=vpd");
+  await expect(metric).toHaveValue("vpd");
+  await expect(page.locator(".data-view")).toContainText("有数值记录46周");
+  await expect(page.locator(".chart-caption")).toContainText("kPa");
+});

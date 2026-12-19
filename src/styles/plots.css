@@ -442,6 +442,28 @@
   padding-top: 12px;
 }
 
+.beetle-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.beetle-heading strong,
+.beetle-source a {
+  color: var(--forest);
+}
+
+.beetle-source {
+  margin-top: 16px;
+}
+
+.beetle-source a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 .gradient-data summary {
   cursor: pointer;
   color: var(--forest);

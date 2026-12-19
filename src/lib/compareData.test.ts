@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildEnvPlotComparison,
+  buildEnvTimeline,
   buildEnvYearComparison,
   buildGrowthComparison,
 } from "./compareData";
@@ -30,6 +31,18 @@ const growth = (plot_id: string, species: string, _key: string, date: string, va
 
 
 describe("comparison and export helpers", () => {
+  it("keeps real weekly spacing across year boundaries and gaps", () => {
+    const weeks = buildEnvTimeline([2021, 2022, 2023, 2024, 2025], [
+      env("TTZ-1", "2025-01-13", 2025, 3, 1.5),
+      env("TTZ-1", "2024-12-30", 2025, 1, 0),
+      env("TTZ-1", "2024-12-23", 2024, 52, -2),
+    ], "air_temperature");
+    expect(weeks).toHaveLength(260);
+    expect(weeks.slice(207, 211).map(w => w.mean)).toEqual([-2, 0, null, 1.5]);
+    expect(weeks[208]).toMatchObject({date:"2024-12-30", end:"2025-01-05", year:2025, week:1});
+    expect(weeks[259].end).toEqual("2025-12-28");
+    expect(buildEnvTimeline([2020], [], "air_temperature")).toHaveLength(53);
+  });
   it("aligns multi-plot environment records on a shared week-start axis", () => {
     const result = buildEnvPlotComparison(
       [

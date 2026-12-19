@@ -19,6 +19,7 @@ export const SPECIES_ELEVATION_GROUP_IDS = [
   "bryophytes",
   "birds",
   "mammals",
+  "beetles",
 ] as const satisfies readonly SpeciesElevationGroupId[];
 
 export function parseSpeciesElevationGroup(value: string | null): SpeciesElevationGroupId {

@@ -45,7 +45,7 @@ test("homepage results section hosts the gradient explorer", async ({ page }) =>
   await expect(page.locator("#results .section-heading")).not.toContainText("各数据集的调查时段与统计口径分别标注。");
   await page.locator(".gradient-explorer").scrollIntoViewIfNeeded();
   await expect(page.locator(".gradient-explorer")).toHaveAttribute("data-hydrated", "true");
-  for (const tab of ["木本植物", "兽类与地面活动鸟类", "生长速率与物候", "气温与湿度", "土壤理化指标"]) {
+  for (const tab of ["木本植物", "兽类与地面活动鸟类", "生长速率与物候", "森林微气候", "土壤理化指标"]) {
     await page.getByRole("tab", { name: tab, exact: true }).click();
     await expect(page.getByRole("tab", { name: tab, exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".gradient-panel .chart-canvas").first()).toBeVisible();
@@ -146,4 +146,18 @@ test("bryophyte richness follows woody plants as a line chart without the distri
   await expect(page.locator(".bryophyte-richness-table tbody tr")).toHaveCount(10);
   await expect(page.getByText("查看苔藓海拔分布表", { exact: true })).toHaveCount(0);
   await expect(page.locator(".bryophyte-distribution-table")).toHaveCount(0);
+});
+
+test("forest microclimate shows four gradients and twelve months at ten elevations", async ({page})=>{
+  await page.goto("./?result=microclimate#results");
+  await expect(page.locator(".mc [data-chart-ready=true]")).toHaveCount(4);
+  for (const label of ["空气温度","空气相对湿度","土壤温度","土壤湿度"]) {
+    await page.locator(".mc-choices").getByRole("button",{name:label,exact:true}).click();
+    await expect(page.locator(".mc-grid button")).toHaveCount(label.startsWith("土壤") ? 108 : 120);
+    await expect(page.locator(".mc-grid button").first()).toHaveAttribute("aria-label",new RegExp(label));
+  }
+  await page.locator(".mc-grid button").last().click();
+  await expect(page.locator(".mc-read")).toContainText("TTZ-10");
+  await page.locator(".mc summary").click();
+  await expect(page.locator(".mc tbody tr")).toHaveCount(10);
 });

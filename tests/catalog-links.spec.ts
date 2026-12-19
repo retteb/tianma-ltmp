@@ -9,7 +9,7 @@ test("仅为有唯一海拔记录匹配的名录条目显示入口", async ({ pa
   const links = page.locator(".catalog-table a[data-elevation]");
   const note = page.getByText("本期仅提供草本名录，暂无对应海拔记录");
   for (const [name, count] of [
-    ["苔藓植物", 171], ["鸟类", 23], ["兽类", 13], ["草本植物", 0], ["木本植物", 110],
+    ["苔藓植物", 171], ["地表甲虫", 25], ["鸟类", 23], ["兽类", 13], ["草本植物", 0], ["木本植物", 110],
   ] as const) {
     await page.getByRole("tab", { name, exact: true }).click();
     await expect(links).toHaveCount(count);
@@ -24,6 +24,7 @@ test("仅为有唯一海拔记录匹配的名录条目显示入口", async ({ pa
 });
 
 for (const [tab, name, group, id] of [
+  ["地表甲虫", "Carabus protenes", "beetles", "beetles:Carabus protenes"],
   ["木本植物", "台湾松", "woody", "woody:Pinus taiwanensis"],
   ["苔藓植物", "南亚顶鳞苔", "bryophytes", "bryophytes:Acrolejeunea sandvicensis"],
   ["鸟类", "白冠长尾雉", "birds", "birds:sp-015"],

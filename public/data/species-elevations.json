@@ -5438,6 +5438,643 @@
           ]
         }
       ]
+    },
+    "beetles": {
+      "label": "地表甲虫",
+      "period": "2023年6月至10月 · 安徽大学万霞教授团队调查",
+      "species": [
+        {
+          "id": "beetles:Carabus protenes",
+          "name": "Carabus protenes",
+          "latin_name": "Carabus protenes",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Carabus lafossei",
+          "name": "Carabus lafossei",
+          "latin_name": "Carabus lafossei",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "beetles:Chlaenius bimaculatus",
+          "name": "Chlaenius bimaculatus",
+          "latin_name": "Chlaenius bimaculatus",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Eucolpodes japonicum chinadense",
+          "name": "Eucolpodes japonicum chinadense",
+          "latin_name": "Eucolpodes japonicum chinadense",
+          "records": [
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Nebria chinensis",
+          "name": "Nebria chinensis",
+          "latin_name": "Nebria chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            }
+          ]
+        },
+        {
+          "id": "beetles:Platynus protensus",
+          "name": "Platynus protensus",
+          "latin_name": "Platynus protensus",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pristosia chinensis",
+          "name": "Pristosia chinensis",
+          "latin_name": "Pristosia chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pristosia sp",
+          "name": "Pristosia sp",
+          "latin_name": "Pristosia sp",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pristosia suensoni",
+          "name": "Pristosia suensoni",
+          "latin_name": "Pristosia suensoni",
+          "records": [
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pseudoodes sp",
+          "name": "Pseudoodes sp",
+          "latin_name": "Pseudoodes sp",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterositchus sp.1",
+          "name": "Pterositchus sp.1",
+          "latin_name": "Pterositchus sp.1",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterostichus sp. 2",
+          "name": "Pterostichus sp. 2",
+          "latin_name": "Pterostichus sp. 2",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterostichus sp. 3",
+          "name": "Pterostichus sp. 3",
+          "latin_name": "Pterostichus sp. 3",
+          "records": [
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterostichus pratti",
+          "name": "Pterostichus pratti",
+          "latin_name": "Pterostichus pratti",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterostichus kiangsu",
+          "name": "Pterostichus kiangsu",
+          "latin_name": "Pterostichus kiangsu",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "beetles:Pterostichus crassiapex",
+          "name": "Pterostichus crassiapex",
+          "latin_name": "Pterostichus crassiapex",
+          "records": [
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus chinensis",
+          "name": "Synuchus chinensis",
+          "latin_name": "Synuchus chinensis",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus nitidus reticulatus",
+          "name": "Synuchus nitidus reticulatus",
+          "latin_name": "Synuchus nitidus reticulatus",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus sp.1",
+          "name": "Synuchus sp.1",
+          "latin_name": "Synuchus sp.1",
+          "records": [
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus sp.2",
+          "name": "Synuchus sp.2",
+          "latin_name": "Synuchus sp.2",
+          "records": [
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus sp.3",
+          "name": "Synuchus sp.3",
+          "latin_name": "Synuchus sp.3",
+          "records": [
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus sp.4",
+          "name": "Synuchus sp.4",
+          "latin_name": "Synuchus sp.4",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "beetles:Synuchus sp.5",
+          "name": "Synuchus sp.5",
+          "latin_name": "Synuchus sp.5",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            }
+          ]
+        },
+        {
+          "id": "beetles:Trigonognatha sp",
+          "name": "Trigonognatha sp",
+          "latin_name": "Trigonognatha sp",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            },
+            {
+              "plot_id": "TTZ-9",
+              "elevation": 676.74
+            },
+            {
+              "plot_id": "TTZ-8",
+              "elevation": 917.89
+            },
+            {
+              "plot_id": "TTZ-7",
+              "elevation": 990.52
+            },
+            {
+              "plot_id": "TTZ-6",
+              "elevation": 1084.2
+            },
+            {
+              "plot_id": "TTZ-5",
+              "elevation": 1165.9
+            },
+            {
+              "plot_id": "TTZ-4",
+              "elevation": 1293.34
+            },
+            {
+              "plot_id": "TTZ-3",
+              "elevation": 1422.56
+            },
+            {
+              "plot_id": "TTZ-2",
+              "elevation": 1513.84
+            },
+            {
+              "plot_id": "TTZ-1",
+              "elevation": 1586.55
+            }
+          ]
+        },
+        {
+          "id": "beetles:Trigonotoma lewisii",
+          "name": "Trigonotoma lewisii",
+          "latin_name": "Trigonotoma lewisii",
+          "records": [
+            {
+              "plot_id": "TTZ-10",
+              "elevation": 630.22
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -12,7 +12,7 @@
       "week_start": { "type": "string", "format": "date" },
       "metric": {
         "type": "string",
-        "enum": ["air_temperature", "relative_humidity", "soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture"]
+        "enum": ["air_temperature", "relative_humidity", "soil_temperature", "surface_temperature", "near_surface_temperature", "soil_moisture", "vpd", "air_soil_difference", "surface_soil_difference"]
       },
       "mean": { "type": ["number", "null"] }
     }

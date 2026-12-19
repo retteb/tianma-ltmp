@@ -18,6 +18,10 @@ export interface GradientData {
   map_points: MapPoint[];
   woody_diversity: WoodyDiversity[];
   animals: AnimalGradient[];
+  beetles: {
+    total: number;
+    sites: { plot_id: string; elevation: number; richness: number }[];
+  };
   environment: EnvironmentGradient[];
   soil: SoilGradient[];
   bryophytes: BryophyteGradientData;
@@ -37,7 +41,7 @@ export interface FunctionalTraitData {
   };
 }
 
-export type SpeciesElevationGroupId = "woody" | "bryophytes" | "birds" | "mammals";
+export type SpeciesElevationGroupId = "woody" | "bryophytes" | "birds" | "mammals" | "beetles";
 
 export interface SpeciesElevationPlotRecord {
   plot_id: string;

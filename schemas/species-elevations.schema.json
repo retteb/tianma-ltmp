@@ -7,11 +7,12 @@
     "groups": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["woody", "bryophytes", "birds", "mammals"],
+      "required": ["woody", "bryophytes", "birds", "mammals", "beetles"],
       "properties": {
         "woody": { "$ref": "#/$defs/group" },
         "bryophytes": { "$ref": "#/$defs/group" },
         "birds": { "$ref": "#/$defs/group" },
+        "beetles": { "$ref": "#/$defs/group" },
         "mammals": { "$ref": "#/$defs/group" }
       }
     }

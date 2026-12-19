@@ -89,6 +89,26 @@
   max-width: 100%;
 }
 
+.year-view {
+  display: inline-flex;
+  border: 1px solid var(--forest);
+  margin-top: 18px;
+}
+
+.year-view button {
+  border: none;
+  background: white;
+  color: var(--forest);
+  font-size: 14px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.year-view button[aria-pressed="true"] {
+  background: var(--forest);
+  color: white;
+}
+
 .data-title {
   display: flex;
   justify-content: space-between;
@@ -302,6 +322,7 @@
 }
 
 .species-search-options strong {
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-size: 13px;
 }
@@ -510,8 +531,10 @@
     grid-column: auto;
   }
 
+  .species-group-tabs { flex-wrap: wrap; }
+
   .species-group-tabs button {
-    padding-inline: 13px;
+    padding-inline: 8px;
   }
 
   .selected-species-area {

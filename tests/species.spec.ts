@@ -12,12 +12,12 @@ test("木本名录按记录计数", async ({ page }) => {
   await expect(count).toHaveText("当前显示 111 / 111 条记录");
 });
 
-test("species catalog separates five groups and searches plant taxonomy", async ({ page }) => {
+test("species catalog separates six groups and searches plant taxonomy", async ({ page }) => {
   await page.goto("./species/");
   await expect(page.locator(".species-catalog")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator("main h1")).toHaveText("物种名录");
   await expect(page.locator(".page-intro p")).toHaveCount(0);
-  for (const tab of ["木本植物", "草本植物", "苔藓植物", "鸟类", "兽类"]) {
+  for (const tab of ["木本植物", "草本植物", "苔藓植物", "鸟类", "兽类", "地表甲虫"]) {
     await expect(page.getByRole("tab", { name: tab, exact: true })).toBeVisible();
   }
   await expect(page.locator(".catalog-table tbody tr")).toHaveCount(111);

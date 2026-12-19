@@ -1,11 +1,13 @@
+import Microclimate from "./Microclimate";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FunctionalTraitData, GradientData } from "../../types";
 import GradientChart from "./GradientChart";
 import FunctionalTraitExplorer from "./FunctionalTraitExplorer";
 import BryophyteGradient from "./BryophyteGradient";
+import BeetleGradient from "./BeetleGradient";
 import { formatDayOfYear } from "../../lib/dateLabels";
 
-const TABS = ["木本植物", "苔藓植物", "兽类与地面活动鸟类", "生长速率与物候", "植物功能性状", "气温与湿度", "土壤理化指标"] as const;
+const TABS = ["木本植物", "苔藓植物", "地表甲虫", "兽类与地面活动鸟类", "生长速率与物候", "植物功能性状", "森林微气候", "土壤理化指标"] as const;
 const WOODY_METRICS = {
   richness: { label: "物种丰富度（种）", key: "richness" },
   shannon: { label: "香农—威纳指数", key: "shannon" },
@@ -26,8 +28,12 @@ const formatSoilValue = (value: number) => (Math.round((value + Number.EPSILON) 
 
 export default function GradientExplorer({ data, functionalTraits }: { data: GradientData; functionalTraits: FunctionalTraitData }) {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => { root.current?.setAttribute("data-hydrated", "true"); }, []);
   const [tab, setTab] = useState<typeof TABS[number]>(TABS[0]);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("result") === "beetles") setTab("地表甲虫");
+    if (new URLSearchParams(window.location.search).get("result") === "microclimate") setTab("森林微气候");
+    root.current?.setAttribute("data-hydrated", "true");
+  }, []);
   const [woodyMetric, setWoodyMetric] = useState<keyof typeof WOODY_METRICS>("richness");
   const [soilMetric, setSoilMetric] = useState<keyof typeof SOIL_METRICS>("ph");
   const [year, setYear] = useState(2024);
@@ -76,34 +82,6 @@ export default function GradientExplorer({ data, functionalTraits }: { data: Gra
       { name: "估算结束日期", type: "line" as const, data: growth.map(item => [item.elevation, item.end_day]), symbolSize: 8 },
     ],
   }), [year]);
-  const environmentOption = useMemo(() => ({
-    legend: { data: ["年均气温", "年均相对湿度"] },
-    grid: { left: 68, right: 68, top: 56, bottom: 58 },
-    xAxis: { type: "value" as const, name: "海拔（m）", axisLabel: { hideOverlap: true }, min: 600, max: 1620 },
-    yAxis: [
-      {
-        type: "value" as const,
-        name: "气温（℃）",
-        scale: true,
-        nameTextStyle: { color: "#c87d20", fontWeight: 600 },
-        axisLine: { lineStyle: { color: "#c87d20" } },
-        axisLabel: { color: "#8f5710" },
-      },
-      {
-        type: "value" as const,
-        name: "相对湿度（%）",
-        scale: true,
-        nameTextStyle: { color: "#2b6cb0", fontWeight: 600 },
-        axisLine: { lineStyle: { color: "#2b6cb0" } },
-        axisLabel: { color: "#1f5389" },
-        splitLine: { show: false },
-      },
-    ],
-    series: [
-      { name: "年均气温", type: "line" as const, itemStyle: { color: "#c87d20" }, data: data.environment.map(item => [item.elevation, item.air_temperature]), symbolSize: 8 },
-      { name: "年均相对湿度", type: "line" as const, yAxisIndex: 1, itemStyle: { color: "#2b6cb0" }, data: data.environment.map(item => [item.elevation, item.relative_humidity]), symbolSize: 8 },
-    ],
-  }), [data.environment]);
   const soilOption = useMemo(() => ({
     tooltip: { valueFormatter: (value: unknown) => formatSoilValue(Number(value)) },
     xAxis: { type: "value" as const, name: "海拔（m）", axisLabel: { hideOverlap: true }, min: 600, max: 1620 },
@@ -120,6 +98,7 @@ export default function GradientExplorer({ data, functionalTraits }: { data: Gra
         <details className="gradient-data"><summary>查看木本植物数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>丰富度</th><th>香农指数</th><th>辛普森指数</th><th>均匀度</th></tr></thead><tbody>{woody.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.richness}</td><td>{item.shannon}</td><td>{item.simpson}</td><td>{item.evenness}</td></tr>)}</tbody></table></div></details>
       </>}
       {tab === "苔藓植物" && <BryophyteGradient data={data.bryophytes} />}
+      {tab === "地表甲虫" && <BeetleGradient data={data.beetles} />}
       {tab === "兽类与地面活动鸟类" && <>
         <div className="gradient-heading"><h3>红外相机记录种数随海拔变化</h3><p>地面活动鸟类指被地面红外相机记录到的鸟类，包括啄木鸟和大山雀等，不是对物种生态习性的重新分类。</p></div>
         <GradientChart option={animalOption} label="兽类和地面活动鸟类记录种数随海拔变化" />
@@ -134,11 +113,7 @@ export default function GradientExplorer({ data, functionalTraits }: { data: Gra
         <p className="gradient-method-note">胸径径向生长起止日期仅对年增量&gt;0.05 cm（0.5 mm）的个体采用Richards Logistic拟合，提取曲线总增量5%和95%的日期，再汇总样地中位数；该结果不属于叶物候观测。</p>
       </>}
       {tab === "植物功能性状" && <FunctionalTraitExplorer data={functionalTraits} />}
-      {tab === "气温与湿度" && <>
-        <div className="gradient-heading"><h3>年均气温与相对湿度随海拔变化</h3></div>
-        <GradientChart option={environmentOption} label="年均气温和年均相对湿度随海拔变化" />
-        <details className="gradient-data"><summary>查看环境汇总数据表</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>海拔（m）</th><th>年均气温（℃）</th><th>年均相对湿度（%）</th></tr></thead><tbody>{data.environment.map(item => <tr key={item.elevation}><td>{item.elevation}</td><td>{item.air_temperature}</td><td>{item.relative_humidity}</td></tr>)}</tbody></table></div></details>
-      </>}
+      {tab === "森林微气候" && <Microclimate />}
       {tab === "土壤理化指标" && <>
         <div className="gradient-toolbar"><div><h3>土壤理化指标随海拔变化</h3></div><label>土壤理化指标<select value={soilMetric} onChange={event => setSoilMetric(event.target.value as keyof typeof SOIL_METRICS)}>{Object.entries(SOIL_METRICS).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select></label></div>
         <GradientChart option={soilOption} label={`土壤${SOIL_METRICS[soilMetric].label}随海拔变化`} />
