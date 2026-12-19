@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { assetUrl, pageUrl } from "../../config/site";
-import catalog from "../../../public/data/species.json";
-import media from "../../../public/data/media.json";
+import catalog from "../../content/data/species.json";
+import media from "../../content/data/media.json";
 
 export function getStaticPaths() {
   const identified = catalog.taxa.filter((taxon) => taxon.identified);

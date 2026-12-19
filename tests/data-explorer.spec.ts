@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import speciesData from "../public/data/species-elevations.json" with { type: "json" };
+import speciesData from "../src/content/data/species-elevations.json" with { type: "json" };
 
 async function addSpecies(page: Page, query: string) {
   await page.getByLabel("搜索物种").fill(query);

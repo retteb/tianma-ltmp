@@ -10,7 +10,7 @@ __pycache__/
 artifacts/
 public/data/generated/
 public/media/generated/
-data-pipeline/.venv/
+.venv/
 *.egg-info/
 public-server/
 # Local survey inputs and point-level preview exports
@@ -28,3 +28,24 @@ public-server/
 *.xlsx
 *.xls
 public/forest/*.bin
+
+# Research sources and local exports stay outside the release repository
+/data-pipeline/
+/sources/
+/config/
+*.csv
+*.sqlite*
+*.db
+*.parquet
+*.docx
+*.pdf
+*.zip
+*.7z
+*.rar
+*.log
+*.ods
+*.tsv
+*.geojson
+*.gpx
+.env.*
+.pytest_cache/

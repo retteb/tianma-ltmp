@@ -1,9 +1,13 @@
 import json
 from pathlib import Path
 from jsonschema import validate
-ROOT=Path(__file__).parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 def schema(name):return json.loads((ROOT/"schemas"/name).read_text(encoding="utf-8"))
-def data(name):return json.loads((ROOT/"public/data"/name).read_text(encoding="utf-8"))
+def data(name):
+    source = ROOT / "src/content/data" / name
+    if not source.exists():
+        source = ROOT / "public/data" / name
+    return json.loads(source.read_text(encoding="utf-8"))
 def test_environment_contract():validate(data("env-weekly/TTZ-1/2024.json"),schema("environment.schema.json"))
 def test_growth_contract():validate(data("growth-annual.json"),schema("growth.schema.json"))
 def test_species_contract():validate(data("species.json"),schema("species.schema.json"))
@@ -117,61 +121,52 @@ def test_species_elevation_schema_rejects_invalid_records_and_extra_fields():
             validate(document, released_schema)
 
 
-def test_species_elevation_publish_reuses_generated_datasets():
-    import ast
-    import inspect
-    from tianma_pipeline import publish as publish_module
-
-    tree = ast.parse(inspect.getsource(publish_module.publish))
-    calls = [
-        node for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "build_species_elevations"
-    ]
-    assert len(calls) == 1
-    assert [ast.unparse(argument) for argument in calls[0].args] == [
-        "community_data",
-        "plots",
-        "gradient_data['bryophytes']",
-        "catalog.public_dict()['taxa']",
-        "appendix_output['catalogs']",
-    ]
+def test_plot_schema():
+    validate(data("plots.json"), schema("plots.schema.json"))
 
 
-def test_validate_species_elevations_accepts_current_release():
-    from tianma_pipeline.publish import validate_species_elevations
+def test_published_environment_files_match_manifest():
+    from jsonschema import Draft202012Validator
+    validator = Draft202012Validator(schema("environment.schema.json"))
+    manifest = data("env-manifest.json")
+    assert set(manifest) == {p["id"] for p in data("plots.json")}
+    expected = {"growth-annual.json", "env-manifest.json"}
+    for plot, years in manifest.items():
+        for year, paths in years.items():
+            assert paths == [f"env-weekly/{plot}/{year}.json"]
+            for name in paths:
+                weekly = data(name)
+                validator.validate(weekly)
+                assert all(row["plot_id"] == plot and str(row["iso_year"]) == year for row in weekly)
+                expected.add(name)
+    for base in [ROOT / "public/data", ROOT / "dist/data"]:
+        actual = {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()}
+        if base == ROOT / "dist/data":
+            actual.discard("index.html")
+        assert actual == expected
 
-    assert validate_species_elevations(
-        data("species-elevations.json"), schema("species-elevations.schema.json"),
-    ) is None
+
+def test_microclimate_only_has_aggregates_for_ten_plots():
+    metrics = json.loads((ROOT / "src/content/microclimate.json").read_text(encoding="utf-8"))
+    assert len(metrics) == 4
+    plots = {p["id"]: round(p["standard_elevation_m"]) for p in data("plots.json")}
+    for metric in metrics:
+        assert set(metric) == {"label","unit","rate","intercept","r2","rows"}
+        assert len(metric["rows"]) == len(plots)
+        assert {row["plot"]:row["elev"] for row in metric["rows"]} == plots
+        for row in metric["rows"]:
+            assert set(row) == {"plot","elev","annual","months"}
+            assert len(row["months"]) == 12
+            for month in row["months"]:
+                assert set(month) == {"value","years"}
+                assert len(set(month["years"])) >= 3
 
 
-def test_validate_species_elevations_rejects_schema_failure():
-    import copy
-    from tianma_pipeline.publish import validate_species_elevations
-
-    invalid = copy.deepcopy(data("species-elevations.json"))
-    invalid["groups"]["woody"]["species"][0]["records"] = []
-
-    with pytest.raises(ValidationError):
-        validate_species_elevations(invalid, schema("species-elevations.schema.json"))
-
-
-@pytest.mark.parametrize("group,expected", [
-    ("woody", 110), ("bryophytes", 171), ("birds", 23), ("mammals", 13), ("beetles", 25),
-])
-def test_validate_species_elevations_rejects_count_failure(group, expected):
-    import copy
-    from tianma_pipeline.publish import validate_species_elevations
-
-    invalid = copy.deepcopy(data("species-elevations.json"))
-    invalid["groups"][group]["species"].pop()
-
-    with pytest.raises(ValueError) as error:
-        validate_species_elevations(invalid, schema("species-elevations.schema.json"))
-
-    message = str(error.value)
-    assert group in message
-    assert f"expected {expected}" in message
-    assert f"got {expected - 1}" in message
+def test_public_media_metadata():
+    from PIL import Image
+    images = list((ROOT / "dist/media").rglob("*.webp"))
+    assert images
+    for path in images:
+        with Image.open(path) as image:
+            assert 34853 not in image.getexif(), path.name
+            assert {"XML:com.adobe.xmp","xmp","iptc","photoshop"}.isdisjoint(image.info), path.name

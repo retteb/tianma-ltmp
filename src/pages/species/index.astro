@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SpeciesCatalog from "../../components/species/SpeciesCatalog";
-import plants from "../../../public/data/plant-catalogs.json";
-import catalog from "../../../public/data/species.json";
-import elevations from "../../../public/data/species-elevations.json";
+import plants from "../../content/data/plant-catalogs.json";
+import catalog from "../../content/data/species.json";
+import elevations from "../../content/data/species-elevations.json";
 import { summarizeSpecies } from "../../lib/speciesElevation";
 
 const beetles = elevations.groups.beetles.species.map(({name, latin_name, records}) => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import data from "../../public/data/species-elevations.json";
+import data from "../content/data/species-elevations.json";
 import type { SpeciesElevationData, SpeciesElevationGroupId, SpeciesElevationPlotRecord } from "../types";
 import { speciesRange, summarizeSpecies, SPECIES_ELEVATION_AXES, SPECIES_ELEVATION_RANGE_SERIES } from "./speciesElevation";
 

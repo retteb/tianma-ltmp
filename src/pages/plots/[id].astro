@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { pageUrl } from "../../config/site";
 import { dataHref, plotDetailHref, plotHref } from "../../lib/queryState";
 import type { Plot } from "../../types";
-import plots from "../../../public/data/plots.json";
-import community from "../../../public/data/community.json";
+import plots from "../../content/data/plots.json";
+import community from "../../content/data/community.json";
 
 interface CommunityStand {
   plot_id: string;
