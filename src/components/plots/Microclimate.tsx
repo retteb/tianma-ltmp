@@ -33,10 +33,10 @@ function SeasonalGrid(){
   const values=rows.flatMap(r=>r.months.map(m=>m.value));
   const min=Math.min(...values),max=Math.max(...values);
   const palette=palettes[idx];
-  const row=plots[Math.min(cell[0],plots.length-1)], month=row.months[cell[1]];
+  const row=plots[cell[0]], month=row.months[cell[1]];
   return <section className="mc-season">
     <h3>季节变化热图</h3>
-    <div className="mc-choices">{metrics.map((s,i)=><button key={s.label} aria-pressed={i===idx} onClick={()=>{select(i);pick([0,0])}}>{s.label}</button>)}</div>
+    <div className="mc-choices">{metrics.map((s,i)=><button key={s.label} aria-pressed={i===idx} onClick={()=>select(i)}>{s.label}</button>)}</div>
     <div className="mc-key"><span>{label}（{unit}）</span>{min.toFixed(1)}<i style={{background:"linear-gradient(90deg,"+palette.join(",")+")"}}/>{max.toFixed(1)}</div>
     <div className="mc-grid">
       <span>海拔 m</span>{row.months.map((_,j)=><span key={j}>{j+1}月</span>)}
@@ -58,8 +58,8 @@ function SeasonalGrid(){
 export default function Microclimate(){
   return <div className="mc">
     <div className="gradient-heading"><h3>森林微气候随海拔的变化</h3>
-    <p>2021—2025 年 · 空气 10 块样地 · 土壤 9 块样地 · 土壤观测深度 6 cm</p></div>
-    <p className="mc-guide">TTZ-4 的 2023—2025 年土壤数据暂未公开，已从土壤梯度和热图中排除。圆点为各样地多年平均值，虚线为线性拟合。变化率按海拔每升高 100 m 计算。两项湿度的 R² 较低，海拔对样地间湿度差异的解释有限。</p>
+    <p>2021—2025 年 · 10 块样地 · 土壤观测深度 6 cm</p></div>
+    <p className="mc-guide">圆点为各样地多年平均值，虚线为线性拟合。变化率按海拔每升高 100 m 计算。两项湿度的 R² 较低，海拔对样地间湿度差异的解释有限。</p>
     <div className="mc-cards">{metrics.map((s,i)=><article key={s.label}>
       <h4>{s.label}（{s.unit}）</h4>
       <div className="mc-stat"><b style={{color:colors[i]}}>{s.rate>0?"+":"−"}{Math.abs(s.rate).toFixed(2)} {s.unit==="%"?"个百分点":"℃"}</b> / 100 m <span>R² = {s.r2.toFixed(3)}</span></div>
@@ -68,10 +68,10 @@ export default function Microclimate(){
     <SeasonalGrid/>
     <details className="gradient-data"><summary>查看样地多年平均值与统计方法</summary>
     <div className="table-scroll"><table className="data-table"><thead><tr><th>样地</th><th>海拔（m）</th>{metrics.map(s=><th key={s.label}>{s.label}（{s.unit}）</th>)}</tr></thead>
-    <tbody>{metrics[0].rows.map((r,j)=><tr key={r.plot}><td>{r.plot}</td><td>{r.elev}</td>{metrics.map(s=><td key={s.label}>{s.rows.find(x=>x.plot===r.plot)?.annual.toFixed(2) ?? "—"}</td>)}</tr>)}</tbody></table></div>
+    <tbody>{metrics[0].rows.map((r,j)=><tr key={r.plot}><td>{r.plot}</td><td>{r.elev}</td>{metrics.map(s=><td key={s.label}>{s.rows[j].annual.toFixed(2)}</td>)}</tr>)}</tbody></table></div>
     <p>数据来自大别山森林微气候综合监测数据库。气温取独立空气仪，湿度使用初筛值。土壤湿度按库内比例换算为百分数。各指标独立统计，缺测不插补。</p>
     <p>每天至少 18 个有效小时，每月有效小时和有效日占比均不低于 80%。逐日均值等权汇总到月，同一自然月至少 3 年有效，各年等权。12 个月按五年日历天数加权得到多年平均值。点选色块可查有效年份。</p>
-    <p>以各指标达标样地的多年平均值对海拔做等权线性回归。R² 表示线性模型解释的样地间变异比例。变化率描述本次监测期间的空间差异。</p>
+    <p>以 10 块样地的多年平均值对海拔做等权线性回归。R² 表示线性模型解释的样地间变异比例。变化率描述本次监测期间的空间差异。</p>
     </details>
   </div>
 }

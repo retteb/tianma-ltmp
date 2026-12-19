@@ -153,7 +153,7 @@ test("forest microclimate shows four gradients and twelve months at ten elevatio
   await expect(page.locator(".mc [data-chart-ready=true]")).toHaveCount(4);
   for (const label of ["空气温度","空气相对湿度","土壤温度","土壤湿度"]) {
     await page.locator(".mc-choices").getByRole("button",{name:label,exact:true}).click();
-    await expect(page.locator(".mc-grid button")).toHaveCount(label.startsWith("土壤") ? 108 : 120);
+    await expect(page.locator(".mc-grid button")).toHaveCount(120);
     await expect(page.locator(".mc-grid button").first()).toHaveAttribute("aria-label",new RegExp(label));
   }
   await page.locator(".mc-grid button").last().click();

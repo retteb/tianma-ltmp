@@ -29,14 +29,14 @@ test("loads weekly environment means without daily records or extrema", async ({
   expect(requests.every(url => url.includes("TTZ-1"))).toBeTruthy();
   expect(dailyRequests).toHaveLength(0);
 });
-test("growth defaults to species summaries and restricted TTZ-4 soil is marked", async ({ page }) => {
+test("growth defaults to species summaries and TTZ-4 soil means are available", async ({ page }) => {
   await page.goto("./data/?plot=TTZ-1&year=2024&topic=growth");
   await expect(page.locator(".chart-canvas")).toBeVisible();
   await expect(page.locator("main")).not.toContainText("个体查询");
   await expect(page.locator("main")).not.toContainText("按树木编号");
   await page.goto("./data/?plot=TTZ-4&year=2024&topic=environment&metric=soil_temperature");
-  await expect(page.locator(".quality-notice")).toContainText("暂未公开");
-  await expect(page.locator("main")).toContainText("有数值记录0周");
+  await expect(page.locator(".quality-notice")).toHaveCount(0);
+  await expect(page.locator("main")).toContainText("有数值记录51周");
 });
 test("failed data fetch preserves explanatory content and retry", async ({ page }) => {
   await page.route("**/data/env-weekly/**", route => route.abort());
@@ -135,9 +135,9 @@ test("2022 年湿度缺口与 TTZ-4 五年土壤记录", async ({ page }) => {
   await expect(page.getByLabel("对比年份")).toHaveValue("2021—2025");
   await expect(page.locator(".chart-canvas")).toHaveAttribute("aria-label", /2021年、2022年/);
   await expect(page.locator(".data-view")).toContainText("2022年 有效52周");
-  await expect(page.locator(".data-view")).toContainText("2023年 有效0周");
-  await expect(page.locator(".data-view")).toContainText("2024年 有效0周");
-  await expect(page.locator(".data-view")).toContainText("2025年 有效0周");
+  await expect(page.locator(".data-view")).toContainText("2023年 有效27周");
+  await expect(page.locator(".data-view")).toContainText("2024年 有效51周");
+  await expect(page.locator(".data-view")).toContainText("2025年 有效52周");
 });
 
 test("连续时间序列与按周叠加可切换，月份筛选不压缩时间轴", async ({page}) => {

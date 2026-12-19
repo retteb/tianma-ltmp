@@ -23,14 +23,14 @@ def test_early_workbooks_resolve_elevation_and_units_without_filling_humidity():
         normalize_early_environment(pd.concat([air, air], ignore_index=True), soil, plots)
 
 
-def test_early_ttz4_single_series_excludes_later_devices_at_iso_boundary(tmp_path):
+def test_ttz4_includes_full_week_at_iso_boundary(tmp_path):
     import json
     frame = frame_for(168).assign(plot_id="TTZ-4", metric="soil_temperature",
                                   timestamp=pd.date_range("2022-12-26", periods=168, freq="h"))
     environment_chunks(frame, tmp_path)
     week = json.loads((tmp_path / "env-weekly/TTZ-4/2022.json").read_text())
     assert len(week) == 1 and week[0]["iso_week"] == 52
-    assert week[0]["mean"] == 71.5
+    assert week[0]["mean"] == 83.5
 
 def frame_for(hours, month=1):
     times = pd.date_range(f"2024-{month:02d}-01", periods=hours, freq="h")
@@ -78,7 +78,7 @@ def test_cross_year_week_belongs_to_iso_week_year():
     assert row["iso_year"] == 2020 and row["iso_week"] == 53
     assert row["week_start"] == "2020-12-28"
 
-def test_chunk_writer_publishes_only_weekly_means_and_withholds_unverified_ttz4_soil(tmp_path):
+def test_chunk_writer_publishes_only_weekly_means_including_ttz4_soil(tmp_path):
     frame = pd.concat([frame_for(24).assign(timestamp=lambda x: x.timestamp + pd.Timedelta(days=offset)) for offset in range(7)])
     other = frame.assign(plot_id="TTZ-4", metric="soil_temperature")
     legacy = tmp_path / "env-daily" / "TTZ-1"
@@ -88,7 +88,7 @@ def test_chunk_writer_publishes_only_weekly_means_and_withholds_unverified_ttz4_
     paths = environment_chunks(pd.concat([frame, other]), tmp_path)
     weekly_path = tmp_path / "env-weekly" / "TTZ-1" / "2024.json"
     assert weekly_path in paths
-    assert not (tmp_path / "env-weekly" / "TTZ-4" / "2024.json").exists()
+    assert (tmp_path / "env-weekly" / "TTZ-4" / "2024.json").exists()
     assert not (tmp_path / "env-daily").exists()
     assert not (tmp_path / "env-monthly.json").exists()
     import json
@@ -103,7 +103,7 @@ def test_chunk_writer_omits_iso_year_without_valid_weekly_mean(tmp_path):
     assert json.loads((tmp_path / "env-manifest.json").read_text(encoding="utf-8")) == {}
 
 
-def test_microclimate_weekly_uses_screened_independent_hours_and_preview_scope():
+def test_microclimate_weekly_uses_screened_independent_hours_in_both_modes():
     from tianma_pipeline.environment import microclimate_weekly, MICROCLIMATE
     frame = pd.DataFrame({
         "Time_Beijing": pd.date_range("2024-01-01", periods=168, freq="h"),
@@ -117,6 +117,6 @@ def test_microclimate_weekly_uses_screened_independent_hours_and_preview_scope()
     assert local[["relative_humidity", "vpd"]].isna().all()
     assert local["soil_moisture"] == local["air_soil_difference"] == 2
     public = microclimate_weekly(frame).set_index("metric")["mean"]
-    assert public.dropna().to_dict() == {"air_temperature": 2}
+    pd.testing.assert_series_equal(public, local)
     with pytest.raises(ValueError, match="Duplicate"):
         microclimate_weekly(pd.concat([frame, frame.iloc[:1]]))

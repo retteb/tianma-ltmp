@@ -150,11 +150,7 @@ def _write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 def environment_chunks(frame: pd.DataFrame, output: Path) -> list[Path]:
-    # Withhold only the multi-device export. Filter by observation date before
-    # grouping so 2023-01-01 cannot leak into the final ISO week of 2022.
-    withheld = (frame["plot_id"].eq("TTZ-4") & frame["metric"].isin(SOIL_METRICS.values())
-                & pd.to_datetime(frame["timestamp"]).ge("2023-01-01"))
-    daily = summarize_environment(frame.loc[~withheld])
+    daily = summarize_environment(frame)
     return _write_weekly(summarize_weekly(daily), output)
 
 
@@ -170,9 +166,6 @@ MICROCLIMATE = {
     "air_minus_soil_C": "air_soil_difference",
     "surface_minus_soil_C": "surface_soil_difference",
 }
-SOIL_DEPENDENT = {*SOIL_METRICS.values(), "air_soil_difference", "surface_soil_difference"}
-
-
 def microclimate_weekly(hours: pd.DataFrame, local_preview: bool = False) -> pd.DataFrame:
     hours = hours[["plot_id", "Time_Beijing", *MICROCLIMATE]].rename(columns=MICROCLIMATE).copy()
     stamp = pd.to_datetime(hours["Time_Beijing"], errors="raise")
@@ -181,9 +174,6 @@ def microclimate_weekly(hours: pd.DataFrame, local_preview: bool = False) -> pd.
     hours["date"] = stamp.dt.normalize()
     if hours.assign(timestamp=stamp).duplicated(["plot_id", "timestamp"]).any():
         raise ValueError("Duplicate plot-hour")
-    if not local_preview:
-        restricted = hours.plot_id.eq("TTZ-4") & stamp.ge("2023-01-01")
-        hours.loc[restricted, sorted(SOIL_DEPENDENT)] = float("nan")
     metrics = list(MICROCLIMATE.values())
     days = hours.groupby(["plot_id", "date"])[metrics]
     daily = days.mean().where(days.count() >= 18).reset_index()

@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 from jsonschema import validate
 from .models import load_plots, aliases_by_source
 from .inventory import build_inventory
-from .environment import microclimate_chunks, SOIL_DEPENDENT
+from .environment import microclimate_chunks
 from .ground_beetles import beetle_dataset
 from .growth import normalize_growth
 from .annual_growth import annual_species_growth
@@ -190,8 +190,7 @@ def publish(source: Path, local_preview: bool) -> dict:
     quality = {
         "version": "1.0.0", "daily_coverage_rule": "至少18条有效小时记录且覆盖率不低于75%", "weekly_coverage_rule": "各ISO周至少6个有效日",
         "elevation_differences": [],
-        "withheld": [] if local_preview else [{"plot_id": "TTZ-4", "years": [2023, 2024, 2025],
-                                               "metrics": sorted(SOIL_DEPENDENT), "reason": "土壤合并结果待公开审核"}],
+        "withheld": [],
         "growth_records": len(growth), "tree_ids": growth.tree_key.nunique(), "identified_species": catalog.identified_count,
         "media_in_this_build": len(media), "environment_files": len(env_paths),
     }

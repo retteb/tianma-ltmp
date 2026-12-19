@@ -533,7 +533,6 @@ export default function DataExplorer({
               </div>
             ) : (
               <>
-                {["soil_temperature","surface_temperature","near_surface_temperature","soil_moisture","air_soil_difference","surface_soil_difference"].includes(metric) && (plot==="TTZ-4" || effectiveMode==="compare-plots") && <p className="quality-notice">TTZ-4 的 2023—2025 年土壤及关联指标暂未公开。</p>}
                 <EnvironmentChart
                   timeline={timeline}
                   label={metricInfo.label}

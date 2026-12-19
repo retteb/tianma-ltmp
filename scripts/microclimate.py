@@ -25,7 +25,6 @@ def calculate(threshold):
             for m in range(1,13):
                 values=[]
                 for y in range(2021,2026):
-                    if plot=='TTZ-4' and key.startswith('soil_') and y>=2023: continue
                     days=groups[elev,plot,m,y]
                     assert len(days)==calendar.monthrange(y,m)[1]
                     good=[float(d[key+'_mean']) for d in days if int(d[key+'_hours'])>=18]
@@ -47,6 +46,6 @@ def calculate(threshold):
 data=calculate(.8)
 for threshold,series in [(.8,data),(.9,calculate(.9))]:
     print(threshold,[(s['label'],len(s['rows']),round(s['rate'],4),round(s['r2'],4)) for s in series])
-assert all(len(s['rows'])==n for s,n in zip(data,[10,10,9,9]))
+assert all(len(s['rows'])==10 for s in data)
 target=Path(__file__).resolve().parents[1]/'src/content/microclimate.json'
 target.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
