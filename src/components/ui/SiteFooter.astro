@@ -1,29 +1,26 @@
 ---
-import { SITE, pageUrl } from "../../config/site";
-
-const base = import.meta.env.BASE_URL;
+import { SITE } from "../../config/site";
+const docs = "https://github.com/retteb/tianma-ltmp/blob/main/";
 ---
 <footer class="site-footer">
-  <div class="footer-grid">
+  <div class="rights">
     <div>
-      <div class="footer-brand">天马 <span>TIANMA</span></div>
-      <p>{SITE.description}</p>
+      <strong>© 2026 {SITE.name}</strong> <span>v{SITE.version}</span>
+      <p>数据与影像等内容归各权利人所有。科研引用请注明出处，未经授权请勿转载、批量传播或商用。</p>
     </div>
-    <div>
-      <h2>快速访问</h2>
-      <a href={pageUrl("/#plots", base)}>十个海拔样地</a>
-      <a href={pageUrl("/#results", base)}>海拔梯度监测结果</a>
-      <a href={pageUrl("/data/", base)}>监测数据探索</a>
-      <a href={pageUrl("/#species", base)}>物种名录</a>
-    </div>
-    <div>
-      <h2>联系平台</h2>
-      <a href="mailto:ksong@des.ecnu.edu.cn">ksong@des.ecnu.edu.cn</a>
-      <a href={pageUrl("/#contact", base)}>查看联系方式</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>建设单位：华东师范大学、安徽天马国家级自然保护区管理局</span>
-    <span>网站版本 {SITE.version} · {SITE.surveyCutoff}</span>
+    <nav aria-label="版权与数据">
+      <a href={docs + "COPYRIGHT.md"}>版权声明</a>
+      <a href={docs + "DATA_POLICY.md"}>数据使用规范</a>
+      <a href={docs + "SECURITY.md"}>安全反馈</a>
+    </nav>
   </div>
 </footer>
+<style>
+  .site-footer {padding: 24px clamp(18px,4vw,52px);background:#112e25;color:#e7eee9}
+  .rights,nav {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .rights {max-width:1240px;margin:auto;justify-content:space-between;font-size:14px;line-height:1.7}
+  .rights span {font-size:12px;margin-left:6px;color:#c1d6ca}
+  .rights p {margin:5px 0 0;color:#ceddd4;font-size:13px}
+  .rights a {font-size:13px;color:#eef6f0;text-underline-offset:4px}
+  .rights a:hover,.rights a:focus-visible {text-decoration:underline}
+</style>

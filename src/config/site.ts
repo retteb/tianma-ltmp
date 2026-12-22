@@ -2,7 +2,7 @@ export const SITE = {
   name: "天马国家级自然保护区海拔梯度长期观测平台",
   shortName: "天马海拔梯度长期观测平台",
   description: "沿海拔梯度，长期记录森林生物多样性、树木生长与环境变化。",
-  version: "2.0",
+  version: "3.0.0",
   surveyCutoff: "2025年监测数据",
   speciesCutoff: "按资料目录标注：2024年6月—2026年6月",
 } as const;

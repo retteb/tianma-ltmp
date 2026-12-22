@@ -45,12 +45,13 @@ test("home sections own their content without duplication or unwanted links", as
   await expect(page.locator("main")).toContainText("2025");
 });
 
-test("public pages omit all source notes and the footer", async ({ page }) => {
+test("public pages show copyright and data policy links without source notes", async ({ page }) => {
   for (const path of ["./", "./data/", "./species/", "./plots/ttz-1/", "./species/sp-001/"]) {
     await page.goto(path);
     await expect(page.locator(".source-note")).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("资料来源");
-    await expect(page.locator(".site-footer")).toHaveCount(0);
+    await expect(page.locator(".site-footer")).toContainText("© 2026");
+    await expect(page.locator(".site-footer a")).toHaveText(["版权声明","数据使用规范","安全反馈"]);
   }
 });
 

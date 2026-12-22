@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("compact navigation has 物种名录 without research results or footer", async ({ page }) => {
+test("compact navigation has 物种名录 with rights footer", async ({ page }) => {
   await page.goto("./");
   for (const label of ["首页", "数据探索", "森林结构", "物种名录", "影音记录"]) {
     await expect(page.locator(".desktop-nav").getByRole("link", { name: label, exact: true })).toBeVisible();
@@ -9,7 +9,8 @@ test("compact navigation has 物种名录 without research results or footer", a
   await expect(page.locator("main")).not.toContainText("森林结构");
   await expect(page.locator("body")).not.toContainText("科研成果");
   await expect(page.locator(".desktop-nav a[aria-current='page']")).toHaveText("首页");
-  await expect(page.locator(".site-footer")).toHaveCount(0);
+  await expect(page.locator(".site-footer")).toContainText("© 2026");
+  await expect(page.locator(".site-footer a")).toHaveText(["版权声明","数据使用规范","安全反馈"]);
 });
 
 test("active navigation highlights current and nested routes", async ({ page }) => {
